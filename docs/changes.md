@@ -603,8 +603,9 @@ is the reference; both are updated together). Dates are day/month/year.
   clickable): title, then language links, then screenshot, separated by blank lines; alt
   text « Desktop screenshot ». Line break after the cooxeo credit: a single newline is
   ignored in Markdown, replaced by a blank line (new paragraph). Rendering checked with
-  GitHub's Markdown API.
-- **Repository files**: `README.md`.
+  GitHub's Markdown API. Same fix for the screenshot added afterwards to
+  `docs/README.fr.md` (alt text « Capture d'écran du bureau »).
+- **Repository files**: `README.md`, `docs/README.fr.md`.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 

@@ -751,6 +751,19 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : aucun.
 - **Statut** : actif.
 
+### Fonds d'écran personnels ajoutés (15/12/2026)
+- **Quoi** : 23 images (jpg, png, webp ; 1920×1080 à 8736×4896 ; 61 Mo) copiées du dossier
+  `bg` d'un disque externe dans `wallpapers/`, droits 644 (le disque NTFS les marquait
+  exécutables). Envoyées avec git depuis le PC : le site de GitHub refuse les envois par
+  navigateur au-delà de 25 Mo par fichier (aucune image n'en approche ; git accepte jusqu'à
+  100 Mo par fichier).
+- **Vérifié** : types et dimensions avec `file` (ImageMagick n'a pas ses modules JPEG/PNG,
+  facultatifs sous Arch) ; `wallpaper-random.sh` tire bien une de ces images (fond et
+  couleurs changés). L'ancien fond de 43PR (`~/Pictures/ancien-fond-43PR-…`) ne sert plus.
+- **Fichiers dépôt** : `wallpapers/*` (23 images).
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

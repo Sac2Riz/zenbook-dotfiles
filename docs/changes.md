@@ -739,6 +739,18 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages**: none.
 - **Status**: active.
 
+### Personal wallpapers added (15/12/2026)
+- **What**: 23 images (jpg, png, webp; 1920×1080 to 8736×4896; 61 MB) copied from the `bg`
+  folder of an external drive into `wallpapers/`, mode 644 (the NTFS drive marked them
+  executable). Pushed with git from the PC: the GitHub website refuses browser uploads above
+  25 MB per file (no image comes close; git accepts up to 100 MB per file).
+- **Checked**: types and dimensions with `file` (ImageMagick lacks its JPEG/PNG modules,
+  optional on Arch); `wallpaper-random.sh` picks one of these images (wallpaper and colors
+  changed). 43PR's old wallpaper (`~/Pictures/ancien-fond-43PR-…`) is no longer used.
+- **Repository files**: `wallpapers/*` (23 images).
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

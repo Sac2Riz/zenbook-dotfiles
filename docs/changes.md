@@ -597,6 +597,17 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages**: none.
 - **Status**: active.
 
+### README: screenshot, translation link repaired (15/12/2026)
+- **What**: screenshot added by the owner through GitHub's web editor. The `<img>` placed
+  right above the language link, without a blank line, made that link read as raw HTML (not
+  clickable): title, then language links, then screenshot, separated by blank lines; alt
+  text « Desktop screenshot ». Line break after the cooxeo credit: a single newline is
+  ignored in Markdown, replaced by a blank line (new paragraph). Rendering checked with
+  GitHub's Markdown API.
+- **Repository files**: `README.md`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

@@ -605,6 +605,17 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : aucun.
 - **Statut** : actif.
 
+### README : capture d'écran, lien de traduction réparé (15/12/2026)
+- **Quoi** : capture d'écran ajoutée par le propriétaire depuis l'éditeur web de GitHub. Le
+  `<img>` collé juste au-dessus du lien de langue, sans ligne vide, faisait lire ce lien
+  comme du HTML brut (non cliquable) : titre, puis liens de langue, puis capture, séparés
+  par des lignes vides ; texte alternatif « Desktop screenshot ». Retour à la ligne après
+  le crédit cooxeo : un simple saut de ligne est ignoré en Markdown, remplacé par une ligne
+  vide (nouveau paragraphe). Rendu vérifié avec l'API Markdown de GitHub.
+- **Fichiers dépôt** : `README.md`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

@@ -1,12 +1,14 @@
-
 # zenbook-dotfiles
-<img width="5376" height="3584" alt="HKCM0EjjVs" src="https://github.com/user-attachments/assets/a1b6fc01-c339-4206-9570-504acb307607" />
+
 🇬🇧 **English** · 🇫🇷 [Français](docs/README.fr.md)
+
+<img width="5376" height="3584" alt="Desktop screenshot" src="https://github.com/user-attachments/assets/a1b6fc01-c339-4206-9570-504acb307607" />
 
 Arch Linux desktop configuration for the **ASUS ZenBook Flip 13 (UX362FA)**: Hyprland + Quickshell + waybar,
 French AZERTY keyboard, terminal tools first, tuned for battery life.
 
-Built on [**43PR/dotfiles**](https://github.com/43PR/dotfiles), with the bar from [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config). 
+Built on [**43PR/dotfiles**](https://github.com/43PR/dotfiles), with the bar from [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config).
+
 Every change made on top of them is documented in [changes.md](docs/changes.md).
 
 ## Documentation

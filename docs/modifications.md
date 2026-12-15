@@ -591,6 +591,20 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### Démarrage : coquille `qiuet` corrigée en `quiet` (15/12/2026)
+- **Constat** : `/proc/cmdline` se terminait par `rw qiuet` : option inconnue, ignorée par le
+  noyau, donc démarrage pas silencieux. Coquille de l'installation de base, dans l'entrée
+  systemd-boot `arch.conf`.
+- **Quoi** : `qiuet` → `quiet` dans `/boot/loader/entries/arch.conf` (original gardé en
+  `arch.conf.avant-quiet`, ignoré par systemd-boot, qui ne lit que les `.conf`).
+- **Vérifié** : la copie de l'entrée contient `quiet` ; effet au prochain redémarrage
+  (`cat /proc/cmdline`). Microcode Intel bien chargé par le hook `microcode` de mkinitcpio
+  (pas de ligne `initrd /intel-ucode.img` nécessaire).
+- **Fichiers dépôt** : `system/boot/loader/entries/arch.conf` (copie de référence).
+- **Hors dépôt** : `/boot/loader/entries/arch.conf`.
+- **Paquets** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

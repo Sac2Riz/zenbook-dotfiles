@@ -583,6 +583,20 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### Boot: `qiuet` typo fixed to `quiet` (15/12/2026)
+- **Finding**: `/proc/cmdline` ended with `rw qiuet`: an unknown option, ignored by the
+  kernel, so the boot was not quiet. Typo from the base install, in the systemd-boot entry
+  `arch.conf`.
+- **What**: `qiuet` → `quiet` in `/boot/loader/entries/arch.conf` (original kept as
+  `arch.conf.avant-quiet`, ignored by systemd-boot, which only reads `.conf` files).
+- **Checked**: the copy of the entry contains `quiet`; takes effect at the next boot
+  (`cat /proc/cmdline`). Intel microcode is loaded by mkinitcpio's `microcode` hook (no
+  `initrd /intel-ucode.img` line needed).
+- **Repository files**: `system/boot/loader/entries/arch.conf` (reference copy).
+- **Outside the repository**: `/boot/loader/entries/arch.conf`.
+- **Packages**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

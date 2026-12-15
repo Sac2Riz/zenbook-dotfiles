@@ -837,6 +837,14 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `qt6-imageformats`
 - **Statut** : actif.
 
+### Astuce du jour : toujours la vache (15/12/2026)
+- **Quoi** : `bin/astuce` n'utilise plus 14 personnages tirés au hasard, mais toujours la
+  vache (personnage par défaut de cowsay), à la demande du propriétaire.
+- **Vérifié** : trois astuces de suite, toutes avec la vache.
+- **Fichiers dépôt** : `bin/astuce`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

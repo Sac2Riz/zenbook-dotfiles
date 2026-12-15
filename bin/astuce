@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# astuce — un raccourci ou une commande de cette config, au hasard, dit par un personnage de
+# astuce — un raccourci ou une commande de cette config, au hasard, dit par la vache de
 # cowsay (ajout personnel). Lancé à l'ouverture de chaque terminal par ~/.zshrc.
 #
 #   astuce            une astuce au hasard
@@ -27,5 +27,5 @@ ligne="$(awk '
 IFS=$'\t' read -r section touches action <<< "$ligne"
 texte="$(printf '%s : %s → %s' "$section" "$touches" "$action" | sed -E 's/\\(.)/\1/g; s/`//g')"
 
-personnages=(default tux dragon turtle koala sheep elephant moose bunny fox llama alpaca kitty small)
-PERL_UNICODE=SDA cowsay -W 60 -f "${personnages[RANDOM % ${#personnages[@]}]}" "$texte"
+# Toujours la vache (personnage par défaut de cowsay).
+PERL_UNICODE=SDA cowsay -W 60 "$texte"

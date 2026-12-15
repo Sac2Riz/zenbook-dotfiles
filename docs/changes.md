@@ -822,6 +822,14 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages**: `qt6-imageformats`
 - **Status**: active.
 
+### Tip of the day: always the cow (15/12/2026)
+- **What**: `bin/astuce` no longer picks one of 14 characters at random, but always uses the
+  cow (cowsay's default character), as requested by the owner.
+- **Checked**: three tips in a row, all with the cow.
+- **Repository files**: `bin/astuce`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

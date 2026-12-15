@@ -1,5 +1,6 @@
-# zenbook-dotfiles
 
+# zenbook-dotfiles
+<img width="2560" height="1704" alt="sfw7gfAXoh" src="https://github.com/user-attachments/assets/89a45165-abf0-41b4-b02c-2dc39b3b83f7" />
 🇬🇧 [English](../README.md) · 🇫🇷 **Français**
 
 Configuration Arch Linux pour l'**ASUS ZenBook Flip 13 (UX362FA)** : Hyprland + Quickshell + waybar,

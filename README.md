@@ -73,6 +73,8 @@ Full list: [keybinds.md](docs/keybinds.md).
 
 ## Installation
 
+New to Linux? Follow the **[step-by-step install guide](https://sac2riz.github.io/zenbook-install-guide/)** (English and French, from the USB stick to the desktop).
+
 ```bash
 git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles
 cd ~/dotfiles

@@ -86,10 +86,26 @@ titre "6. Services utilisateur"
 systemctl --user enable hypridle.service >/dev/null 2>&1 && ok "hypridle activé (veille automatique)." \
     || alerte "hypridle.service introuvable (paquet hypridle installé ?)."
 
-titre "7. Identité git du dépôt (adresse noreply de GitHub, jamais l'adresse personnelle)"
-git -C "$DEPOT" config user.name "Sac2Riz"
-git -C "$DEPOT" config user.email "22239092+Sac2Riz@users.noreply.github.com"
-ok "git : Sac2Riz <22239092+Sac2Riz@users.noreply.github.com>."
+titre "7. Identité git du dépôt (le nom et l'adresse qui signent tes commits)"
+nom="$(git -C "$DEPOT" config user.name || true)"
+mail="$(git -C "$DEPOT" config user.email || true)"
+if [[ -n "$nom" && -n "$mail" ]]; then
+    ok "git : $nom <$mail> (déjà réglé, non modifié)."
+else
+    info "Entrée sans rien taper = passer cette étape."
+    info "Adresse conseillée : celle « noreply » de GitHub (Settings → Emails), pas ton adresse personnelle."
+    read -r -p "   → Nom : " nom
+    [[ -n "$nom" ]] && read -r -p "   → Adresse e-mail : " mail
+    if [[ -n "$nom" && -n "$mail" ]]; then
+        git -C "$DEPOT" config user.name "$nom"
+        git -C "$DEPOT" config user.email "$mail"
+        ok "git : $nom <$mail>."
+    else
+        alerte "Identité git non réglée. Pour le faire plus tard, dans ~/dotfiles :"
+        info 'git config user.name "Ton nom"'
+        info 'git config user.email "ton-adresse@users.noreply.github.com"'
+    fi
+fi
 git -C "$DEPOT" config core.hooksPath .githooks
 ok "Crochet git activé : docs/raccourcis.md, docs/keybinds.md, docs/logiciels.md, docs/packages.md régénérés à chaque commit."
 

@@ -73,6 +73,8 @@ Liste complète : [raccourcis.md](raccourcis.md).
 
 ## Installation
 
+Débutant sous Linux ? Suis le **[guide d'installation pas à pas](https://sac2riz.github.io/zenbook-install-guide/)** (français et anglais, de la clé USB jusqu'au bureau).
+
 ```bash
 git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles
 cd ~/dotfiles

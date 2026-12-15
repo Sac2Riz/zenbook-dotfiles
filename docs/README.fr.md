@@ -1,127 +1,114 @@
-# zenbook-dotfiles
+<div align="center">
 
-🇬🇧 [English](../README.md) · 🇫🇷 **Français**
+<h1>zenbook-dotfiles</h1>
+
+<p>Arch Linux + Hyprland pour l'<b>ASUS ZenBook Flip 13 (UX362FA)</b>, clavier AZERTY</p>
+
+<p><img src="https://img.shields.io/badge/HYPRLAND-0.57-667A82?style=flat&labelColor=101418" height="20" alt="Hyprland 0.57"></p>
+
+<b><a href="#fonctionnalités">Fonctionnalités</a>  ·  <a href="#raccourcis">Raccourcis</a>  ·  <a href="#installation">Installation</a>  ·  <a href="#documentation">Documentation</a></b>
+
+<p>🇬🇧 <a href="../README.md">English</a>  ·  🇫🇷 <b>Français</b></p>
+
+</div>
 
 <img width="2560" height="1704" alt="Capture d'écran du bureau" src="https://github.com/user-attachments/assets/89a45165-abf0-41b4-b02c-2dc39b3b83f7" />
 
-Configuration Arch Linux pour l'**ASUS ZenBook Flip 13 (UX362FA)** : Hyprland + Quickshell + waybar,
-clavier AZERTY, outils en terminal en priorité, réglée pour l'autonomie de la batterie.
+## Fonctionnalités
 
-Construite à partir de [**43PR/dotfiles**](https://github.com/43PR/dotfiles), avec la barre de [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config).
+- **Hyprland** (config Lua) + **Quickshell** : lanceur, notifications, verrouillage, menu d'alimentation, réglages
+- **waybar** : clic sur le Wi-Fi, le Bluetooth ou le son pour ouvrir `wlctl`, `bluetui` ou `wiremix` en fenêtre flottante
+- **Couleurs assorties au fond d'écran**, et un **fond aléatoire** pris dans [`wallpapers/`](../wallpapers) à chaque démarrage
+- Écran de connexion **greetd**, verrouillage / extinction de l'écran / veille automatiques (hypridle)
+- **Outils en terminal d'abord** : yazi, wlctl, bluetui, wiremix, btop
+- Raccourcis adaptés à l'**AZERTY** et aux touches Fn du ZenBook
+- Instantanés **btrfs + snapper** avant et après chaque pacman, swap zram
 
-Chaque modification apportée par-dessus est documentée dans [modifications.md](modifications.md).
+## Raccourcis
 
-## Documentation
+| Raccourci | Action |
+| --- | --- |
+| `Super + T` | Terminal |
+| `Super + D` | Lanceur d'applications |
+| `Super + E` | Gestionnaire de fichiers (yazi) |
+| `Super + B` | Navigateur |
+| `Super + Q` | Fermer la fenêtre |
+| `Super + F` | Plein écran |
+| `Super + Espace` | Fenêtre flottante (bascule) |
+| `Super + & é " ' …` | Aller au bureau 1, 2, 3, 4… |
+| `Super + Maj + & é " ' …` | Envoyer la fenêtre vers un bureau |
+| `Super + W` | Choisir un fond d'écran |
+| `Super + V` | Historique du presse-papiers |
+| `Super + Tab` | Verrouiller l'écran |
+| `Super + ²` | Menu d'alimentation |
+| `Super + F1` / `Super + F2` | Chercher un raccourci / un logiciel installé |
 
-| | Français | English |
-|---|---|---|
-| Tous les raccourcis (comme **Super+F1**) | [raccourcis.md](raccourcis.md) | [keybinds.md](keybinds.md) |
-| Logiciels installés, leur rôle, leur origine (comme **Super+F2**) | [logiciels.md](logiciels.md) | [packages.md](packages.md) |
-| Journal de toutes les modifications, avec la raison et les fichiers touchés | [modifications.md](modifications.md) | [changes.md](changes.md) |
+<details>
+<summary><b>Plus de raccourcis</b></summary>
 
-Les listes des raccourcis et des logiciels sont **générées automatiquement** avant chaque commit (crochet git
-`.githooks/pre-commit` → `aide/generer-docs.sh`) : les raccourcis Hyprland sont lus dans la config
-elle-même, la documentation correspond donc toujours à la machine.
+<br>
 
-## Ce que ça donne
+| Raccourci | Action |
+| --- | --- |
+| `Super + S` | Panneau latéral |
+| `Super + I` | Réglages |
+| `Super + C` | Notes et rappels |
+| `Super + Maj + W` | Afficher / masquer la barre |
+| `Super + :` | Thème sombre / clair |
+| `Super + Maj + C` | Pipette de couleur |
+| `Super + O` | Opacité de la fenêtre |
+| `Super + X` | Disposition de clavier suivante |
+| `Super + M` | Couper le micro |
+| `Super + H / J / K / L` | Changer de fenêtre |
+| `Super + Maj + H / J / K / L` | Déplacer la fenêtre |
+| `Super + Ctrl` / `Super + Alt` (maintenus, glisser sur le pavé tactile) | Déplacer / redimensionner la fenêtre |
+| `Super + molette` | Zoom avant / arrière |
+| `Suppr` / `Maj + Suppr` | Capture d'écran (plein écran / zone) |
+| `Fn + F7` | Rétroéclairage du clavier |
 
-- **Hyprland** (config en Lua) avec les animations, sons et thème de 43PR.
-- **Quickshell** pour le lanceur (Super+D), les notifications et leur panneau, l'écran de verrouillage, le
-  menu d'alimentation, le sélecteur de fonds d'écran (Super+W) et les réglages (Super+I). Sa barre est
-  masquée.
-- **waybar** en haut (config cooxeo) : clic sur le Wi-Fi → `wlctl`, Bluetooth → `bluetui`, son →
-  `wiremix`, chacun dans une fenêtre kitty flottante et centrée ; la cloche affiche le nombre de
-  notifications et ouvre le panneau Quickshell ; le logo ouvre le menu d'alimentation.
-- **Les couleurs suivent le fond d'écran** (matugen) : kitty, GTK, Quickshell et waybar.
-- **Fond d'écran aléatoire à chaque démarrage**, tiré du dossier [`wallpapers/`](../wallpapers).
-- **Écran de connexion** : greetd + tuigreet, puis Hyprland ; le trousseau GNOME (jeton GitHub) est
-  déverrouillé par le mot de passe de connexion.
-- **Écran de verrouillage** (Quickshell) sur le fond d'écran flouté. Veille automatique (hypridle) :
-  verrouillage à 15 min, écran éteint à 30 min, mise en veille à 1 h.
-- **Outils en terminal** : yazi (fichiers, Super+E), wlctl (Wi-Fi), bluetui (Bluetooth), wiremix (son),
-  btop ; VS Code, Firefox, Discord.
-- **AZERTY** : espaces de travail sur la rangée du haut sans Maj (Super+&, Super+é…), Verr. Maj donne
-  aussi les chiffres, touches Fn du ZenBook (volume, luminosité, rétroéclairage du clavier).
-- **Aide-mémoire dans le terminal** : `raccourcis` (Super+F1) et `outils` (Super+F2), avec recherche en
-  direct.
-- **Système** : btrfs + instantanés snapper avant/après chaque pacman (snap-pac), mémoire d'échange zram.
+Liste complète : [raccourcis.md](raccourcis.md).
+
+</details>
 
 ## Installation
 
-### 1. Installation de base d'Arch Linux
+```bash
+git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./pre-install.sh     # fstab, snapper + snap-pac, zram
+./install.sh         # paquets, liens de la config, services
+./post-install.sh    # fonds d'écran, applis par défaut, trousseau, écran de connexion
+```
 
-Installer Arch Linux comme d'habitude (UEFI, un chargeur de démarrage comme systemd-boot), avec :
+Ensuite, redémarrer, se connecter, et lancer `gh auth login` si vous utilisez GitHub.
 
-- **btrfs** sur la partition racine, avec les sous-volumes `@` → `/`, `@home` → `/home`, `@log` →
-  `/var/log`, `@pkg` → `/var/cache/pacman/pkg`, `@snapshots` → `/.snapshots`
-  (options de montage : `noatime,compress=zstd:3,ssd,discard=async,space_cache=v2`) ;
-- ces paquets (pacstrap) :
+> [!important]
+> **Ne jamais déplacer `~/dotfiles`** : chaque fichier de `~/.config` est un lien symbolique vers lui.
 
-```sh
+<details>
+<summary><b>Installation de base d'Arch Linux (avant les scripts)</b></summary>
+
+<br>
+
+- UEFI, un chargeur de démarrage comme systemd-boot, un utilisateur du groupe `wheel`, NetworkManager activé.
+- **btrfs** avec les sous-volumes `@` → `/`, `@home` → `/home`, `@log` → `/var/log`,
+  `@pkg` → `/var/cache/pacman/pkg`, `@snapshots` → `/.snapshots`.
+- Paquets (pacstrap) :
+
+```bash
 base linux linux-firmware intel-ucode btrfs-progs sudo nano man-db networkmanager git \
 mesa vulkan-intel intel-media-driver sof-firmware intel-gpu-tools
 ```
 
-- un utilisateur dans le groupe `wheel` (sudo), NetworkManager activé.
+</details>
 
-### 2. Cette configuration
+## Documentation
 
-```sh
-git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./pre-install.sh     # fstab (sans subvolid=), snapper + snap-pac, zram
-./install.sh         # installateur 43PR : packages.txt (AUR compris), liens de la config, services
-./post-install.sh    # liens, fonds d'écran, réglages, applis par défaut, trousseau, écran de connexion greetd
-```
-
-Puis redémarrer, se connecter sur l'écran tuigreet, et dans la session :
-
-```sh
-gh auth login        # GitHub.com, HTTPS, navigateur : le jeton va dans le trousseau chiffré
-gh auth status       # doit afficher « (keyring) »
-```
-
-Les deux scripts expliquent et font confirmer chaque étape système (sudo), et peuvent être relancés sans
-risque : chaque étape vérifie d'abord si elle est déjà faite.
-
-> **Ne jamais déplacer `~/dotfiles`** : chaque fichier de `~/.config` est un lien symbolique vers lui.
-
-## Fonds d'écran
-
-Mettre ses images (jpg, png, webp) dans [`wallpapers/`](../wallpapers). `~/Pictures/Wallpapers` est un lien
-vers ce dossier : elles apparaissent dans le sélecteur (Super+W), et l'une d'elles est tirée au hasard à
-chaque démarrage (les couleurs suivent). Les vidéos et GIF ne sont pas utilisés, pour la batterie.
-Attention, ce dépôt est public : n'y mettre que des images qu'on a le droit de partager.
-
-## Faire des modifications
-
-Comme `~/.config` pointe vers `~/dotfiles`, modifier la configuration, c'est modifier le dépôt. Ensuite :
-
-```sh
-cd ~/dotfiles
-git add -A && git commit -m "…"   # le crochet régénère les listes des raccourcis et des logiciels
-git push
-```
-
-- Les fichiers hors de `~/.config` (dans `/etc`) sont copiés dans [`system/`](../system), avec leur chemin réel.
-- Un nouveau paquet à garder va dans `packages.txt` (section « Ajouts personnels »).
-- Une nouvelle étape de réinstallation va dans `pre-install.sh` ou `post-install.sh`.
-- Chaque modification est notée dans `docs/modifications.md` et `docs/changes.md`.
-
-## Confidentialité
-
-Aucun secret n'est stocké ici : le jeton GitHub est dans le trousseau GNOME (`.config/gh/` est ignoré par
-git), et aucun nom ni mot de passe de réseau Wi-Fi n'est jamais écrit dans le dépôt.
+[Raccourcis](raccourcis.md)  ·  [Logiciels installés](logiciels.md)  ·  [Journal des modifications](modifications.md)
 
 ## Crédits
 
-- [**43PR/dotfiles**](https://github.com/43PR/dotfiles) par 43PR : la base de cette configuration
-  (Hyprland, Quickshell, thème, installateur), licence MIT.
-- [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config) par cooxeo : la configuration de
-  waybar (adaptée : clics, icône de notifications, couleurs).
-- Et les projets sur lesquels ils reposent : Hyprland, Quickshell, waybar, matugen, awww, kitty, yazi,
-  wlctl, bluetui, wiremix, greetd/tuigreet…
+- [**43PR/dotfiles**](https://github.com/43PR/dotfiles) : la base de cette configuration (MIT).
+- [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config) : la configuration de waybar.
 
-## Licence
-
-MIT, voir [LICENSE](../LICENSE) (copyright d'origine 43PR ; modifications par Sac2Riz).
+Licence MIT, voir [LICENSE](../LICENSE).

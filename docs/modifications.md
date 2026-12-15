@@ -618,6 +618,22 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### README allégés, sur le modèle de celui de 43PR (15/12/2026)
+- **Quoi** : `README.md` et `docs/README.fr.md` réécrits : en-tête centré (titre, phrase,
+  badge Hyprland 0.57 seul, navigation Fonctionnalités · Raccourcis · Installation ·
+  Documentation, langues), capture, 7 fonctionnalités, tableau de 14 raccourcis essentiels
+  (le reste replié dans « Plus de raccourcis », avec le lien vers la liste complète),
+  installation en 5 commandes (socle Arch replié), une ligne de liens de documentation,
+  crédits. Retirés : « Modifier la config », « Confidentialité », détail du générateur et
+  des fonds d'écran (les règles restent dans CLAUDE.md, le détail dans ce journal).
+- **À savoir** : les deux tableaux de raccourcis du README sont écrits à la main (la liste
+  complète, elle, est générée) : à mettre à jour si un de ces raccourcis change.
+- **Vérifié** : rendu par l'API Markdown de GitHub (tableaux, blocs repliables, encadré,
+  liens relatifs).
+- **Fichiers dépôt** : `README.md`, `docs/README.fr.md`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

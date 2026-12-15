@@ -27,6 +27,8 @@ Règles
  aide/hyprland.en.txt ; un nouveau paquet dans aide/outils.txt ET aide/outils.en.txt.
  docs/raccourcis.md, docs/keybinds.md, docs/logiciels.md, docs/packages.md sont générés par le crochet
  pre-commit (aide/generer-docs.sh) : ne pas les modifier à la main
+-README.md et docs/README.fr.md : courts (modèle 43PR) ; leurs tableaux de raccourcis
+ sont écrits à la main : les mettre à jour si un de ces raccourcis change
 -Un nouveau fichier dans ~/dotfiles/.config doit être relié dans ~/.config (ln -s), comme
  le ferait install.sh
 -Nouveaux paquets : les ajouter à packages.txt dans la section « # Ajouts personnels »

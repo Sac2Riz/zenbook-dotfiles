@@ -609,6 +609,22 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### Lighter READMEs, modeled on 43PR's (15/12/2026)
+- **What**: `README.md` and `docs/README.fr.md` rewritten: centered header (title, tagline,
+  Hyprland 0.57 badge only, Features · Keybinds · Installation · Documentation navigation,
+  languages), screenshot, 7 features, table of 14 essential keybindings (the rest folded in
+  « More keybinds », with the link to the full list), install in 5 commands (Arch base
+  folded), one line of documentation links, credits. Removed: « Making changes »,
+  « Privacy », generator and wallpaper details (the rules stay in CLAUDE.md, the details in
+  this journal).
+- **Note**: the README's two keybinding tables are written by hand (the full list is
+  generated): update them if one of these keybindings changes.
+- **Checked**: rendered with GitHub's Markdown API (tables, folded blocks, alert, relative
+  links).
+- **Repository files**: `README.md`, `docs/README.fr.md`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

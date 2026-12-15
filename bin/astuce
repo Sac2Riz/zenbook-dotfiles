@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# astuce — un raccourci ou une commande de cette config, au hasard, dit par un personnage de
+# cowsay (ajout personnel). Lancé à l'ouverture de chaque terminal par ~/.zshrc.
+#
+#   astuce            une astuce au hasard
+#   astuce mot        une astuce au hasard parmi celles qui contiennent « mot » (ex. astuce yazi)
+#
+# Source : docs/raccourcis.md (généré à chaque commit depuis la vraie config, comme Super+F1).
+# PERL_UNICODE : cowsay compte alors les caractères (é, →) et non les octets : bulle alignée.
+DEPOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+SOURCE="$DEPOT/docs/raccourcis.md"
+[[ -r "$SOURCE" ]] || exit 0
+command -v cowsay >/dev/null || exit 0
+
+# Lignes de tableau « | touches | action | », précédées du nom de la section (« kitty »,
+# « Hyprland »…) ; caractères Markdown échappés (\_ \[ …) remis tels quels.
+ligne="$(awk '
+    /^## / { s = substr($0, 4); sub(/ ·.*/, "", s); sub(/ \(.*/, "", s); next }
+    s == "Sommaire" { next }
+    /^\| / && !/^\| (Touches|Commande)/ && !/^\|---/ {
+        n = split($0, c, / \| /)
+        if (n < 2) next
+        k = c[1]; sub(/^\| /, "", k); a = c[2]; sub(/ \|$/, "", a)
+        print s "\t" k "\t" a
+    }' "$SOURCE" | grep -i -F -- "${1:-}" | shuf -n 1)"
+[[ -n "$ligne" ]] || exit 0
+IFS=$'\t' read -r section touches action <<< "$ligne"
+texte="$(printf '%s : %s → %s' "$section" "$touches" "$action" | sed -E 's/\\(.)/\1/g; s/`//g')"
+
+personnages=(default tux dragon turtle koala sheep elephant moose bunny fox llama alpaca kitty small)
+PERL_UNICODE=SDA cowsay -W 60 -f "${personnages[RANDOM % ${#personnages[@]}]}" "$texte"

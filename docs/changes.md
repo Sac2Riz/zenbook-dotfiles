@@ -688,6 +688,36 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages**: `cowsay` `momoisay`
 - **Status**: active.
 
+### Tip of the day, Momoi (Super+Shift+M, screensaver), `maj` command (15/12/2026)
+- **Tip of the day**: `bin/astuce` picks a random line of `docs/raccourcis.md` (keybinding or
+  command, with its section) and has a cowsay character say it (14 chosen animals). Run by
+  `.zshrc` when each terminal opens, except in VS Code's terminal and outside a terminal
+  (`-t 1`). `astuce yazi`: a tip on a topic. 25 ms. `PERL_UNICODE=SDA`: cowsay counts
+  characters (é, →), not bytes, so the bubble is aligned.
+- **Super+Shift+M**: animated Momoi (`momoisay -a`) in a floating, centered 900×600 kitty;
+  any key or Super+Shift+M closes it (`scripts/momoi.sh fenetre`, `momoi` rule).
+- **Screensaver**: after 10 min idle, hypridle opens « freestyle » Momoi (`momoisay -f`) in
+  fullscreen (`momoi.sh veille`, `momoi-veille` rule); `on-resume` closes it at the slightest
+  activity (keyboard, touchpad, mouse). Also closed right before the lock (15 min): no
+  animation behind the locked screen. Disabled during videos (players inhibit idle).
+- **`maj`**: Arch news (`yay -Pw`) then confirmation, `yay -Syu`, result said by cowsay
+  (number of changed packages, or a dragon on failure), list of `.pacnew` files in /etc, and
+  a reboot warning if the kernel changed (running kernel's modules gone).
+- **Checked**: `hyprctl configerrors` empty; windows tested live (fullscreen 1920×1080 then
+  closed; floating 900×600 then closed); hypridle restarted, 4 rules loaded; `maj` messages
+  and checks (kernel, .pacnew) tested without running the update; tip shown in a real
+  terminal, absent outside a terminal.
+- **To test by the owner**: the screensaver after 10 min and closing it with the touchpad; a
+  real update with `maj`.
+- **Repository files**: `bin/astuce`, `bin/maj`, `.config/.zshrc`,
+  `.config/hypr/scripts/momoi.sh`, `.config/hypr/rules.lua`, `.config/hypr/keybinds.lua`,
+  `.config/hypr/hypridle.conf`, `post-install.sh`, `aide/raccourcis.txt`,
+  `aide/raccourcis.en.txt`, `aide/hyprland.en.txt`, `README.md`, `docs/README.fr.md`.
+- **Outside the repository**: links `~/.local/bin/astuce`, `~/.local/bin/maj` (created by
+  post-install.sh) and `~/.config/hypr/scripts/momoi.sh`.
+- **Packages**: none (cowsay and momoisay already installed).
+- **Status**: active.
+
 ---
 
 ## Reinstall

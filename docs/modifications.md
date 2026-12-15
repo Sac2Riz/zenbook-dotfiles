@@ -699,6 +699,37 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `cowsay` `momoisay`
 - **Statut** : actif.
 
+### Astuce du jour, Momoi (Super+Maj+M, économiseur d'écran), commande `maj` (15/12/2026)
+- **Astuce du jour** : `bin/astuce` tire au hasard une ligne de `docs/raccourcis.md` (raccourci
+  ou commande, avec sa section) et la fait dire par un personnage de cowsay (14 animaux
+  choisis). Lancée par `.zshrc` à l'ouverture de chaque terminal, sauf dans celui de VS Code
+  et hors terminal (`-t 1`). `astuce yazi` : une astuce sur un thème. 25 ms.
+  `PERL_UNICODE=SDA` : cowsay compte les caractères (é, →) et non les octets, bulle alignée.
+- **Super+Maj+M** : Momoi animée (`momoisay -a`) dans un kitty flottant centré 900×600 ; une
+  touche ou Super+Maj+M la ferme (`scripts/momoi.sh fenetre`, règle `momoi`).
+- **Économiseur d'écran** : à 10 min sans activité, hypridle ouvre Momoi « freestyle »
+  (`momoisay -f`) en plein écran (`momoi.sh veille`, règle `momoi-veille`) ; `on-resume` la
+  ferme à la moindre activité (clavier, pavé tactile, souris). Fermée aussi juste avant le
+  verrouillage (15 min) : pas d'animation derrière l'écran verrouillé. Désactivé pendant
+  les vidéos (les lecteurs bloquent la mise en veille).
+- **`maj`** : nouvelles d'Arch (`yay -Pw`) puis confirmation, `yay -Syu`, résultat dit par
+  cowsay (nombre de paquets changés, ou dragon en cas d'échec), liste des `.pacnew` de /etc,
+  et avertissement de redémarrage si le noyau a changé (modules du noyau en cours absents).
+- **Vérifié** : `hyprctl configerrors` vide ; fenêtres testées en direct (plein écran
+  1920×1080 puis fermée ; flottante 900×600 puis fermée) ; hypridle redémarré, 4 règles
+  chargées ; messages de `maj` et détections (noyau, .pacnew) testés sans lancer la mise à
+  jour ; astuce affichée dans un vrai terminal, absente hors terminal.
+- **À tester par le propriétaire** : l'économiseur après 10 min et sa fermeture au pavé
+  tactile ; une vraie mise à jour avec `maj`.
+- **Fichiers dépôt** : `bin/astuce`, `bin/maj`, `.config/.zshrc`,
+  `.config/hypr/scripts/momoi.sh`, `.config/hypr/rules.lua`, `.config/hypr/keybinds.lua`,
+  `.config/hypr/hypridle.conf`, `post-install.sh`, `aide/raccourcis.txt`,
+  `aide/raccourcis.en.txt`, `aide/hyprland.en.txt`, `README.md`, `docs/README.fr.md`.
+- **Hors dépôt** : liens `~/.local/bin/astuce`, `~/.local/bin/maj` (créés par post-install.sh)
+  et `~/.config/hypr/scripts/momoi.sh`.
+- **Paquets** : aucun (cowsay et momoisay déjà installés).
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

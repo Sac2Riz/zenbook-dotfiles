@@ -78,3 +78,4 @@ piste suivante                                             | next track
 piste précédente                                           | previous track
 loupe : zoomer                                             | magnifier: zoom in
 loupe : dézoomer                                           | magnifier: zoom out
+Momoi animée (momoisay) en fenêtre flottante ; une touche pour fermer | animated Momoi (momoisay) in a floating window; any key to close

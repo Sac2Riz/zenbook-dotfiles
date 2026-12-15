@@ -75,6 +75,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | Super+Ctrl+→ | resize: wider |
 | Super+Ctrl+↑ | resize: shorter |
 | Super+Ctrl+↓ | resize: taller |
+| Super+Shift+M | animated Momoi (momoisay) in a floating window; any key to close |
 
 ## Hyprland · workspaces (top row, without Shift)
 
@@ -390,6 +391,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 |---|---|
 | startup | tuigreet login screen: username (remembered), password, then Hyprland |
 | Ctrl+Alt+F2 | rescue console (if the login screen does not work) |
+| 10 min idle | screensaver: Momoi in fullscreen, closed at the slightest movement (keyboard, touchpad) |
 | 15 min idle | screen lock |
 | 30 min idle | screen off |
 | 1 h idle | suspend |
@@ -401,11 +403,13 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 
 | Keys | Action |
 |---|---|
+| maj | update everything (Arch news, yay -Syu, result, .pacnew, reboot?) |
 | sudo pacman -Syu | update everything (official repositories) |
 | yay | update everything, AUR included |
 | sudo pacman -S name / yay -S name | install (official / AUR) |
 | sudo pacman -Rns name | uninstall with its unneeded dependencies |
 | pacman -Qdtq | list dependencies no longer needed (orphans) |
+| astuce \[word\] | a random tip (shown when a terminal opens), e.g. astuce yazi |
 | outils --tout | installed software, including background packages and dependencies (hidden by Super+F2) |
 
 ## Commands: snapper snapshots

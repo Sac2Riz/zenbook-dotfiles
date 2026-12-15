@@ -58,6 +58,7 @@
 | `Super + Shift + C` | Color picker |
 | `Super + O` | Window opacity |
 | `Super + M` | Mute microphone |
+| `Super + Shift + M` | Momoi (momoisay) |
 | `Super + ← ↑ → ↓` | Focus window |
 | `Super + Shift + ← ↑ → ↓` | Move window |
 | `Super + Ctrl + ← ↑ → ↓` | Resize window |

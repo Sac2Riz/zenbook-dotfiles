@@ -237,6 +237,7 @@ claude --continue        | (in the terminal) resume the last conversation
 # Sources: /etc/greetd/config.toml, ~/.config/hypr/hypridle.conf.
 startup                        | tuigreet login screen: username (remembered), password, then Hyprland
 Ctrl+Alt+F2                    | rescue console (if the login screen does not work)
+10 min idle                    | screensaver: Momoi in fullscreen, closed at the slightest movement (keyboard, touchpad)
 15 min idle                    | screen lock
 30 min idle                    | screen off
 1 h idle                       | suspend
@@ -244,11 +245,13 @@ systemctl --user stop hypridle | disable automatic sleep until the next session 
 
 # Source: pacman --help, yay --help.
 [Commands: packages | packages]
+maj                                        | update everything (Arch news, yay -Syu, result, .pacnew, reboot?)
 sudo pacman -Syu                           | update everything (official repositories)
 yay                                        | update everything, AUR included
 sudo pacman -S name / yay -S name          | install (official / AUR)
 sudo pacman -Rns name                      | uninstall with its unneeded dependencies
 pacman -Qdtq                               | list dependencies no longer needed (orphans)
+astuce [word]                              | a random tip (shown when a terminal opens), e.g. astuce yazi
 outils --tout                              | installed software, including background packages and dependencies (hidden by Super+F2)
 ! Package to keep: add it to packages.txt, « Ajouts personnels » section (otherwise not reinstalled).
 

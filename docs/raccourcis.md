@@ -75,6 +75,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | Super+Ctrl+→ | redimensionner : plus large |
 | Super+Ctrl+↑ | redimensionner : moins haute |
 | Super+Ctrl+↓ | redimensionner : plus haute |
+| Super+Maj+M | Momoi animée (momoisay) en fenêtre flottante ; une touche pour fermer |
 
 ## Hyprland · espaces de travail (rangée du haut, sans Maj)
 
@@ -390,6 +391,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 |---|---|
 | démarrage | écran de connexion tuigreet : identifiant (mémorisé), mot de passe, puis Hyprland |
 | Ctrl+Alt+F2 | console de secours (si l'écran de connexion ne marche pas) |
+| 10 min sans activité | économiseur d'écran : Momoi en plein écran, fermé au moindre mouvement (clavier, pavé) |
 | 15 min sans activité | verrouillage de l'écran |
 | 30 min sans activité | écran éteint |
 | 1 h sans activité | mise en veille |
@@ -401,11 +403,13 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 
 | Touches | Action |
 |---|---|
+| maj | tout mettre à jour (nouvelles d'Arch, yay -Syu, résultat, .pacnew, redémarrage ?) |
 | sudo pacman -Syu | tout mettre à jour (dépôts officiels) |
 | yay | tout mettre à jour, AUR compris |
 | sudo pacman -S nom / yay -S nom | installer (officiel / AUR) |
 | sudo pacman -Rns nom | désinstaller avec ses dépendances inutiles |
 | pacman -Qdtq | lister les dépendances devenues inutiles (orphelins) |
+| astuce \[mot\] | une astuce au hasard (affichée à l'ouverture du terminal), ex. astuce yazi |
 | outils --tout | logiciels installés, y compris arrière-plan et dépendances (Super+F2 les masque) |
 
 ## Commandes : instantanés snapper

@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# maj — met tout le système à jour (dépôts officiels + AUR), puis annonce le résultat
+# (ajout personnel).
+#   1. dernières nouvelles d'Arch Linux : certaines demandent une action manuelle AVANT la
+#      mise à jour (https://archlinux.org/news/) ;
+#   2. yay -Syu : tout mettre à jour (mot de passe demandé ; snap-pac prend un instantané
+#      snapper avant et après, pour revenir en arrière si besoin) ;
+#   3. résultat dit par cowsay : nombre de paquets mis à jour, ou échec ;
+#   4. fichiers .pacnew à examiner (nouvelle version d'un fichier de config que pacman n'a
+#      pas écrasé) et redémarrage nécessaire si le noyau a été mis à jour.
+# Les paquets de pkgbuilds/ (momoisay) ne viennent d'aucun dépôt : yay les signale
+# « not in AUR », c'est normal.
+set -uo pipefail
+
+dire() {   # dire <personnage> <texte>
+    if command -v cowsay >/dev/null; then
+        PERL_UNICODE=SDA cowsay -W 60 -f "$1" "$2"
+    else
+        printf '\n%s\n' "$2"
+    fi
+}
+
+printf '\033[1;34m== Nouvelles d'\''Arch Linux ==\033[0m\n'
+nouvelles="$(yay -Pw 2>/dev/null)"
+if [[ -n "$nouvelles" ]]; then
+    printf '%s\n' "$nouvelles"
+    printf '\033[33m   Lis-les avant de continuer : certaines demandent une action manuelle.\033[0m\n'
+else
+    echo "   Aucune nouvelle récente."
+fi
+
+read -r -p "   → Lancer la mise à jour ? [O/n] " r
+[[ -z "$r" || "$r" =~ ^[oOyY] ]] || exit 0
+
+avant="$(pacman -Q)"
+printf '\n\033[1;34m== Mise à jour (yay -Syu) ==\033[0m\n'
+yay -Syu
+code=$?
+apres="$(pacman -Q)"
+nombre="$(comm -13 <(sort <<< "$avant") <(sort <<< "$apres") | grep -c .)"
+
+echo
+if (( code != 0 )); then
+    dire dragon "La mise à jour a échoué ou a été annulée (code $code). Relis les messages ci-dessus. Si des paquets ont changé, snapper a pris un instantané : sudo snapper list."
+elif (( nombre == 0 )); then
+    dire tux "Déjà à jour, rien à faire !"
+else
+    dire default "Système à jour ! $nombre paquets mis à jour ou ajoutés."
+fi
+
+# Fichiers de config livrés par une mise à jour, à comparer avec les tiens.
+pacnew="$(find /etc -name '*.pacnew' 2>/dev/null)"
+if [[ -n "$pacnew" ]]; then
+    printf '\n\033[33m! Fichiers .pacnew à examiner (nouvelle config proposée, la tienne est gardée) :\033[0m\n'
+    printf '   %s\n' $pacnew
+fi
+# Noyau mis à jour : les modules du noyau en cours ne sont plus sur le disque.
+if [[ ! -d "/usr/lib/modules/$(uname -r)" ]]; then
+    printf '\n\033[33m! Le noyau a été mis à jour : redémarre pour l'\''utiliser.\033[0m\n'
+fi
+exit "$code"

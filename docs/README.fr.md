@@ -58,6 +58,7 @@
 | `Super + Maj + C` | Pipette de couleur |
 | `Super + O` | Opacité de la fenêtre |
 | `Super + M` | Couper le micro |
+| `Super + Maj + M` | Momoi (momoisay) |
 | `Super + ← ↑ → ↓` | Changer de fenêtre |
 | `Super + Maj + ← ↑ → ↓` | Déplacer la fenêtre |
 | `Super + Ctrl + ← ↑ → ↓` | Redimensionner la fenêtre |

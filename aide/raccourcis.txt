@@ -236,6 +236,7 @@ claude --continue        | (dans le terminal) reprendre la dernière conversatio
 # Sources : /etc/greetd/config.toml, ~/.config/hypr/hypridle.conf.
 démarrage                      | écran de connexion tuigreet : identifiant (mémorisé), mot de passe, puis Hyprland
 Ctrl+Alt+F2                    | console de secours (si l'écran de connexion ne marche pas)
+10 min sans activité           | économiseur d'écran : Momoi en plein écran, fermé au moindre mouvement (clavier, pavé)
 15 min sans activité           | verrouillage de l'écran
 30 min sans activité           | écran éteint
 1 h sans activité              | mise en veille
@@ -243,11 +244,13 @@ systemctl --user stop hypridle | désactiver la veille automatique jusqu'à la p
 
 # Source : pacman --help, yay --help.
 [Commandes : paquets | paquets]
+maj                                        | tout mettre à jour (nouvelles d'Arch, yay -Syu, résultat, .pacnew, redémarrage ?)
 sudo pacman -Syu                           | tout mettre à jour (dépôts officiels)
 yay                                        | tout mettre à jour, AUR compris
 sudo pacman -S nom / yay -S nom            | installer (officiel / AUR)
 sudo pacman -Rns nom                       | désinstaller avec ses dépendances inutiles
 pacman -Qdtq                               | lister les dépendances devenues inutiles (orphelins)
+astuce [mot]                               | une astuce au hasard (affichée à l'ouverture du terminal), ex. astuce yazi
 outils --tout                              | logiciels installés, y compris arrière-plan et dépendances (Super+F2 les masque)
 ! Paquet gardé : l'ajouter à packages.txt, section « Ajouts personnels » (sinon pas réinstallé).
 

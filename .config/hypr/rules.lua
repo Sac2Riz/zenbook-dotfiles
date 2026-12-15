@@ -88,3 +88,18 @@ hl.window_rule({
     center = true,
     size = "900 600",
 })
+
+-- Momoi (ajout personnel, voir scripts/momoi.sh) : Super+Maj+M en fenêtre flottante centrée,
+-- et économiseur d'écran en plein écran (hypridle, 10 min)
+hl.window_rule({
+    name = "momoi",
+    match = { class = "^(momoi)$" },
+    float = true,
+    center = true,
+    size = "900 600",
+})
+hl.window_rule({
+    name = "momoi-veille",
+    match = { class = "^(momoi-veille)$" },
+    fullscreen = true,
+})

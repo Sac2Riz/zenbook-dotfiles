@@ -91,3 +91,8 @@ ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=245'
 
 theme() { python3 "$HOME/.config/43pr/bin/theme.py" "$@"; }
 export PATH="$HOME/.local/bin:$PATH"
+
+# Astuce du jour (ajout personnel) : un raccourci ou une commande au hasard, dit par un
+# personnage de cowsay, à l'ouverture du terminal (pas dans le terminal de VS Code, ni hors
+# terminal). « astuce yazi » : une astuce sur un thème. Désactiver : commenter la ligne.
+[[ -t 1 && "${TERM_PROGRAM:-}" != vscode ]] && command -v astuce >/dev/null && astuce

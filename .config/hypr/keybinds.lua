@@ -295,6 +295,7 @@ qs ipc call mic state "$m"
 ']==]
 bind(mainMod .. " + " .. mic_key, hl.dsp.exec_cmd(mic_toggle_cmd))
 bind("XF86AudioMicMute", hl.dsp.exec_cmd(mic_toggle_cmd), { locked = true })
+bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/momoi.sh fenetre")) -- aide: Momoi animée (momoisay) en fenêtre flottante ; une touche pour fermer
 
 -- Aide-mémoire (ajout personnel) : fenêtre kitty flottante, voir rules.lua
 bind(mainMod .. " + F1", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/raccourcis")) -- aide: aide-mémoire des raccourcis (recherche)

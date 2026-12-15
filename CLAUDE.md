@@ -16,22 +16,22 @@ Règles
 -Avant de modifier un fichier, le lire et me montrer le changement prévu
 -Après chaque modification de config Hyprland : `hyprctl reload` puis vérifier `hyprctl configerrors`
 -Un commit git par tâche terminée, avec un message clair en français
--Après chaque tâche, mettre à jour ~/dotfiles/MODIFICATIONS.md avant le commit :
+-Après chaque tâche, mettre à jour ~/dotfiles/modifications.md avant le commit :
  quoi, pourquoi (cause trouvée), fichiers du dépôt touchés, paquets installés,
  changements hors dépôt (copiés dans ~/dotfiles/system/ en reproduisant leur chemin),
- statut (actif / abandonné avec date) ; et la même entrée traduite en anglais dans CHANGES.md
+ statut (actif / abandonné avec date) ; et la même entrée traduite en anglais dans changes.md
 -Réinstallation : toute nouvelle étape va dans pre-install.sh ou post-install.sh
  (expliquée, confirmée si sudo, sautée si déjà faite), plus en commande à copier
 -Documentation bilingue : un raccourci ajouté à la main va dans aide/raccourcis.txt ET
  aide/raccourcis.en.txt ; une description Hyprland nouvelle (« -- aide: » ou devinée) dans
  aide/hyprland.en.txt ; un nouveau paquet dans aide/outils.txt ET aide/outils.en.txt.
- RACCOURCIS.md, KEYBINDS.md, LOGICIELS.md, PACKAGES.md sont générés par le crochet
+ raccourcis.md, keybinds.md, logiciels.md, packages.md sont générés par le crochet
  pre-commit (aide/generer-docs.sh) : ne pas les modifier à la main
 -Un nouveau fichier dans ~/dotfiles/.config doit être relié dans ~/.config (ln -s), comme
  le ferait install.sh
 -Nouveaux paquets : les ajouter à packages.txt dans la section « # Ajouts Kévin »
 -Ne jamais lancer d'outil réseau interactif (wlctl, nmtui, bluetui…) en test automatique :
  vérifier seulement qu'ils démarrent avec --version ou --help (incident du 14/12/2026,
- voir MODIFICATIONS.md). Ne jamais écrire de mot de passe ni de nom (SSID) de
+ voir modifications.md). Ne jamais écrire de mot de passe ni de nom (SSID) de
  réseau Wi-Fi, ni jeton, ni adresse e-mail personnelle dans le dépôt : il est public sur
  GitHub (identité git : adresse noreply)

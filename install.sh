@@ -68,7 +68,7 @@ USER_SERVICES=(
     "pipewire:pipewire.socket"
     "pipewire-pulse:pipewire-pulse.socket"
     "wireplumber:wireplumber.service"
-    "hypridle:hypridle.service"      # Ajout Kévin : mise en veille auto (MODIFICATIONS.md)
+    "hypridle:hypridle.service"      # Ajout Kévin : mise en veille auto (modifications.md)
     "gnome-keyring:gnome-keyring-daemon.socket"  # Ajout Kévin : trousseau (jeton gh)
 )
 

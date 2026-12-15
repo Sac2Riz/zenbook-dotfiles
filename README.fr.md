@@ -7,15 +7,15 @@ clavier AZERTY, outils en terminal en priorité, réglée pour l'autonomie de la
 
 Construite à partir de [**43PR/dotfiles**](https://github.com/43PR/dotfiles), avec la barre de
 [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config). Chaque modification apportée par-dessus
-est documentée dans [MODIFICATIONS.md](MODIFICATIONS.md).
+est documentée dans [modifications.md](modifications.md).
 
 ## Documentation
 
 | | Français | English |
 |---|---|---|
-| Tous les raccourcis (comme **Super+F1**) | [RACCOURCIS.md](RACCOURCIS.md) | [KEYBINDS.md](KEYBINDS.md) |
-| Logiciels installés, leur rôle, leur origine (comme **Super+F2**) | [LOGICIELS.md](LOGICIELS.md) | [PACKAGES.md](PACKAGES.md) |
-| Journal de toutes les modifications, avec la raison et les fichiers touchés | [MODIFICATIONS.md](MODIFICATIONS.md) | [CHANGES.md](CHANGES.md) |
+| Tous les raccourcis (comme **Super+F1**) | [raccourcis.md](raccourcis.md) | [keybinds.md](keybinds.md) |
+| Logiciels installés, leur rôle, leur origine (comme **Super+F2**) | [logiciels.md](logiciels.md) | [packages.md](packages.md) |
+| Journal de toutes les modifications, avec la raison et les fichiers touchés | [modifications.md](modifications.md) | [changes.md](changes.md) |
 
 Les listes des raccourcis et des logiciels sont **générées automatiquement** avant chaque commit (crochet git
 `.githooks/pre-commit` → `aide/generer-docs.sh`) : les raccourcis Hyprland sont lus dans la config
@@ -104,7 +104,7 @@ git push
 - Les fichiers hors de `~/.config` (dans `/etc`) sont copiés dans [`system/`](system), avec leur chemin réel.
 - Un nouveau paquet à garder va dans `packages.txt` (section « Ajouts Kévin »).
 - Une nouvelle étape de réinstallation va dans `pre-install.sh` ou `post-install.sh`.
-- Chaque modification est notée dans `MODIFICATIONS.md` et `CHANGES.md`.
+- Chaque modification est notée dans `modifications.md` et `changes.md`.
 
 ## Confidentialité
 

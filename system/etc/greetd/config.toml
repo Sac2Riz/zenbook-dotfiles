@@ -1,4 +1,4 @@
-# /etc/greetd/config.toml (ajout Kévin, 15/12/2026) — copie de référence, voir MODIFICATIONS.md
+# /etc/greetd/config.toml (ajout Kévin, 15/12/2026) — copie de référence, voir modifications.md
 # Écran de connexion texte (tuigreet) sur tty1, qui lance Hyprland après le mot de passe.
 
 [terminal]

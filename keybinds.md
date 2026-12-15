@@ -1,6 +1,6 @@
 # Keybindings
 
-🇬🇧 [English](KEYBINDS.md) · 🇫🇷 [Français](RACCOURCIS.md)
+🇬🇧 [English](keybinds.md) · 🇫🇷 [Français](raccourcis.md)
 
 > Generated automatically by `aide/generer-docs.sh` (git pre-commit hook): do not edit by hand.
 

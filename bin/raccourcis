@@ -3,8 +3,8 @@
 
   raccourcis            ouvre la liste dans fzf (tapez « volume », « yazi »…, Échap pour quitter)
   raccourcis --texte    affiche la liste sans fzf
-  raccourcis --markdown liste en Markdown (RACCOURCIS.md, voir aide/generer-docs.sh)
-  … --en                en anglais (KEYBINDS.md) : aide/raccourcis.en.txt + aide/hyprland.en.txt
+  raccourcis --markdown liste en Markdown (raccourcis.md, voir aide/generer-docs.sh)
+  … --en                en anglais (keybinds.md) : aide/raccourcis.en.txt + aide/hyprland.en.txt
 
 Sources :
   1. Hyprland : lu AUTOMATIQUEMENT en exécutant la vraie config (aide/extraire-raccourcis.lua).
@@ -239,13 +239,13 @@ def fichier_manuel():
 
 def markdown(toutes, inconnus):
     if EN:
-        lignes = md_entete("Keybindings", "KEYBINDS.md", "RACCOURCIS.md", EN,
+        lignes = md_entete("Keybindings", "keybinds.md", "raccourcis.md", EN,
                            "All keybindings of this setup (French AZERTY keyboard). Same content as "
                            "**Super+F1** (`raccourcis` command). Hyprland keybindings are read from the "
                            "config itself; the other sections come from `aide/raccourcis.en.txt`.")
         cols = "| Keys | Action |"
     else:
-        lignes = md_entete("Raccourcis", "KEYBINDS.md", "RACCOURCIS.md", EN,
+        lignes = md_entete("Raccourcis", "keybinds.md", "raccourcis.md", EN,
                            "Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que "
                            "**Super+F1** (commande `raccourcis`). Les raccourcis Hyprland sont lus dans la "
                            "config elle-même ; les autres sections viennent de `aide/raccourcis.txt`.")

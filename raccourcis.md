@@ -1,6 +1,6 @@
 # Raccourcis
 
-🇬🇧 [English](KEYBINDS.md) · 🇫🇷 [Français](RACCOURCIS.md)
+🇬🇧 [English](keybinds.md) · 🇫🇷 [Français](raccourcis.md)
 
 > Généré automatiquement par `aide/generer-docs.sh` (crochet git pre-commit) : ne pas modifier à la main.
 

@@ -1,6 +1,6 @@
 # Journal des modifications
 
-🇬🇧 [English](CHANGES.md) · 🇫🇷 Français
+🇬🇧 [English](changes.md) · 🇫🇷 Français
 
 Machine : ASUS ZenBook Flip 13 UX362FA (i7-8565U, Intel UHD 620, 8 Go RAM, 1920x1080)
 Système : Arch Linux, btrfs + snapper, Hyprland + Quickshell + waybar
@@ -283,7 +283,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   `hyprctl binds`), touches Fn, hypridle, outils en terminal, paquets, snapper, git, gh.
 - **Pourquoi** : retrouver rapidement les raccourcis et commandes de cette installation.
 - **Fichiers dépôt** : `AIDE-MEMOIRE.md` (à mettre à jour quand un raccourci change).
-- **Statut** : remplacé (15/12/2026) par RACCOURCIS.md / KEYBINDS.md, générés automatiquement ;
+- **Statut** : remplacé (15/12/2026) par raccourcis.md / keybinds.md, générés automatiquement ;
   `AIDE-MEMOIRE.md` supprimé.
 
 ### Commandes `raccourcis` et `outils` (Super+F1 / Super+F2) (14/12/2026)
@@ -513,7 +513,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   compilé seul) ; snapper doit être configuré avant, pour que snap-pac trouve la config.
 - **Testé** : syntaxe des deux scripts ; `post-install.sh` lancé sur cette machine : rien à
   changer, aucune question (tout déjà en place).
-- **Fichiers dépôt** : `pre-install.sh`, `post-install.sh`, `MODIFICATIONS.md` (Réinstallation).
+- **Fichiers dépôt** : `pre-install.sh`, `post-install.sh`, `modifications.md` (Réinstallation).
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
@@ -529,13 +529,13 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
     cooxeo/waybar-config) ; `LICENSE` : MIT de 43PR + ligne pour les modifications ;
   - fichiers générés par `aide/generer-docs.sh`, lancé avant chaque commit par le crochet
     `.githooks/pre-commit` (`core.hooksPath`, activé par `post-install.sh`) :
-    `RACCOURCIS.md` / `KEYBINDS.md` (`raccourcis --markdown [--en]`) et `LOGICIELS.md` /
-    `PACKAGES.md` (`outils --markdown [--en]`) ;
+    `raccourcis.md` / `keybinds.md` (`raccourcis --markdown [--en]`) et `logiciels.md` /
+    `packages.md` (`outils --markdown [--en]`) ;
   - anglais : `aide/raccourcis.en.txt` (même structure que raccourcis.txt),
     `aide/hyprland.en.txt` (descriptions Hyprland), `aide/outils.en.txt` (logiciels) ; une
     traduction manquante est signalée par le générateur ;
-  - `CHANGES.md` : traduction anglaise de ce journal, tenue à jour avec lui ;
-  - `AIDE-MEMOIRE.md` supprimé : son contenu est dans RACCOURCIS.md (sections « Démarrage
+  - `changes.md` : traduction anglaise de ce journal, tenue à jour avec lui ;
+  - `AIDE-MEMOIRE.md` supprimé : son contenu est dans raccourcis.md (sections « Démarrage
     et veille » et « Commandes : paquets » ajoutées à raccourcis.txt) ;
   - retirés : présentation de 43PR (`docs/README.*.md` en 7 langues, `assets/banner.png`,
     `assets/desktop.png`), qui décrivait la config d'origine.
@@ -545,13 +545,29 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   une ligne `! commande | …` n'est plus prise pour un avertissement.
 - **Socle Arch** : entrée « Paquets du socle » ajoutée en tête du journal ; `outils` ne
   signale plus aucun paquet non suivi.
-- **Fichiers dépôt** : `README.md`, `README.fr.md`, `CHANGES.md`, `RACCOURCIS.md`,
-  `KEYBINDS.md`, `LOGICIELS.md`, `PACKAGES.md`, `LICENSE`, `aide/generer-docs.sh`,
+- **Fichiers dépôt** : `README.md`, `README.fr.md`, `changes.md`, `raccourcis.md`,
+  `keybinds.md`, `logiciels.md`, `packages.md`, `LICENSE`, `aide/generer-docs.sh`,
   `.githooks/pre-commit`, `aide/*.en.txt`, `aide/aide_commun.py`, `bin/raccourcis`,
   `bin/outils`, `aide/raccourcis.txt`, `aide/outils.txt`, `post-install.sh`, `CLAUDE.md`.
 - **Hors dépôt** : `git config core.hooksPath .githooks` (config locale du dépôt) ; dépôt
   distant `origin` → `Sac2Riz/zenbook-dotfiles`, `upstream` → `43PR/dotfiles` (lecture).
 - **Paquets** : aucun.
+- **Statut** : actif.
+
+### Noms des fichiers Markdown en minuscules, « ajout personnel » (15/12/2026)
+- **Quoi** :
+  - `MODIFICATIONS.md`, `CHANGES.md`, `RACCOURCIS.md`, `KEYBINDS.md`, `LOGICIELS.md`,
+    `PACKAGES.md` renommés en minuscules (`modifications.md`, `changes.md`…) ; tous les
+    renvois mis à jour (README, scripts, générateur, crochet, CLAUDE.md, journal). Restent en
+    majuscules : `README.md`, `README.fr.md`, `LICENSE` et `CLAUDE.md` (nom exigé par Claude
+    Code) ;
+  - colonne Origine de logiciels.md / packages.md : « ajout Kévin » devient « ajout
+    personnel » / « personal addition » (et « … (journal) »). La section `# Ajouts Kévin` de
+    `packages.txt` garde son nom.
+- **Fichiers dépôt** : les six fichiers renommés, `bin/outils`, `aide/generer-docs.sh`,
+  `.githooks/pre-commit`, `README.md`, `README.fr.md`, `CLAUDE.md`, `post-install.sh`, et les
+  commentaires qui citaient le journal.
+- **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
 ---

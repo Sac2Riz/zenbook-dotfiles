@@ -8,7 +8,7 @@
 # French AZERTY keyboard: the top row gives & é " ' ( - è _ ç à without Shift.
 # Every shortcut was checked on 14/12/2026 (source given in a comment).
 
-# Source: tests on the machine (recorded with wev, see CHANGES.md).
+# Source: tests on the machine (recorded with wev, see changes.md).
 [ZenBook special keys | ZenBook]
 Fn+F2 / Fn+F3            | volume − / +
 Fn+F4 / Fn+F5            | screen brightness − / +

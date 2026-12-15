@@ -50,6 +50,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | Super+V | historique du presse-papiers |
 | Super+F1 | aide-mémoire des raccourcis (recherche) |
 | Super+F2 | logiciels installés et leur rôle (recherche) |
+| Super+F3 | guide de mise à jour d'Arch (étapes, instantanés, dépannage) |
 
 ## Hyprland · fenêtres
 
@@ -404,6 +405,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | Touches | Action |
 |---|---|
 | maj | tout mettre à jour (nouvelles d'Arch, yay -Syu, résultat, .pacnew, redémarrage ?) |
+| guide-maj | guide de mise à jour pas à pas (aussi Super+F3) |
 | sudo pacman -Syu | tout mettre à jour (dépôts officiels) |
 | yay | tout mettre à jour, AUR compris |
 | sudo pacman -S nom / yay -S nom | installer (officiel / AUR) |

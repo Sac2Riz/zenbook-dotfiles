@@ -28,6 +28,8 @@ Règles
  avec « | auto » en 5e colonne s'il tourne seul ou sert de dépendance (masqué dans Super+F2).
  docs/raccourcis.md, docs/keybinds.md, docs/logiciels.md, docs/packages.md sont générés par le crochet
  pre-commit (aide/generer-docs.sh) : ne pas les modifier à la main
+-Guide de mise à jour (Super+F3) : docs/mise-a-jour.md ET docs/updating.md, écrits à la main,
+ à garder identiques (commandes, étapes)
 -README.md et docs/README.fr.md : courts (modèle 43PR) ; leurs tableaux de raccourcis
  sont écrits à la main : les mettre à jour si un de ces raccourcis change
 -Un nouveau fichier dans ~/dotfiles/.config doit être relié dans ~/.config (ln -s), comme

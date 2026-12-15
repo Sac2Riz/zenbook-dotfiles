@@ -246,6 +246,7 @@ systemctl --user stop hypridle | disable automatic sleep until the next session 
 # Source: pacman --help, yay --help.
 [Commands: packages | packages]
 maj                                        | update everything (Arch news, yay -Syu, result, .pacnew, reboot?)
+guide-maj                                  | step-by-step update guide (also Super+F3; --en for English)
 sudo pacman -Syu                           | update everything (official repositories)
 yay                                        | update everything, AUR included
 sudo pacman -S name / yay -S name          | install (official / AUR)

@@ -50,6 +50,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | Super+V | clipboard history |
 | Super+F1 | keybindings cheat sheet (search) |
 | Super+F2 | installed software and what it does (search) |
+| Super+F3 | Arch update guide (steps, snapshots, troubleshooting) |
 
 ## Hyprland · windows
 
@@ -404,6 +405,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | Keys | Action |
 |---|---|
 | maj | update everything (Arch news, yay -Syu, result, .pacnew, reboot?) |
+| guide-maj | step-by-step update guide (also Super+F3; --en for English) |
 | sudo pacman -Syu | update everything (official repositories) |
 | yay | update everything, AUR included |
 | sudo pacman -S name / yay -S name | install (official / AUR) |

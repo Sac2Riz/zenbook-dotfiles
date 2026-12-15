@@ -41,7 +41,7 @@
 | `Super + V` | Historique du presse-papiers |
 | `Super + L` | Verrouiller l'écran |
 | `Super + ²` | Menu d'alimentation |
-| `Super + F1` / `Super + F2` | Chercher un raccourci / un logiciel installé |
+| `Super + F1` / `F2` / `F3` | Raccourcis / logiciels installés / guide de mise à jour |
 
 <details>
 <summary><b>Plus de raccourcis</b></summary>
@@ -105,7 +105,7 @@ mesa vulkan-intel intel-media-driver sof-firmware intel-gpu-tools
 
 ## Documentation
 
-[Raccourcis](raccourcis.md)  ·  [Logiciels installés](logiciels.md)  ·  [Journal des modifications](modifications.md)
+[Raccourcis](raccourcis.md)  ·  [Logiciels installés](logiciels.md)  ·  [Mettre à jour Arch](mise-a-jour.md)  ·  [Journal des modifications](modifications.md)
 
 ## Crédits
 

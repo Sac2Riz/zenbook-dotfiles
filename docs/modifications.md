@@ -730,6 +730,27 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : aucun (cowsay et momoisay déjà installés).
 - **Statut** : actif.
 
+### Guide de mise à jour d'Arch (Super+F3) (15/12/2026)
+- **Quoi** : `docs/mise-a-jour.md` (et sa traduction `docs/updating.md`), écrit à la main :
+  quand mettre à jour, avant (fermer les applis, instantané facultatif), mettre à jour (`maj`,
+  nouvelles d'Arch, questions, jamais d'interruption, règle d'or : pas de mise à jour
+  partielle), après (vérifier les instantanés pre/post, redémarrer, `hyprctl configerrors`,
+  .pacnew, orphelins, ne pas vider le cache), dépannage (console Ctrl+Alt+F2, `journalctl`,
+  retour arrière `snapper undochange`, cas du noyau : `/boot` hors instantanés → réinstaller
+  l'ancien noyau depuis le cache, clé USB d'Arch). 22 étapes à cocher, commandes exactes.
+- **Super+F3** : `bin/guide-maj` met le guide en couleurs dans `less` (q pour quitter), dans
+  la même fenêtre flottante que Super+F1 / F2 ; `guide-maj --en` : version anglaise. Liens
+  ajoutés dans les README (documentation et tableau des raccourcis).
+- **Vérifié** : `hyprctl configerrors` vide ; fenêtre testée (flottante 1100×650, guide
+  affiché) ; rendu GitHub des deux guides (22 cases, 10 blocs de commandes) ; traduction
+  de la description du raccourci présente.
+- **Fichiers dépôt** : `docs/mise-a-jour.md`, `docs/updating.md`, `bin/guide-maj`,
+  `.config/hypr/keybinds.lua`, `aide/hyprland.en.txt`, `aide/raccourcis.txt`,
+  `aide/raccourcis.en.txt`, `post-install.sh`, `README.md`, `docs/README.fr.md`, `CLAUDE.md`.
+- **Hors dépôt** : lien `~/.local/bin/guide-maj` (créé par post-install.sh).
+- **Paquets** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

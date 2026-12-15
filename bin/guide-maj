@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""guide-maj — guide de mise à jour d'Arch Linux (Super+F3), ajout personnel.
+
+  guide-maj         affiche docs/mise-a-jour.md en couleurs dans less (q pour quitter)
+  guide-maj --en    version anglaise (docs/updating.md)
+
+Le guide est écrit à la main en Markdown dans docs/ (lisible aussi sur GitHub) ; ce script
+ne fait que le mettre en forme pour le terminal.
+"""
+import os
+import re
+import subprocess
+import sys
+
+DEPOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, os.path.join(DEPOT, "aide"))
+from aide_commun import alerte, c, discret, jaune, titre, touche  # noqa: E402
+
+EN = "--en" in sys.argv
+SOURCE = os.path.join(DEPOT, "docs", "updating.md" if EN else "mise-a-jour.md")
+
+
+def en_ligne(t):
+    """Mise en forme dans une ligne : `code`, **gras**, [texte](lien)."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+    t = re.sub(r"`([^`]+)`", lambda m: touche(m.group(1)), t)
+    t = re.sub(r"\*\*([^*]+)\*\*", lambda m: c("1", m.group(1)), t)
+    return t
+
+
+def rendre(lignes):
+    sortie, code = [], False
+    for l in lignes:
+        l = l.rstrip("\n")
+        if l.startswith("```"):
+            code = not code
+            continue
+        if code:
+            sortie.append("      " + jaune("$ ") + touche(l))
+        elif l.startswith("🇬🇧"):
+            continue
+        elif l.startswith("# "):
+            sortie += [titre("  " + l[2:].upper()), ""]
+        elif l.startswith("## "):
+            sortie.append(titre("━━ " + l[3:] + " ━━"))
+        elif l.startswith(">"):
+            sortie.append(alerte("  ▌ ") + en_ligne(l.lstrip("> ")))
+        elif l.startswith("- [ ] "):
+            sortie.append("  ☐ " + en_ligne(l[6:]))
+        elif l.startswith("      "):
+            sortie.append("    " + en_ligne(l.strip()))
+        else:
+            sortie.append("  " + en_ligne(l) if l.strip() else "")
+    # pas deux lignes vides de suite
+    return [l for i, l in enumerate(sortie) if l or i == 0 or sortie[i - 1]]
+
+
+def main():
+    with open(SOURCE, encoding="utf-8") as f:
+        texte = "\n".join(rendre(f)) + "\n"
+    if not sys.stdout.isatty():
+        print(texte, end="")
+        return
+    invite = ("Super+F3 · ↑ ↓ Space to scroll · / to search · q to quit" if EN
+              else "Super+F3 · ↑ ↓ Espace pour défiler · / pour chercher · q pour quitter")
+    subprocess.run(["less", "-R", "-P", invite.replace("?", "\\?").replace(":", "\\:").replace(".", "\\.")],
+                   input=texte, text=True)
+
+
+if __name__ == "__main__":
+    main()

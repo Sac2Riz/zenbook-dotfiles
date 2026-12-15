@@ -300,3 +300,4 @@ bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/m
 -- Aide-mémoire (ajout personnel) : fenêtre kitty flottante, voir rules.lua
 bind(mainMod .. " + F1", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/raccourcis")) -- aide: aide-mémoire des raccourcis (recherche)
 bind(mainMod .. " + F2", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/outils")) -- aide: logiciels installés et leur rôle (recherche)
+bind(mainMod .. " + F3", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/guide-maj")) -- aide: guide de mise à jour d'Arch (étapes, instantanés, dépannage)

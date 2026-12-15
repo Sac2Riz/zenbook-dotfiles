@@ -41,7 +41,7 @@
 | `Super + V` | Clipboard history |
 | `Super + L` | Lock screen |
 | `Super + ²` | Power menu |
-| `Super + F1` / `Super + F2` | Search keybindings / installed software |
+| `Super + F1` / `F2` / `F3` | Keybindings / installed software / update guide |
 
 <details>
 <summary><b>More keybinds</b></summary>
@@ -105,7 +105,7 @@ mesa vulkan-intel intel-media-driver sof-firmware intel-gpu-tools
 
 ## Documentation
 
-[Keybinds](docs/keybinds.md)  ·  [Installed software](docs/packages.md)  ·  [Change log](docs/changes.md)
+[Keybinds](docs/keybinds.md)  ·  [Installed software](docs/packages.md)  ·  [Updating Arch](docs/updating.md)  ·  [Change log](docs/changes.md)
 
 ## Credits
 

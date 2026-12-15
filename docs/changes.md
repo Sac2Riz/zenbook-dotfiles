@@ -718,6 +718,27 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages**: none (cowsay and momoisay already installed).
 - **Status**: active.
 
+### Arch update guide (Super+F3) (15/12/2026)
+- **What**: `docs/mise-a-jour.md` (and its translation `docs/updating.md`), written by hand:
+  when to update, before (close apps, optional snapshot), updating (`maj`, Arch news,
+  questions, never interrupt, golden rule: no partial upgrade), after (check the pre/post
+  snapshots, reboot, `hyprctl configerrors`, .pacnew, orphans, do not empty the cache),
+  troubleshooting (Ctrl+Alt+F2 console, `journalctl`, rollback with `snapper undochange`,
+  the kernel case: `/boot` outside snapshots → reinstall the old kernel from the cache, Arch
+  USB stick). 22 checkable steps, exact commands.
+- **Super+F3**: `bin/guide-maj` renders the guide in color in `less` (q to quit), in the same
+  floating window as Super+F1 / F2; `guide-maj --en`: English version. Links added in the
+  READMEs (documentation and keybinding table).
+- **Checked**: `hyprctl configerrors` empty; window tested (floating 1100×650, guide shown);
+  GitHub rendering of both guides (22 checkboxes, 10 command blocks); translation of the
+  keybinding description present.
+- **Repository files**: `docs/mise-a-jour.md`, `docs/updating.md`, `bin/guide-maj`,
+  `.config/hypr/keybinds.lua`, `aide/hyprland.en.txt`, `aide/raccourcis.txt`,
+  `aide/raccourcis.en.txt`, `post-install.sh`, `README.md`, `docs/README.fr.md`, `CLAUDE.md`.
+- **Outside the repository**: link `~/.local/bin/guide-maj` (created by post-install.sh).
+- **Packages**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

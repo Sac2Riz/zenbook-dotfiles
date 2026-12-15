@@ -245,6 +245,7 @@ systemctl --user stop hypridle | désactiver la veille automatique jusqu'à la p
 # Source : pacman --help, yay --help.
 [Commandes : paquets | paquets]
 maj                                        | tout mettre à jour (nouvelles d'Arch, yay -Syu, résultat, .pacnew, redémarrage ?)
+guide-maj                                  | guide de mise à jour pas à pas (aussi Super+F3)
 sudo pacman -Syu                           | tout mettre à jour (dépôts officiels)
 yay                                        | tout mettre à jour, AUR compris
 sudo pacman -S nom / yay -S nom            | installer (officiel / AUR)

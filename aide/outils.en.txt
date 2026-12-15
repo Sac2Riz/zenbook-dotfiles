@@ -11,7 +11,7 @@ hypridle                    | auto sleep: locks at 15 min, screen off at 30 min,
 hyprpolkitagent             | password dialog when an app asks for administrator rights
 awww                        | draws the wallpaper (with transitions)
 matugen                     | generates the theme colors from the wallpaper
-grim                        | takes screenshots (Delete key)
+grim                        | takes screenshots (Print Screen key)
 slurp                       | selects an area with the mouse (screenshots)
 cliphist                    | clipboard history (Super+V)
 wl-clipboard                | copy / paste from the command line

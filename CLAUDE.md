@@ -24,7 +24,8 @@ Règles
  (expliquée, confirmée si sudo, sautée si déjà faite), plus en commande à copier
 -Documentation bilingue : un raccourci ajouté à la main va dans aide/raccourcis.txt ET
  aide/raccourcis.en.txt ; une description Hyprland nouvelle (« -- aide: » ou devinée) dans
- aide/hyprland.en.txt ; un nouveau paquet dans aide/outils.txt ET aide/outils.en.txt.
+ aide/hyprland.en.txt ; un nouveau paquet dans aide/outils.txt ET aide/outils.en.txt,
+ avec « | auto » en 5e colonne s'il tourne seul ou sert de dépendance (masqué dans Super+F2).
  docs/raccourcis.md, docs/keybinds.md, docs/logiciels.md, docs/packages.md sont générés par le crochet
  pre-commit (aide/generer-docs.sh) : ne pas les modifier à la main
 -README.md et docs/README.fr.md : courts (modèle 43PR) ; leurs tableaux de raccourcis

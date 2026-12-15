@@ -406,6 +406,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | sudo pacman -S nom / yay -S nom | installer (officiel / AUR) |
 | sudo pacman -Rns nom | désinstaller avec ses dépendances inutiles |
 | pacman -Qdtq | lister les dépendances devenues inutiles (orphelins) |
+| outils --tout | logiciels installés, y compris arrière-plan et dépendances (Super+F2 les masque) |
 
 ## Commandes : instantanés snapper
 

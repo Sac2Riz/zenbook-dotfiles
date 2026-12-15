@@ -406,6 +406,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | sudo pacman -S name / yay -S name | install (official / AUR) |
 | sudo pacman -Rns name | uninstall with its unneeded dependencies |
 | pacman -Qdtq | list dependencies no longer needed (orphans) |
+| outils --tout | installed software, including background packages and dependencies (hidden by Super+F2) |
 
 ## Commands: snapper snapshots
 

@@ -650,6 +650,22 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### Super+F2: only the software used directly (15/12/2026)
+- **What**: optional 5th column `auto` in `aide/outils.txt` for background packages and
+  dependencies (services, drivers, firmware, fonts, themes, libraries, tools called by other
+  tools: grim, slurp, fd, ripgrep, matugen, pipewire…). Super+F2 (`outils`) now only shows
+  the 27 programs launched by hand or interacted with (Hyprland, Quickshell, waybar, kitty,
+  yazi, wlctl, bluetui, wiremix, Firefox, VS Code, git, snapper, sudo…); 78 hidden. An
+  untracked package, or one missing from outils.txt, is always shown.
+- **See everything**: `outils --tout` (added to the command help). `docs/logiciels.md` /
+  `docs/packages.md` stay a complete inventory: software used directly first, then the 78
+  others in a folded « Background packages and dependencies » section.
+- **Along the way**: grim description fixed (Print Screen key, no longer Delete).
+- **Repository files**: `bin/outils`, `aide/outils.txt`, `aide/outils.en.txt`,
+  `aide/raccourcis.txt`, `aide/raccourcis.en.txt`, `CLAUDE.md`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

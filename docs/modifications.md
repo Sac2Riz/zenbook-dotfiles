@@ -660,6 +660,23 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### Super+F2 : seulement les logiciels utilisés directement (15/12/2026)
+- **Quoi** : 5e colonne facultative `auto` dans `aide/outils.txt` pour les paquets
+  d'arrière-plan et les dépendances (services, pilotes, micrologiciels, polices, thèmes,
+  bibliothèques, outils appelés par d'autres : grim, slurp, fd, ripgrep, matugen,
+  pipewire…). Super+F2 (`outils`) n'affiche plus que les 27 logiciels lancés à la main ou
+  avec lesquels on interagit (Hyprland, Quickshell, waybar, kitty, yazi, wlctl, bluetui,
+  wiremix, Firefox, VS Code, git, snapper, sudo…) ; 78 masqués. Un paquet non suivi ou
+  absent de outils.txt reste toujours affiché.
+- **Voir tout** : `outils --tout` (ajouté à l'aide des commandes). `docs/logiciels.md` /
+  `docs/packages.md` restent un inventaire complet : logiciels utilisés en clair, puis les 78
+  autres dans une section repliée « Paquets d'arrière-plan et dépendances ».
+- **Au passage** : description de grim corrigée (touche Impr écran, plus Suppr).
+- **Fichiers dépôt** : `bin/outils`, `aide/outils.txt`, `aide/outils.en.txt`,
+  `aide/raccourcis.txt`, `aide/raccourcis.en.txt`, `CLAUDE.md`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

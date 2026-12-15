@@ -1,6 +1,10 @@
 # ~/dotfiles/aide/outils.txt — descriptions françaises pour la commande « outils ».
 #
 # Format :   paquet | catégorie | description | commande pour le lancer (vide si aucune)
+#            | auto  ← 5e colonne facultative : paquet d'arrière-plan ou dépendance (service,
+#              pilote, police, thème, bibliothèque, outil appelé par un autre), masqué dans
+#              Super+F2 (visible avec « outils --tout » et replié dans docs/logiciels.md).
+#              Sans « auto », le paquet est affiché : à réserver à ce qu'on lance soi-même.
 # Catégories : bureau, terminal, reseau, son, dev, internet, systeme, biblio
 # Un paquet installé absent de ce fichier s'affiche avec la description anglaise de pacman,
 # marquée « à traduire ». L'origine (43PR, ajout personnel, AUR, non suivi) est calculée
@@ -10,53 +14,53 @@
 hyprland                    | bureau   | gestionnaire de fenêtres Wayland : le bureau lui-même | Hyprland
 quickshell                  | bureau   | lanceur, notifications, verrouillage, réglages (Super+I) ; sa barre est masquée | qs
 waybar                      | bureau   | barre du haut (clics : Wi-Fi, Bluetooth, son, notifications) | waybar
-greetd                      | systeme  | service d'écran de connexion au démarrage (tty1) |
-greetd-tuigreet             | systeme  | écran de connexion texte : identifiant, mot de passe, puis Hyprland | tuigreet
-hypridle                    | bureau   | veille auto : verrouille à 15 min, éteint l'écran à 30 min, met en veille à 1 h |
-hyprpolkitagent             | bureau   | fenêtre de mot de passe quand une appli demande les droits administrateur |
-awww                        | bureau   | affiche le fond d'écran (avec transitions) | awww
-matugen                     | bureau   | génère les couleurs du thème à partir du fond d'écran | matugen
-grim                        | bureau   | prend les captures d'écran (touche Suppr) | grim
-slurp                       | bureau   | sélection d'une zone à la souris (captures) | slurp
-cliphist                    | bureau   | historique du presse-papiers (Super+V) | cliphist
-wl-clipboard                | bureau   | copier / coller en ligne de commande | wl-copy, wl-paste
-gammastep                   | bureau   | filtre de lumière bleue le soir (mode nuit) | gammastep
-libnotify                   | bureau   | envoi de notifications depuis les scripts | notify-send
-xdg-desktop-portal-hyprland | bureau   | partage d'écran et captures pour les applis (visio…) |
-xdg-desktop-portal-gtk      | bureau   | fenêtres « Ouvrir / Enregistrer » des applis |
-xorg-xwayland               | bureau   | fait tourner les anciennes applis X11 sous Wayland |
-xdg-user-dirs               | bureau   | crée les dossiers Documents, Images, Téléchargements… | xdg-user-dirs-update
-xdg-utils                   | bureau   | ouvre fichiers et liens avec la bonne appli | xdg-open
-adw-gtk-theme               | bureau   | thème des applis GTK 3 assorti à GNOME / libadwaita |
-gnome-themes-extra          | bureau   | thèmes GTK complémentaires (contraste élevé) |
-papirus-icon-theme          | bureau   | jeu d'icônes Papirus |
-papirus-folders             | bureau   | change la couleur des dossiers Papirus | papirus-folders
-otf-font-awesome            | bureau   | police d'icônes (barre) |
-ttf-tabler-icons            | bureau   | police d'icônes (barre, Quickshell) |
-ttf-jetbrains-mono-nerd     | bureau   | police du terminal (JetBrains Mono + icônes) |
-ttf-iosevka-nerd            | bureau   | police à chasse fixe Iosevka avec icônes |
-ttf-roboto-mono             | bureau   | police à chasse fixe Roboto Mono |
-zenity                      | bureau   | boîtes de dialogue graphiques pour les scripts | zenity
+greetd                      | systeme  | service d'écran de connexion au démarrage (tty1) | | auto
+greetd-tuigreet             | systeme  | écran de connexion texte : identifiant, mot de passe, puis Hyprland | tuigreet | auto
+hypridle                    | bureau   | veille auto : verrouille à 15 min, éteint l'écran à 30 min, met en veille à 1 h | | auto
+hyprpolkitagent             | bureau   | fenêtre de mot de passe quand une appli demande les droits administrateur | | auto
+awww                        | bureau   | affiche le fond d'écran (avec transitions) | awww | auto
+matugen                     | bureau   | génère les couleurs du thème à partir du fond d'écran | matugen | auto
+grim                        | bureau   | prend les captures d'écran (touche Impr écran) | grim | auto
+slurp                       | bureau   | sélection d'une zone à la souris (captures) | slurp | auto
+cliphist                    | bureau   | historique du presse-papiers (Super+V) | cliphist | auto
+wl-clipboard                | bureau   | copier / coller en ligne de commande | wl-copy, wl-paste | auto
+gammastep                   | bureau   | filtre de lumière bleue le soir (mode nuit) | gammastep | auto
+libnotify                   | bureau   | envoi de notifications depuis les scripts | notify-send | auto
+xdg-desktop-portal-hyprland | bureau   | partage d'écran et captures pour les applis (visio…) | | auto
+xdg-desktop-portal-gtk      | bureau   | fenêtres « Ouvrir / Enregistrer » des applis | | auto
+xorg-xwayland               | bureau   | fait tourner les anciennes applis X11 sous Wayland | | auto
+xdg-user-dirs               | bureau   | crée les dossiers Documents, Images, Téléchargements… | xdg-user-dirs-update | auto
+xdg-utils                   | bureau   | ouvre fichiers et liens avec la bonne appli | xdg-open | auto
+adw-gtk-theme               | bureau   | thème des applis GTK 3 assorti à GNOME / libadwaita | | auto
+gnome-themes-extra          | bureau   | thèmes GTK complémentaires (contraste élevé) | | auto
+papirus-icon-theme          | bureau   | jeu d'icônes Papirus | | auto
+papirus-folders             | bureau   | change la couleur des dossiers Papirus | papirus-folders | auto
+otf-font-awesome            | bureau   | police d'icônes (barre) | | auto
+ttf-tabler-icons            | bureau   | police d'icônes (barre, Quickshell) | | auto
+ttf-jetbrains-mono-nerd     | bureau   | police du terminal (JetBrains Mono + icônes) | | auto
+ttf-iosevka-nerd            | bureau   | police à chasse fixe Iosevka avec icônes | | auto
+ttf-roboto-mono             | bureau   | police à chasse fixe Roboto Mono | | auto
+zenity                      | bureau   | boîtes de dialogue graphiques pour les scripts | zenity | auto
 
 # ---- Terminal et fichiers
 kitty                       | terminal | terminal (Super+T) | kitty
-zsh                         | terminal | interpréteur de commandes (shell) | zsh
-zsh-autocomplete            | terminal | complétion en direct pendant la frappe |
-zsh-autosuggestions         | terminal | suggestions grisées d'après l'historique (→ pour accepter) |
-zsh-syntax-highlighting     | terminal | couleurs des commandes tapées (rouge = commande inconnue) |
-starship                    | terminal | invite de commande (dossier, branche git…) | starship
+zsh                         | terminal | interpréteur de commandes (shell) | zsh | auto
+zsh-autocomplete            | terminal | complétion en direct pendant la frappe | | auto
+zsh-autosuggestions         | terminal | suggestions grisées d'après l'historique (→ pour accepter) | | auto
+zsh-syntax-highlighting     | terminal | couleurs des commandes tapées (rouge = commande inconnue) | | auto
+starship                    | terminal | invite de commande (dossier, branche git…) | starship | auto
 eza                         | terminal | « ls » amélioré, avec icônes et couleurs | eza
 yazi                        | terminal | gestionnaire de fichiers en terminal, avec aperçu des images et PDF | yazi
-udiskie                     | terminal | monte automatiquement les clés USB et disques (lancé avec Hyprland) | udiskie
-fd                          | terminal | recherche de fichiers par nom, rapide (utilisé par yazi) | fd
-ripgrep                     | terminal | recherche de texte dans les fichiers (utilisé par yazi) | rg
-fzf                         | terminal | recherche floue interactive (raccourcis, outils, yazi) | fzf
-zoxide                      | terminal | retient les dossiers fréquents (touche Z de yazi ; « z » non activé dans zsh) | zoxide
-7zip                        | terminal | archives 7z, zip, rar… (aperçus yazi) | 7z
+udiskie                     | terminal | monte automatiquement les clés USB et disques (lancé avec Hyprland) | udiskie | auto
+fd                          | terminal | recherche de fichiers par nom, rapide (utilisé par yazi) | fd | auto
+ripgrep                     | terminal | recherche de texte dans les fichiers (utilisé par yazi) | rg | auto
+fzf                         | terminal | recherche floue interactive (raccourcis, outils, yazi) | fzf | auto
+zoxide                      | terminal | retient les dossiers fréquents (touche Z de yazi ; « z » non activé dans zsh) | zoxide | auto
+7zip                        | terminal | archives 7z, zip, rar… (aperçus yazi) | 7z | auto
 unzip                       | terminal | décompresser les .zip | unzip
-poppler                     | terminal | lecture des PDF (aperçus yazi) | pdftotext
-gvfs                        | terminal | corbeille, disques et partages réseau des applis GTK (fenêtres Ouvrir / Enregistrer) |
-ffmpegthumbnailer           | terminal | vignettes des vidéos (aperçus) |
+poppler                     | terminal | lecture des PDF (aperçus yazi) | pdftotext | auto
+gvfs                        | terminal | corbeille, disques et partages réseau des applis GTK (fenêtres Ouvrir / Enregistrer) | | auto
+ffmpegthumbnailer           | terminal | vignettes des vidéos (aperçus) | | auto
 nano                        | terminal | éditeur de texte simple en terminal | nano
 ncdu                        | terminal | qu'est-ce qui prend de la place sur le disque ? | ncdu
 btop                        | terminal | moniteur système : processus, CPU, mémoire | btop
@@ -64,65 +68,65 @@ fastfetch                   | terminal | résumé du système avec logo | fastfe
 cava                        | terminal | visualiseur audio | cava
 cmatrix                     | terminal | pluie de caractères façon Matrix (pour le plaisir) | cmatrix
 man-db                      | terminal | pages de manuel des commandes | man
-jq                          | terminal | lecture de JSON dans les scripts (compteur de notifications de waybar) | jq
+jq                          | terminal | lecture de JSON dans les scripts (compteur de notifications de waybar) | jq | auto
 
 # ---- Réseau et Bluetooth
-networkmanager              | reseau   | gestion du Wi-Fi et des connexions | nmcli
+networkmanager              | reseau   | gestion du Wi-Fi et des connexions | nmcli | auto
 wlctl-bin                   | reseau   | Wi-Fi en terminal (attention : d supprime un réseau enregistré) | wlctl
-bluez                       | reseau   | service Bluetooth |
-bluez-utils                 | reseau   | Bluetooth en ligne de commande | bluetoothctl
+bluez                       | reseau   | service Bluetooth | | auto
+bluez-utils                 | reseau   | Bluetooth en ligne de commande | bluetoothctl | auto
 bluetui                     | reseau   | Bluetooth en terminal | bluetui
 
 # ---- Son
-pipewire                    | son      | serveur audio et vidéo |
-pipewire-audio              | son      | prise en charge audio de PipeWire |
-pipewire-pulse              | son      | compatibilité avec les applis PulseAudio |
-wireplumber                 | son      | choisit les sorties / entrées audio | wpctl
+pipewire                    | son      | serveur audio et vidéo | | auto
+pipewire-audio              | son      | prise en charge audio de PipeWire | | auto
+pipewire-pulse              | son      | compatibilité avec les applis PulseAudio | | auto
+wireplumber                 | son      | choisit les sorties / entrées audio | wpctl | auto
 wiremix                     | son      | mixeur audio en terminal | wiremix
-playerctl                   | son      | lecture / pause / piste suivante (touches multimédia) | playerctl
+playerctl                   | son      | lecture / pause / piste suivante (touches multimédia) | playerctl | auto
 mpv                         | son      | lecteur vidéo et audio | mpv
-ffmpeg                      | son      | conversion et enregistrement audio / vidéo | ffmpeg
-imagemagick                 | son      | conversion et retouche d'images en ligne de commande | magick
-sof-firmware                | son      | micrologiciel de la puce son du portable |
+ffmpeg                      | son      | conversion et enregistrement audio / vidéo | ffmpeg | auto
+imagemagick                 | son      | conversion et retouche d'images en ligne de commande | magick | auto
+sof-firmware                | son      | micrologiciel de la puce son du portable | | auto
 
 # ---- Développement
 git                         | dev      | gestion de versions (dépôt ~/dotfiles) | git
 github-cli                  | dev      | GitHub en ligne de commande (jeton dans le trousseau) | gh
 visual-studio-code-bin      | dev      | VS Code, version Microsoft (extensions compatibles) | code
-base-devel                  | dev      | outils de compilation (nécessaires pour l'AUR) |
+base-devel                  | dev      | outils de compilation (nécessaires pour l'AUR) | | auto
 yay-bin                     | dev      | installe et met à jour les paquets de l'AUR | yay
-python-gobject              | dev      | Python pour GTK (scripts du thème, navigateur par défaut) |
+python-gobject              | dev      | Python pour GTK (scripts du thème, navigateur par défaut) | | auto
 
 # ---- Internet et communication
 firefox                     | internet | navigateur web (Super+B) | firefox
 discord                     | internet | discussions et appels | discord
 
 # ---- Système
-base                        | systeme  | socle minimal d'Arch Linux |
-linux                       | systeme  | noyau Linux |
-linux-firmware              | systeme  | micrologiciels du matériel (Wi-Fi, etc.) |
-intel-ucode                 | systeme  | correctifs du processeur Intel, chargés au démarrage |
-mesa                        | systeme  | pilote graphique OpenGL |
-vulkan-intel                | systeme  | pilote graphique Vulkan (Intel) |
-intel-media-driver          | systeme  | décodage vidéo matériel (vidéos moins gourmandes en batterie) |
+base                        | systeme  | socle minimal d'Arch Linux | | auto
+linux                       | systeme  | noyau Linux | | auto
+linux-firmware              | systeme  | micrologiciels du matériel (Wi-Fi, etc.) | | auto
+intel-ucode                 | systeme  | correctifs du processeur Intel, chargés au démarrage | | auto
+mesa                        | systeme  | pilote graphique OpenGL | | auto
+vulkan-intel                | systeme  | pilote graphique Vulkan (Intel) | | auto
+intel-media-driver          | systeme  | décodage vidéo matériel (vidéos moins gourmandes en batterie) | | auto
 intel-gpu-tools             | systeme  | occupation de la carte graphique Intel | intel_gpu_top
-btrfs-progs                 | systeme  | outils du système de fichiers btrfs | btrfs
+btrfs-progs                 | systeme  | outils du système de fichiers btrfs | btrfs | auto
 snapper                     | systeme  | instantanés du système (retour en arrière) | snapper
-snap-pac                    | systeme  | instantané automatique avant / après chaque pacman |
-zram-generator              | systeme  | mémoire d'échange compressée en RAM (zram) |
+snap-pac                    | systeme  | instantané automatique avant / après chaque pacman | | auto
+zram-generator              | systeme  | mémoire d'échange compressée en RAM (zram) | | auto
 sudo                        | systeme  | lancer une commande en administrateur | sudo
-gnome-keyring               | systeme  | trousseau chiffré des mots de passe (jeton GitHub) |
-brightnessctl               | systeme  | luminosité écran et rétroéclairage clavier | brightnessctl
-upower                      | systeme  | état de la batterie (barre) | upower
-power-profiles-daemon       | systeme  | profils d'énergie (économie, équilibré, performance) | powerprofilesctl
-lm_sensors                  | systeme  | températures du processeur (barre) | sensors
-dmidecode                   | systeme  | informations sur le matériel | dmidecode
-socat                       | systeme  | communication entre scripts et Hyprland | socat
+gnome-keyring               | systeme  | trousseau chiffré des mots de passe (jeton GitHub) | | auto
+brightnessctl               | systeme  | luminosité écran et rétroéclairage clavier | brightnessctl | auto
+upower                      | systeme  | état de la batterie (barre) | upower | auto
+power-profiles-daemon       | systeme  | profils d'énergie (économie, équilibré, performance) | powerprofilesctl | auto
+lm_sensors                  | systeme  | températures du processeur (barre) | sensors | auto
+dmidecode                   | systeme  | informations sur le matériel | dmidecode | auto
+socat                       | systeme  | communication entre scripts et Hyprland | socat | auto
 
 # ---- Bibliothèques et dépendances
-gtk3                        | biblio   | bibliothèque graphique GTK 3 |
-gtk4                        | biblio   | bibliothèque graphique GTK 4 |
-qt6-wayland                 | biblio   | Qt sous Wayland (Quickshell) |
-qt6-5compat                 | biblio   | compatibilité Qt 5 (Quickshell) |
-dconf                       | biblio   | base de réglages des applis GTK |
-gsettings-desktop-schemas   | biblio   | réglages communs des applis GTK |
+gtk3                        | biblio   | bibliothèque graphique GTK 3 | | auto
+gtk4                        | biblio   | bibliothèque graphique GTK 4 | | auto
+qt6-wayland                 | biblio   | Qt sous Wayland (Quickshell) | | auto
+qt6-5compat                 | biblio   | compatibilité Qt 5 (Quickshell) | | auto
+dconf                       | biblio   | base de réglages des applis GTK | | auto
+gsettings-desktop-schemas   | biblio   | réglages communs des applis GTK | | auto

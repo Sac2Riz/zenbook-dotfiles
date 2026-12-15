@@ -248,6 +248,7 @@ yay                                        | tout mettre à jour, AUR compris
 sudo pacman -S nom / yay -S nom            | installer (officiel / AUR)
 sudo pacman -Rns nom                       | désinstaller avec ses dépendances inutiles
 pacman -Qdtq                               | lister les dépendances devenues inutiles (orphelins)
+outils --tout                              | logiciels installés, y compris arrière-plan et dépendances (Super+F2 les masque)
 ! Paquet gardé : l'ajouter à packages.txt, section « Ajouts personnels » (sinon pas réinstallé).
 
 [Commandes : instantanés snapper | snapper]

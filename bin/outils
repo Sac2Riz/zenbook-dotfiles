@@ -3,6 +3,8 @@
 
   outils            ouvre la liste dans fzf (tapez « wifi », « yazi »…, Échap pour quitter)
   outils --texte    affiche la liste sans fzf
+  outils --tout     affiche aussi les paquets d'arrière-plan et les dépendances (colonne « auto »
+                    de aide/outils.txt), masqués par défaut
   outils --markdown liste en Markdown (docs/logiciels.md, voir aide/generer-docs.sh)
   … --en            en anglais (docs/packages.md) : descriptions de aide/outils.en.txt
                     (sinon la description de pacman, déjà en anglais)
@@ -69,8 +71,9 @@ def lire_descriptions():
         for l in f:
             if not l.strip() or l.lstrip().startswith("#"):
                 continue
-            champs = [x.strip() for x in l.rstrip("\n").split("|")] + ["", "", ""]
-            d[champs[0]] = {"cat": champs[1] or "autre", "desc": champs[2], "cmd": champs[3]}
+            champs = [x.strip() for x in l.rstrip("\n").split("|")] + ["", "", "", ""]
+            d[champs[0]] = {"cat": champs[1] or "autre", "desc": champs[2], "cmd": champs[3],
+                            "auto": champs[4] == "auto"}
     return d
 
 
@@ -111,22 +114,25 @@ def cites_dans_journal():
     return noms
 
 
-def markdown(lignes_par_cat, non_suivis, total):
+def markdown(lignes_par_cat, fond, non_suivis, total):
     noms = {code: (CATEGORIES_EN[code] if EN else nom) for code, nom in CATEGORIES}
     if EN:
         lignes = md_entete("Installed software", "packages.md", "logiciels.md", EN,
-                           f"The {total} packages installed explicitly (`pacman -Qqe`) on the ZenBook, "
-                           "what they do, how to launch them and where they come from. Same content as "
-                           "**Super+F2** (`outils` command).")
+                           f"The software used directly on the ZenBook ({total - len(fond)} of the {total} "
+                           "packages installed explicitly with `pacman -Qqe`): what it does, how to launch "
+                           "it and where it comes from. Same content as **Super+F2** (`outils` command). "
+                           f"The {len(fond)} background packages and dependencies are folded at the end.")
         lignes += ["**Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in "
                    "`packages.txt` (« Ajouts personnels » section); *journal* = documented in "
                    "[changes.md](changes.md); *AUR* = Arch User Repository (installed with yay).", ""]
         cols = "| Package | Origin | Command | Description |"
     else:
         lignes = md_entete("Logiciels installés", "packages.md", "logiciels.md", EN,
-                           f"Les {total} paquets installés explicitement (`pacman -Qqe`) sur le ZenBook, "
-                           "leur rôle, la commande pour les lancer et leur origine. Même contenu que "
-                           "**Super+F2** (commande `outils`).")
+                           f"Les logiciels utilisés directement sur le ZenBook ({total - len(fond)} des "
+                           f"{total} paquets installés explicitement avec `pacman -Qqe`) : leur rôle, la "
+                           "commande pour les lancer et leur origine. Même contenu que **Super+F2** "
+                           f"(commande `outils`). Les {len(fond)} paquets d'arrière-plan et dépendances "
+                           "sont repliés en fin de page.")
         lignes += ["**Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans "
                    "`packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans "
                    "[modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay).", ""]
@@ -149,6 +155,20 @@ def markdown(lignes_par_cat, non_suivis, total):
             commande = ", ".join(f"`{c.strip()}`" for c in cmd.split(",") if c.strip())
             lignes.append(f"| **{md(p)}** | {md(origine)} | {commande} | {md(desc)} |")
         lignes.append("")
+    if fond:
+        if EN:
+            lignes += ["## Background packages and dependencies", "", "<details>",
+                       f"<summary><b>{len(fond)} packages used by the system or by other software, "
+                       "without being launched by hand (services, drivers, fonts, themes, libraries…)"
+                       "</b></summary>", "", "| Package | Category | Origin | Description |", "|---|---|---|---|"]
+        else:
+            lignes += ["## Paquets d'arrière-plan et dépendances", "", "<details>",
+                       f"<summary><b>{len(fond)} paquets utilisés par le système ou par d'autres logiciels, "
+                       "sans être lancés à la main (services, pilotes, polices, thèmes, bibliothèques…)"
+                       "</b></summary>", "", "| Paquet | Catégorie | Origine | Rôle |", "|---|---|---|---|"]
+        for p, origine, cmd, desc, cat in fond:
+            lignes.append(f"| **{md(p)}** | {md(noms[cat])} | {md(origine)} | {md(desc)} |")
+        lignes += ["", "</details>", ""]
     return "\n".join(lignes)
 
 
@@ -161,7 +181,9 @@ def main():
     amont, perso = lire_packages_txt()
     journal = cites_dans_journal()
 
+    tout = "--tout" in sys.argv
     lignes_par_cat = {code: [] for code, _ in CATEGORIES}
+    fond = []   # paquets « auto » : arrière-plan et dépendances
     non_suivis = []
     for p in sorted(installes):
         info = fr.get(p)
@@ -188,10 +210,14 @@ def main():
             origine = ORIGINES_EN.get(origine, origine)
         if p in aur:
             origine += " · AUR"
-        lignes_par_cat[cat].append((p, origine, cmd, desc))
+        if (info or {}).get("auto") and not tout and "NON SUIVI" not in origine:
+            fond.append((p, origine, cmd, desc, cat))
+        else:
+            lignes_par_cat[cat].append((p, origine, cmd, desc))
 
     if "--markdown" in sys.argv:
-        print(markdown(lignes_par_cat, non_suivis, len(installes)), end="")
+        fond.sort(key=lambda x: ([c for c, _ in CATEGORIES].index(x[4]), x[0]))
+        print(markdown(lignes_par_cat, fond, non_suivis, len(installes)), end="")
         return
 
     lignes = []
@@ -216,8 +242,13 @@ def main():
                 ligne = discret(re.sub(r"\033\[[0-9;]*m", "", ligne))
             lignes.append(ligne)
         lignes.append("")
-    lignes.append(discret(f"{len(installes)} paquets installés explicitement · "
-                          "colonnes : paquet, origine, commande, rôle"))
+    if fond:
+        lignes.append(discret(f"{len(installes) - len(fond)} logiciels affichés sur {len(installes)} "
+                              f"paquets installés · {len(fond)} paquets d'arrière-plan et dépendances "
+                              "masqués : « outils --tout » pour tout voir"))
+    else:
+        lignes.append(discret(f"{len(installes)} paquets installés explicitement"))
+    lignes.append(discret("colonnes : paquet, origine, commande, rôle"))
     entete = "Super+F2 · tapez pour filtrer (ex. wifi, son, AUR, non suivi) · Échap pour quitter"
     afficher(lignes, entete)
 

@@ -399,7 +399,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 
 ## Commandes : paquets
 
-> ⚠️ Paquet gardé : l'ajouter à packages.txt, section « Ajouts Kévin » (sinon pas réinstallé).
+> ⚠️ Paquet gardé : l'ajouter à packages.txt, section « Ajouts personnels » (sinon pas réinstallé).
 
 | Touches | Action |
 |---|---|

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Icône de notifications de waybar (ajout Kévin).
+# Icône de notifications de waybar (ajout personnel).
 # Compte les notifications de l'historique Quickshell : même fichier et même calcul que
 # la barre Quickshell (Bar.qml, notifCount). Ne modifie rien.
 # « notifications.sh basculer » (clic sur l'icône) : ouvre / ferme le panneau Quickshell,

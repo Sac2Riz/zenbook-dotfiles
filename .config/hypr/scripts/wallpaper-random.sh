@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fond d'écran aléatoire au démarrage (ajout Kévin).
+# Fond d'écran aléatoire au démarrage (ajout personnel).
 # Tire une image au hasard dans ~/Pictures/Wallpapers (lien vers ~/dotfiles/wallpapers) et
 # l'applique comme le sélecteur (Super+W) : commands.sh pose l'image, met à jour
 # ~/.cache/43pr/last-wallpaper (écran de verrouillage) et lance le script de thème

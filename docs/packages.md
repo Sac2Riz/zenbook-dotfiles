@@ -6,7 +6,7 @@
 
 The 105 packages installed explicitly (`pacman -Qqe`) on the ZenBook, what they do, how to launch them and where they come from. Same content as **Super+F2** (`outils` command).
 
-**Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in `packages.txt` (« Ajouts Kévin » section); *journal* = documented in [changes.md](changes.md); *AUR* = Arch User Repository (installed with yay).
+**Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in `packages.txt` (« Ajouts personnels » section); *journal* = documented in [changes.md](changes.md); *AUR* = Arch User Repository (installed with yay).
 
 ## Hyprland desktop
 

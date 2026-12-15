@@ -399,7 +399,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 
 ## Commands: packages
 
-> ⚠️ Package to keep: add it to packages.txt, « Ajouts Kévin » section (otherwise not reinstalled).
+> ⚠️ Package to keep: add it to packages.txt, « Ajouts personnels » section (otherwise not reinstalled).
 
 | Keys | Action |
 |---|---|

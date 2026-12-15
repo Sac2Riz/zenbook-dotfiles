@@ -6,7 +6,7 @@
 
 Les 105 paquets installés explicitement (`pacman -Qqe`) sur le ZenBook, leur rôle, la commande pour les lancer et leur origine. Même contenu que **Super+F2** (commande `outils`).
 
-**Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans `packages.txt` (section « Ajouts Kévin ») ; *journal* = documenté dans [modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay).
+**Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans `packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans [modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay).
 
 ## Bureau Hyprland
 

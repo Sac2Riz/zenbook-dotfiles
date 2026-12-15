@@ -175,7 +175,7 @@ unzip
 python-gobject
 
 # --------------------------------------------------
-# Ajouts Kévin (voir modifications.md)
+# Ajouts personnels (voir docs/modifications.md)
 # --------------------------------------------------
 
 zram-generator

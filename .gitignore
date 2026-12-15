@@ -7,11 +7,11 @@
 .config/cava/themes/43pr
 .config/quickshell/state/
 
-# Ajout Kévin : identifiants GitHub (gh), ne jamais suivre
+# Ajout personnel : identifiants GitHub (gh), ne jamais suivre
 .config/gh/
 
-# Ajout Kévin : cache Python des commandes raccourcis / outils
+# Ajout personnel : cache Python des commandes raccourcis / outils
 __pycache__/
 
-# Ajout Kévin : couleurs de waybar, générées par le script de thème
+# Ajout personnel : couleurs de waybar, générées par le script de thème
 .config/waybar/colors.css

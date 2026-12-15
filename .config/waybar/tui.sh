@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ouvre une appli terminal (bluetui, wlctl, wiremix) dans une fenêtre kitty flottante et
 # centrée (règle « waybar-tui » de rules.lua). Un second clic referme la fenêtre.
-# (ajout Kévin)
+# (ajout personnel)
 app="$1"
 case "$app" in
     bluetui|wlctl|wiremix) ;;

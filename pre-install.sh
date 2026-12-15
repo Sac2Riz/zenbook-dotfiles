@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pre-install.sh — à lancer AVANT ./install.sh (ZenBook, voir README.md / README.fr.md).
+# pre-install.sh — à lancer AVANT ./install.sh (ZenBook, voir README.md / docs/README.fr.md).
 # Run BEFORE ./install.sh.
 #
 # Étapes (chacune expliquée puis confirmée) :

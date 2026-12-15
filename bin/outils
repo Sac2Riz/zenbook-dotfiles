@@ -3,14 +3,14 @@
 
   outils            ouvre la liste dans fzf (tapez « wifi », « yazi »…, Échap pour quitter)
   outils --texte    affiche la liste sans fzf
-  outils --markdown liste en Markdown (logiciels.md, voir aide/generer-docs.sh)
-  … --en            en anglais (packages.md) : descriptions de aide/outils.en.txt
+  outils --markdown liste en Markdown (docs/logiciels.md, voir aide/generer-docs.sh)
+  … --en            en anglais (docs/packages.md) : descriptions de aide/outils.en.txt
                     (sinon la description de pacman, déjà en anglais)
 
 La liste est calculée à chaque lancement :
   - paquets installés explicitement : pacman -Qqe ; AUR : pacman -Qqm ;
   - descriptions françaises : ~/dotfiles/aide/outils.txt (sinon description pacman « à traduire ») ;
-  - origine : packages.txt (partie 43PR ou section « Ajouts Kévin ») et modifications.md ;
+  - origine : packages.txt (partie 43PR ou section « Ajouts personnels ») et docs/modifications.md ;
     un paquet présent nulle part est signalé « non suivi, ne sera pas réinstallé ».
 """
 import os
@@ -75,11 +75,11 @@ def lire_descriptions():
 
 
 def lire_packages_txt():
-    """Renvoie (paquets de la partie 43PR, paquets de la section « Ajouts Kévin »)."""
+    """Renvoie (paquets de la partie 43PR, paquets de la section « Ajouts personnels »)."""
     amont, perso, dans_perso = set(), set(), False
     with open(os.path.join(DEPOT, "packages.txt"), encoding="utf-8") as f:
         for l in f:
-            if re.match(r"^#.*Ajouts Kévin", l):
+            if re.match(r"^#.*Ajouts personnels", l):
                 dans_perso = True
             nom = re.sub(r"#.*$", "", l).strip()
             if nom:
@@ -88,11 +88,11 @@ def lire_packages_txt():
 
 
 def cites_dans_journal():
-    """Paquets nommés dans modifications.md : sur les lignes « **Paquets** : `…` » des entrées,
+    """Paquets nommés dans docs/modifications.md : sur les lignes « **Paquets** : `…` » des entrées,
     et après -S dans les commandes pacman / yay de la section Réinstallation."""
     noms = set()
     try:
-        with open(os.path.join(DEPOT, "modifications.md"), encoding="utf-8") as f:
+        with open(os.path.join(DEPOT, "docs", "modifications.md"), encoding="utf-8") as f:
             lignes = f.read().splitlines()
     except OSError:
         return noms
@@ -119,7 +119,7 @@ def markdown(lignes_par_cat, non_suivis, total):
                            "what they do, how to launch them and where they come from. Same content as "
                            "**Super+F2** (`outils` command).")
         lignes += ["**Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in "
-                   "`packages.txt` (« Ajouts Kévin » section); *journal* = documented in "
+                   "`packages.txt` (« Ajouts personnels » section); *journal* = documented in "
                    "[changes.md](changes.md); *AUR* = Arch User Repository (installed with yay).", ""]
         cols = "| Package | Origin | Command | Description |"
     else:
@@ -128,17 +128,17 @@ def markdown(lignes_par_cat, non_suivis, total):
                            "leur rôle, la commande pour les lancer et leur origine. Même contenu que "
                            "**Super+F2** (commande `outils`).")
         lignes += ["**Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans "
-                   "`packages.txt` (section « Ajouts Kévin ») ; *journal* = documenté dans "
+                   "`packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans "
                    "[modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay).", ""]
         cols = "| Paquet | Origine | Commande | Rôle |"
     if non_suivis:
         if EN:
             lignes += [f"> ⚠️ {len(non_suivis)} installed packages are neither in `packages.txt` nor in "
-                       "changes.md: untracked, they will not be reinstalled by the scripts (they are the "
+                       "docs/changes.md: untracked, they will not be reinstalled by the scripts (they are the "
                        "Arch base install, see the README): " + ", ".join(f"`{p}`" for p in non_suivis), ""]
         else:
             lignes += [f"> ⚠️ {len(non_suivis)} paquets installés ne sont ni dans `packages.txt` ni dans "
-                       "modifications.md : non suivis, les scripts ne les réinstalleront pas (c'est "
+                       "docs/modifications.md : non suivis, les scripts ne les réinstalleront pas (c'est "
                        "l'installation de base d'Arch, voir le README) : "
                        + ", ".join(f"`{p}`" for p in non_suivis), ""]
     for code, _ in CATEGORIES:
@@ -197,7 +197,7 @@ def main():
     lignes = []
     if non_suivis:
         lignes += [alerte(f"⚠ {len(non_suivis)} paquets installés ne sont ni dans packages.txt ni dans "
-                          "modifications.md : non suivis, ne seront pas réinstallés."),
+                          "docs/modifications.md : non suivis, ne seront pas réinstallés."),
                    alerte("  " + " ".join(non_suivis)), ""]
     tous = [l for code, _ in CATEGORIES for l in lignes_par_cat[code]]
     rendu = iter(tableau(

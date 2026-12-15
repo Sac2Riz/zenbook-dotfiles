@@ -68,8 +68,8 @@ USER_SERVICES=(
     "pipewire:pipewire.socket"
     "pipewire-pulse:pipewire-pulse.socket"
     "wireplumber:wireplumber.service"
-    "hypridle:hypridle.service"      # Ajout Kévin : mise en veille auto (modifications.md)
-    "gnome-keyring:gnome-keyring-daemon.socket"  # Ajout Kévin : trousseau (jeton gh)
+    "hypridle:hypridle.service"      # Ajout personnel : mise en veille auto (docs/modifications.md)
+    "gnome-keyring:gnome-keyring-daemon.socket"  # Ajout personnel : trousseau (jeton gh)
 )
 
 # Never let a tool stop and wait for input or a pager.

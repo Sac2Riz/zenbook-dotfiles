@@ -6,7 +6,7 @@
 # Les lignes qui commencent par # sont ignorées. Une ligne « ! texte » est un avertissement.
 # Chaque raccourci a été vérifié le 14/12/2026 (source indiquée en commentaire).
 
-# Source : tests sur la machine (relevés avec wev, voir modifications.md).
+# Source : tests sur la machine (relevés avec wev, voir docs/modifications.md).
 [Touches spéciales du ZenBook | ZenBook]
 Fn+F2 / Fn+F3            | volume − / +
 Fn+F4 / Fn+F5            | luminosité de l'écran − / +
@@ -140,7 +140,7 @@ Ctrl+= / Ctrl+-          | zoom + / −
 ! Les raccourcis avec ponctuation (` / \ ,) sont donnés pour un clavier US : Ctrl+K Ctrl+S montre l'équivalent AZERTY.
 
 [Barre du haut (waybar) | waybar]
-# Source : ~/.config/waybar/config.jsonc (clics définis à la main, ajout Kévin).
+# Source : ~/.config/waybar/config.jsonc (clics définis à la main, ajout personnel).
 clic sur Wi-Fi                 | wlctl dans une fenêtre flottante (2e clic : fermer)
 clic sur Bluetooth             | bluetui dans une fenêtre flottante (2e clic : fermer)
 clic sur le son                | wiremix dans une fenêtre flottante (2e clic : fermer)
@@ -248,7 +248,7 @@ yay                                        | tout mettre à jour, AUR compris
 sudo pacman -S nom / yay -S nom            | installer (officiel / AUR)
 sudo pacman -Rns nom                       | désinstaller avec ses dépendances inutiles
 pacman -Qdtq                               | lister les dépendances devenues inutiles (orphelins)
-! Paquet gardé : l'ajouter à packages.txt, section « Ajouts Kévin » (sinon pas réinstallé).
+! Paquet gardé : l'ajouter à packages.txt, section « Ajouts personnels » (sinon pas réinstallé).
 
 [Commandes : instantanés snapper | snapper]
 sudo snapper list                          | lister les instantanés (pre/post = avant/après chaque pacman)

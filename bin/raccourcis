@@ -3,8 +3,8 @@
 
   raccourcis            ouvre la liste dans fzf (tapez « volume », « yazi »…, Échap pour quitter)
   raccourcis --texte    affiche la liste sans fzf
-  raccourcis --markdown liste en Markdown (raccourcis.md, voir aide/generer-docs.sh)
-  … --en                en anglais (keybinds.md) : aide/raccourcis.en.txt + aide/hyprland.en.txt
+  raccourcis --markdown liste en Markdown (docs/raccourcis.md, voir aide/generer-docs.sh)
+  … --en                en anglais (docs/keybinds.md) : aide/raccourcis.en.txt + aide/hyprland.en.txt
 
 Sources :
   1. Hyprland : lu AUTOMATIQUEMENT en exécutant la vraie config (aide/extraire-raccourcis.lua).

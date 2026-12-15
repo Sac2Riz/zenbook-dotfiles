@@ -156,7 +156,7 @@ bind(mainMod .. " + " .. todo_key,          hl.dsp.exec_cmd("qs ipc call todo to
 
 bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
--- Pavé tactile (ajout Kévin) : touches maintenues au lieu du clic, puis glisser un doigt
+-- Pavé tactile (ajout personnel) : touches maintenues au lieu du clic, puis glisser un doigt
 bind(mainMod .. " + Control_L", hl.dsp.window.drag(), { mouse = true })   -- aide: déplacer la fenêtre (maintenir, glisser un doigt sur le pavé)
 bind(mainMod .. " + Alt_L", hl.dsp.window.resize(), { mouse = true })     -- aide: redimensionner la fenêtre (maintenir, glisser un doigt sur le pavé)
 
@@ -180,7 +180,7 @@ qs ipc call screenshot notify "$file"
 ']==]))
 bind(shot_area_key, hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/screenshot-area.sh"))
 
--- Maj+F12 (OCR) désactivé (Kévin, 15/12/2026) : tesseract désinstallé
+-- Maj+F12 (OCR) désactivé (ajout personnel, 15/12/2026) : tesseract désinstallé
 -- bind(ocr_key, hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/ocr-area.sh"))
 
 -- Custom binds created in Settings > Keybinds (state/custom_binds.lua).
@@ -224,7 +224,7 @@ bind(mainMod .. " + " .. float_key, function()
     end
 end)
 
--- Super+R désactivé (Kévin, 15/12/2026) : gpu-screen-recorder désinstallé
+-- Super+R désactivé (ajout personnel, 15/12/2026) : gpu-screen-recorder désinstallé
 -- bind(mainMod .. " + " .. record_key, hl.dsp.exec_cmd([==[bash -c '
 -- PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/gsr.pid"
 -- if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
@@ -297,6 +297,6 @@ qs ipc call mic state "$m"
 bind(mainMod .. " + " .. mic_key, hl.dsp.exec_cmd(mic_toggle_cmd))
 bind("XF86AudioMicMute", hl.dsp.exec_cmd(mic_toggle_cmd), { locked = true })
 
--- Aide-mémoire (ajout Kévin) : fenêtre kitty flottante, voir rules.lua
+-- Aide-mémoire (ajout personnel) : fenêtre kitty flottante, voir rules.lua
 bind(mainMod .. " + F1", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/raccourcis")) -- aide: aide-mémoire des raccourcis (recherche)
 bind(mainMod .. " + F2", hl.dsp.exec_cmd("kitty --class aide-memoire -o remember_window_size=no -e " .. home .. "/.local/bin/outils")) -- aide: logiciels installés et leur rôle (recherche)

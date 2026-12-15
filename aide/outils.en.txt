@@ -1,4 +1,4 @@
-# English descriptions for « outils --en » (packages.md). Format: package | description
+# English descriptions for « outils --en » (docs/packages.md). Format: package | description
 # Category and command come from outils.txt. A package missing here falls back to pacman's
 # description (already in English). Keep in step with outils.txt.
 

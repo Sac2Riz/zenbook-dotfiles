@@ -8,7 +8,7 @@
 # French AZERTY keyboard: the top row gives & é " ' ( - è _ ç à without Shift.
 # Every shortcut was checked on 14/12/2026 (source given in a comment).
 
-# Source: tests on the machine (recorded with wev, see changes.md).
+# Source: tests on the machine (recorded with wev, see docs/changes.md).
 [ZenBook special keys | ZenBook]
 Fn+F2 / Fn+F3            | volume − / +
 Fn+F4 / Fn+F5            | screen brightness − / +
@@ -249,7 +249,7 @@ yay                                        | update everything, AUR included
 sudo pacman -S name / yay -S name          | install (official / AUR)
 sudo pacman -Rns name                      | uninstall with its unneeded dependencies
 pacman -Qdtq                               | list dependencies no longer needed (orphans)
-! Package to keep: add it to packages.txt, « Ajouts Kévin » section (otherwise not reinstalled).
+! Package to keep: add it to packages.txt, « Ajouts personnels » section (otherwise not reinstalled).
 
 # Source: snapper --help (snapper 0.13).
 [Commands: snapper snapshots | snapper]

@@ -71,7 +71,7 @@ hl.layer_rule({
     ignore_alpha = 0.95,
 })
 
--- Aide-mémoire (Super+F1 / Super+F2, ajout Kévin) : kitty flottant et centré
+-- Aide-mémoire (Super+F1 / Super+F2, ajout personnel) : kitty flottant et centré
 hl.window_rule({
     name = "aide-memoire",
     match = { class = "^(aide-memoire)$" },
@@ -80,7 +80,7 @@ hl.window_rule({
     size = "1100 650",
 })
 
--- bluetui / wlctl / wiremix ouverts depuis waybar (ajout Kévin, voir ~/.config/waybar/tui.sh)
+-- bluetui / wlctl / wiremix ouverts depuis waybar (ajout personnel, voir ~/.config/waybar/tui.sh)
 hl.window_rule({
     name = "waybar-tui",
     match = { class = "^(waybar-(bluetui|wlctl|wiremix))$" },

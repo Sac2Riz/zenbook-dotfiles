@@ -33,7 +33,7 @@ input  = "~/.config/43pr/templates/hypr-colors.lua"
 output = "~/.config/hypr/colors.lua"
 reload = ["hyprctl", "reload"]
 
-# Ajout Kévin : couleurs de waybar (SIGUSR2 = recharger config et style)
+# Ajout personnel : couleurs de waybar (SIGUSR2 = recharger config et style)
 [waybar]
 input  = "~/.config/43pr/templates/waybar-colors.css"
 output = "~/.config/waybar/colors.css"

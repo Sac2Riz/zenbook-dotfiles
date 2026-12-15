@@ -3,8 +3,8 @@
 # Format :   paquet | catégorie | description | commande pour le lancer (vide si aucune)
 # Catégories : bureau, terminal, reseau, son, dev, internet, systeme, biblio
 # Un paquet installé absent de ce fichier s'affiche avec la description anglaise de pacman,
-# marquée « à traduire ». L'origine (43PR, ajout Kévin, AUR, non suivi) est calculée
-# automatiquement à partir de packages.txt, modifications.md et pacman.
+# marquée « à traduire ». L'origine (43PR, ajout personnel, AUR, non suivi) est calculée
+# automatiquement à partir de packages.txt, docs/modifications.md et pacman.
 
 # ---- Bureau Hyprland
 hyprland                    | bureau   | gestionnaire de fenêtres Wayland : le bureau lui-même | Hyprland

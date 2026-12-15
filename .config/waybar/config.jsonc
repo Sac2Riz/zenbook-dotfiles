@@ -1,4 +1,4 @@
-// Barre waybar (ajout Kévin, 15/12/2026)
+// Barre waybar (ajout personnel, 15/12/2026)
 // Générée depuis https://github.com/cooxeo/waybar-config (commit db4209c) ; changements :
 //   - clics : Bluetooth → bluetui, Wi-Fi → wlctl, son → wiremix (kitty flottant, voir tui.sh),
 //     clic droit sur le son : couper / rétablir

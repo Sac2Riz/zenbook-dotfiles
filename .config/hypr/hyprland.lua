@@ -5,7 +5,7 @@
 
 mainMod    = "SUPER"
 terminal   = "kitty"
-fileManager = "kitty -e yazi"   -- ajout Kévin : yazi remplace Thunar (désinstallé)
+fileManager = "kitty -e yazi"   -- ajout personnel : yazi remplace Thunar (désinstallé)
 browser    = "firefox"
 
 -- Overrides written by Quickshell (Settings > Configs): mainMod, browser.
@@ -25,15 +25,15 @@ end
 hl.on("hyprland.start", function()
     -- hl.exec_cmd("dunst") replaced with quickshell
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    -- nm-applet retiré (Kévin) : Wi-Fi via waybar → wlctl
+    -- nm-applet retiré (ajout personnel) : Wi-Fi via waybar → wlctl
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("~/.config/hypr/scripts/wallpaper-random.sh")   -- Kévin : fond aléatoire de ~/dotfiles/wallpapers (sinon le dernier fond)
-    -- live-wallpaper-pause.sh retiré (Kévin) : mpvpaper désinstallé
-    hl.exec_cmd("udiskie")   -- ajout Kévin : montage automatique des clés USB
+    hl.exec_cmd("~/.config/hypr/scripts/wallpaper-random.sh")   -- ajout personnel : fond aléatoire de ~/dotfiles/wallpapers (sinon le dernier fond)
+    -- live-wallpaper-pause.sh retiré (ajout personnel) : mpvpaper désinstallé
+    hl.exec_cmd("udiskie")   -- ajout personnel : montage automatique des clés USB
     hl.exec_cmd("QS_ICON_THEME=Papirus qs")
-    hl.exec_cmd("waybar")   -- ajout Kévin : barre waybar (la barre Quickshell est masquée)
+    hl.exec_cmd("waybar")   -- ajout personnel : barre waybar (la barre Quickshell est masquée)
 end)
 
 ---- ENVIRONMENT VARIABLES ----

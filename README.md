@@ -1,21 +1,21 @@
 # zenbook-dotfiles
 
-🇬🇧 **English** · 🇫🇷 [Français](README.fr.md)
+🇬🇧 **English** · 🇫🇷 [Français](docs/README.fr.md)
 
 Arch Linux desktop configuration for the **ASUS ZenBook Flip 13 (UX362FA)**: Hyprland + Quickshell + waybar,
 French AZERTY keyboard, terminal tools first, tuned for battery life.
 
 Built on [**43PR/dotfiles**](https://github.com/43PR/dotfiles), with the bar from
 [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config). Every change made on top of them is
-documented in [changes.md](changes.md).
+documented in [changes.md](docs/changes.md).
 
 ## Documentation
 
 | | English | Français |
 |---|---|---|
-| All keybindings (same as **Super+F1**) | [keybinds.md](keybinds.md) | [raccourcis.md](raccourcis.md) |
-| Installed software, what it does, where it comes from (same as **Super+F2**) | [packages.md](packages.md) | [logiciels.md](logiciels.md) |
-| Log of every change, with the reason and the files involved | [changes.md](changes.md) | [modifications.md](modifications.md) |
+| All keybindings (same as **Super+F1**) | [keybinds.md](docs/keybinds.md) | [raccourcis.md](docs/raccourcis.md) |
+| Installed software, what it does, where it comes from (same as **Super+F2**) | [packages.md](docs/packages.md) | [logiciels.md](docs/logiciels.md) |
+| Log of every change, with the reason and the files involved | [changes.md](docs/changes.md) | [modifications.md](docs/modifications.md) |
 
 The keybinding and software lists are **generated automatically** before each commit (git hook
 `.githooks/pre-commit` → `aide/generer-docs.sh`): the Hyprland keybindings are read from the config itself,
@@ -100,9 +100,9 @@ git push
 ```
 
 - Files outside `~/.config` (in `/etc`) are copied into [`system/`](system), with their real path.
-- A new package to keep goes into `packages.txt` (« Ajouts Kévin » section).
+- A new package to keep goes into `packages.txt` (« Ajouts personnels » section).
 - A new reinstall step goes into `pre-install.sh` or `post-install.sh`.
-- Every change is logged in both `modifications.md` and `changes.md`.
+- Every change is logged in both `docs/modifications.md` and `docs/changes.md`.
 
 ## Privacy
 

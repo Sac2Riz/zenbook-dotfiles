@@ -170,7 +170,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 ### Incident : profil Wi-Fi de la box supprimé pendant un test (14/12/2026)
 - **Quoi** : le profil NetworkManager du Wi-Fi de la box (`SSID de la box`) a été supprimé
   à 19:02:22 ; seul `lo` restait dans `nmcli connection show`. Profil recréé à la main
-  par Kévin (le mot de passe n'est noté nulle part dans ce dépôt).
+  par le propriétaire (le mot de passe n'est noté nulle part dans ce dépôt).
 - **Cause** : lancement automatique de `wlctl` par Claude Code dans un pseudo-terminal
   (`script -qec "timeout 3 wlctl"`) pour vérifier qu'il démarrait.
   `journalctl -u NetworkManager` : `audit: op="connection-delete" name="SSID de la box"
@@ -302,7 +302,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
     (site d'aide inaccessible aux outils), section à compléter à la main.
   - `outils` : liste calculée à chaque lancement (`pacman -Qqe`, AUR via `pacman -Qqm`),
     descriptions françaises dans `aide/outils.txt` (sinon description pacman « à traduire »),
-    origine : partie 43PR ou « Ajouts Kévin » de packages.txt, ou ligne « **Paquets** » /
+    origine : partie 43PR ou « Ajouts personnels » de packages.txt, ou ligne « **Paquets** » /
     commande pacman de ce journal ; sinon « ⚠ NON SUIVI ».
 - **Constat au 14/12/2026** : 15 paquets non suivis : socle de l'installation Arch (base,
   linux, linux-firmware, intel-ucode, mesa, vulkan-intel, intel-media-driver, sof-firmware,
@@ -367,7 +367,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt** : `.config/hypr/keybinds.lua`, `bin/raccourcis` (noms des touches),
   `AIDE-MEMOIRE.md`.
 - **Paquets / hors dépôt** : aucun.
-- **Statut** : actif (testé au pavé tactile par Kévin le 15/12/2026).
+- **Statut** : actif (testé au pavé tactile par le propriétaire le 15/12/2026).
 
 ### Écran de verrouillage : fond d'écran flouté au lieu des fenêtres (15/12/2026)
 - **Constat** : Lock.qml affiche déjà par défaut le fond d'écran flouté (réglages par
@@ -481,7 +481,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 ### Fonds d'écran : dossier `wallpapers/` du dépôt, fond aléatoire au démarrage (15/12/2026)
 - **Quoi** :
   - le fond d'origine de 43PR (`wallhaven-k8jvm7.jpg`) est retiré du dépôt ; nouveau dossier
-    `wallpapers/` (vide, `.gitkeep`) où Kévin ajoute ses fonds ;
+    `wallpapers/` (vide, `.gitkeep`) où ajouter ses propres fonds ;
   - `~/Pictures/Wallpapers` (dossier lu par le sélecteur Super+W, `config.json`) devient un
     lien vers `~/dotfiles/wallpapers` : le sélecteur montre ces fonds, sans être modifié ;
   - au démarrage, `wallpaper-random.sh` (remplace `wallpaper-restore.sh` dans le démarrage
@@ -489,8 +489,8 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
     GIF pour la batterie ; jamais deux fois de suite la même s'il y a le choix) et
     l'applique avec `commands.sh` du sélecteur, transition « fade » : écran de verrouillage
     (`last-wallpaper`) et couleurs matugen (script de thème) suivent ;
-  - dossier vide : `wallpaper-restore.sh` remet le dernier fond. En attendant les fonds de
-    Kévin, l'ancien fond est gardé hors dépôt : `~/Pictures/ancien-fond-43PR-wallhaven-k8jvm7.jpg`.
+  - dossier vide : `wallpaper-restore.sh` remet le dernier fond. En attendant des fonds
+    personnels, l'ancien fond est gardé hors dépôt : `~/Pictures/ancien-fond-43PR-wallhaven-k8jvm7.jpg`.
 - **Testé** : dossier vide (dernier fond gardé) et dossier avec une image (image posée,
   `state.json` et `last-wallpaper` mis à jour) ; image de test retirée ensuite.
 - **Attention** : le dépôt est public, les fonds de `wallpapers/` le sont aussi.
@@ -561,12 +561,33 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
     renvois mis à jour (README, scripts, générateur, crochet, CLAUDE.md, journal). Restent en
     majuscules : `README.md`, `README.fr.md`, `LICENSE` et `CLAUDE.md` (nom exigé par Claude
     Code) ;
-  - colonne Origine de logiciels.md / packages.md : « ajout Kévin » devient « ajout
-    personnel » / « personal addition » (et « … (journal) »). La section `# Ajouts Kévin` de
-    `packages.txt` garde son nom.
+  - colonne Origine de logiciels.md / packages.md : l'ancienne étiquette (avec le prénom) devient « ajout
+    personnel » / « personal addition » (et « … (journal) »). La section de `packages.txt`
+    est renommée ensuite (entrée suivante).
 - **Fichiers dépôt** : les six fichiers renommés, `bin/outils`, `aide/generer-docs.sh`,
   `.githooks/pre-commit`, `README.md`, `README.fr.md`, `CLAUDE.md`, `post-install.sh`, et les
   commentaires qui citaient le journal.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
+### Documentation dans `docs/`, prénom retiré du dépôt (15/12/2026)
+- **Quoi** :
+  - `README.fr.md`, `modifications.md`, `changes.md`, `raccourcis.md`, `keybinds.md`,
+    `logiciels.md`, `packages.md` déplacés dans `docs/` ; restent à la racine : `README.md`
+    (page d'accueil de GitHub), `LICENSE` et `CLAUDE.md` (Claude Code le lit à la racine).
+    Liens des README corrigés (`docs/…` depuis la racine, `../` depuis docs/) ; le
+    générateur écrit dans `docs/` et `outils` lit `docs/modifications.md` ;
+  - section `# Ajouts Kévin` de `packages.txt` renommée `# Ajouts personnels` (et lue sous ce
+    nom par `outils`) ; commentaires « ajout Kévin » / « (Kévin) » des configs et scripts
+    devenus « ajout personnel » ; dans le journal, « le propriétaire ». Le prénom ne figure
+    plus dans les fichiers actuels (il reste dans l'ancien historique git).
+- **Vérifié** : `hyprctl reload` sans erreur ; docs régénérées, 22 paquets « ajout
+  personnel », aucun non suivi ; liens relatifs des fichiers de docs/ ; syntaxe des scripts.
+- **Fichiers dépôt** : `docs/` (fichiers déplacés), `README.md`, `CLAUDE.md`, `packages.txt`,
+  `bin/outils`, `bin/raccourcis`, `aide/generer-docs.sh`, `aide/*.txt`, `.githooks/pre-commit`,
+  `install.sh`, `pre-install.sh`, `post-install.sh`, `.gitignore`, commentaires de
+  `.config/hypr/`, `.config/waybar/`, `.config/43pr/`, `BarBus.qml`,
+  `system/etc/greetd/config.toml`.
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 

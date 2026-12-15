@@ -1,6 +1,6 @@
 # zenbook-dotfiles
 
-🇬🇧 [English](README.md) · 🇫🇷 **Français**
+🇬🇧 [English](../README.md) · 🇫🇷 **Français**
 
 Configuration Arch Linux pour l'**ASUS ZenBook Flip 13 (UX362FA)** : Hyprland + Quickshell + waybar,
 clavier AZERTY, outils en terminal en priorité, réglée pour l'autonomie de la batterie.
@@ -31,7 +31,7 @@ elle-même, la documentation correspond donc toujours à la machine.
   `wiremix`, chacun dans une fenêtre kitty flottante et centrée ; la cloche affiche le nombre de
   notifications et ouvre le panneau Quickshell ; le logo ouvre le menu d'alimentation.
 - **Les couleurs suivent le fond d'écran** (matugen) : kitty, GTK, Quickshell et waybar.
-- **Fond d'écran aléatoire à chaque démarrage**, tiré du dossier [`wallpapers/`](wallpapers).
+- **Fond d'écran aléatoire à chaque démarrage**, tiré du dossier [`wallpapers/`](../wallpapers).
 - **Écran de connexion** : greetd + tuigreet, puis Hyprland ; le trousseau GNOME (jeton GitHub) est
   déverrouillé par le mot de passe de connexion.
 - **Écran de verrouillage** (Quickshell) sur le fond d'écran flouté. Veille automatique (hypridle) :
@@ -86,7 +86,7 @@ risque : chaque étape vérifie d'abord si elle est déjà faite.
 
 ## Fonds d'écran
 
-Mettre ses images (jpg, png, webp) dans [`wallpapers/`](wallpapers). `~/Pictures/Wallpapers` est un lien
+Mettre ses images (jpg, png, webp) dans [`wallpapers/`](../wallpapers). `~/Pictures/Wallpapers` est un lien
 vers ce dossier : elles apparaissent dans le sélecteur (Super+W), et l'une d'elles est tirée au hasard à
 chaque démarrage (les couleurs suivent). Les vidéos et GIF ne sont pas utilisés, pour la batterie.
 Attention, ce dépôt est public : n'y mettre que des images qu'on a le droit de partager.
@@ -101,10 +101,10 @@ git add -A && git commit -m "…"   # le crochet régénère les listes des racc
 git push
 ```
 
-- Les fichiers hors de `~/.config` (dans `/etc`) sont copiés dans [`system/`](system), avec leur chemin réel.
-- Un nouveau paquet à garder va dans `packages.txt` (section « Ajouts Kévin »).
+- Les fichiers hors de `~/.config` (dans `/etc`) sont copiés dans [`system/`](../system), avec leur chemin réel.
+- Un nouveau paquet à garder va dans `packages.txt` (section « Ajouts personnels »).
 - Une nouvelle étape de réinstallation va dans `pre-install.sh` ou `post-install.sh`.
-- Chaque modification est notée dans `modifications.md` et `changes.md`.
+- Chaque modification est notée dans `docs/modifications.md` et `docs/changes.md`.
 
 ## Confidentialité
 
@@ -122,4 +122,4 @@ git), et aucun nom ni mot de passe de réseau Wi-Fi n'est jamais écrit dans le 
 
 ## Licence
 
-MIT, voir [LICENSE](LICENSE) (copyright d'origine 43PR ; modifications par Sac2Riz).
+MIT, voir [LICENSE](../LICENSE) (copyright d'origine 43PR ; modifications par Sac2Riz).

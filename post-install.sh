@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# post-install.sh — à lancer APRÈS ./install.sh (ZenBook, voir README.md / README.fr.md).
+# post-install.sh — à lancer APRÈS ./install.sh (ZenBook, voir README.md / docs/README.fr.md).
 # Run AFTER ./install.sh.
 #
-# Remet en place tout ce que install.sh (dépôt 43PR) ne fait pas, d'après modifications.md :
+# Remet en place tout ce que install.sh (dépôt 43PR) ne fait pas, d'après docs/modifications.md :
 #   partie utilisateur (sans sudo) : liens, applis par défaut, réglages Quickshell, fonds
 #   d'écran, couleurs, identité git ;
 #   partie système (sudo, chaque étape confirmée) : trousseau déverrouillé à la connexion
@@ -90,7 +90,7 @@ git -C "$DEPOT" config user.name "Sac2Riz"
 git -C "$DEPOT" config user.email "22239092+Sac2Riz@users.noreply.github.com"
 ok "git : Sac2Riz <22239092+Sac2Riz@users.noreply.github.com>."
 git -C "$DEPOT" config core.hooksPath .githooks
-ok "Crochet git activé : raccourcis.md, keybinds.md, logiciels.md, packages.md régénérés à chaque commit."
+ok "Crochet git activé : docs/raccourcis.md, docs/keybinds.md, docs/logiciels.md, docs/packages.md régénérés à chaque commit."
 
 # ================================================================ partie système
 titre "8. Trousseau déverrouillé à la connexion (PAM login)"

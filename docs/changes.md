@@ -168,7 +168,7 @@ is the reference; both are updated together). Dates are day/month/year.
 ### Incident: home Wi-Fi profile deleted during a test (14/12/2026)
 - **What**: the NetworkManager profile of the home Wi-Fi (`home box SSID`) was deleted at
   19:02:22; only `lo` remained in `nmcli connection show`. Profile recreated by hand by
-  Kévin (the password is written nowhere in this repository).
+  the owner (the password is written nowhere in this repository).
 - **Cause**: Claude Code launched `wlctl` automatically in a pseudo-terminal
   (`script -qec "timeout 3 wlctl"`) to check that it started. `journalctl -u NetworkManager`:
   `audit: op="connection-delete" name="<home box SSID>" pid=148391 uid=1000
@@ -293,7 +293,7 @@ is the reference; both are updated together). Dates are day/month/year.
     tools), section to complete by hand.
   - `outils` (software): list computed at each run (`pacman -Qqe`, AUR through
     `pacman -Qqm`), French descriptions in `aide/outils.txt` (otherwise pacman's description
-    « to translate »), origin: 43PR part or « Ajouts Kévin » section of packages.txt, or a
+    « to translate »), origin: 43PR part or « Ajouts personnels » section of packages.txt, or a
     « **Paquets** » line / pacman command of the journal; otherwise « ⚠ UNTRACKED ».
 - **Finding on 14/12/2026**: 15 untracked packages: Arch base install (base, linux,
   linux-firmware, intel-ucode, mesa, vulkan-intel, intel-media-driver, sof-firmware, sudo,
@@ -360,7 +360,7 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Repository files**: `.config/hypr/keybinds.lua`, `bin/raccourcis` (key names),
   `AIDE-MEMOIRE.md`.
 - **Packages / outside the repository**: none.
-- **Status**: active (tested on the touchpad by Kévin on 15/12/2026).
+- **Status**: active (tested on the touchpad by the owner on 15/12/2026).
 
 ### Lock screen: blurred wallpaper instead of the windows (15/12/2026)
 - **Finding**: Lock.qml already shows the blurred wallpaper by default (default settings:
@@ -472,7 +472,7 @@ is the reference; both are updated together). Dates are day/month/year.
 ### Wallpapers: the repository's `wallpapers/` folder, random wallpaper at startup (15/12/2026)
 - **What**:
   - 43PR's original wallpaper (`wallhaven-k8jvm7.jpg`) removed from the repository; new
-    `wallpapers/` folder (empty, `.gitkeep`) where Kévin adds his wallpapers;
+    `wallpapers/` folder (empty, `.gitkeep`) where you add your own wallpapers;
   - `~/Pictures/Wallpapers` (folder read by the Super+W picker, `config.json`) becomes a link
     to `~/dotfiles/wallpapers`: the picker shows these wallpapers, without being changed;
   - at startup, `wallpaper-random.sh` (replaces `wallpaper-restore.sh` in hyprland.lua's
@@ -480,8 +480,8 @@ is the reference; both are updated together). Dates are day/month/year.
     never the same one twice in a row when there is a choice) and applies it with the
     picker's `commands.sh`, « fade » transition: the lock screen (`last-wallpaper`) and the
     matugen colors (theme script) follow;
-  - empty folder: `wallpaper-restore.sh` puts back the last wallpaper. Until Kévin adds his
-    wallpapers, the old one is kept outside the repository:
+  - empty folder: `wallpaper-restore.sh` puts back the last wallpaper. Until personal wallpapers
+    are added, the old one is kept outside the repository:
     `~/Pictures/ancien-fond-43PR-wallhaven-k8jvm7.jpg`.
 - **Tested**: empty folder (last wallpaper kept) and folder with an image (image set,
   `state.json` and `last-wallpaper` updated); test image removed afterwards.
@@ -553,12 +553,33 @@ is the reference; both are updated together). Dates are day/month/year.
     `PACKAGES.md` renamed in lowercase (`modifications.md`, `changes.md`…); every reference
     updated (READMEs, scripts, generator, hook, CLAUDE.md, journal). Still uppercase:
     `README.md`, `README.fr.md`, `LICENSE` and `CLAUDE.md` (name required by Claude Code);
-  - Origin column of logiciels.md / packages.md: « added (Kévin) » becomes « personal
-    addition » / « ajout personnel » (and « … (journal) »). The `# Ajouts Kévin` section of
-    `packages.txt` keeps its name.
+  - Origin column of logiciels.md / packages.md: the old label (with the first name) becomes « personal
+    addition » / « ajout personnel » (and « … (journal) »). The `packages.txt` section is
+    renamed afterwards (next entry).
 - **Repository files**: the six renamed files, `bin/outils`, `aide/generer-docs.sh`,
   `.githooks/pre-commit`, `README.md`, `README.fr.md`, `CLAUDE.md`, `post-install.sh`, and
   the comments that mentioned the journal.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
+### Documentation in `docs/`, first name removed from the repository (15/12/2026)
+- **What**:
+  - `README.fr.md`, `modifications.md`, `changes.md`, `raccourcis.md`, `keybinds.md`,
+    `logiciels.md`, `packages.md` moved into `docs/`; still at the root: `README.md` (GitHub
+    home page), `LICENSE` and `CLAUDE.md` (Claude Code reads it at the root). README links
+    fixed (`docs/…` from the root, `../` from docs/); the generator writes into `docs/` and
+    `outils` reads `docs/modifications.md`;
+  - `# Ajouts Kévin` section of `packages.txt` renamed `# Ajouts personnels` (and read under
+    that name by `outils`); « ajout Kévin » / « (Kévin) » comments in configs and scripts
+    became « ajout personnel »; in the journal, « the owner ». The first name no longer
+    appears in the current files (it remains in the old git history).
+- **Checked**: `hyprctl reload` without errors; docs regenerated, 22 « personal addition »
+  packages, none untracked; relative links of the docs/ files; script syntax.
+- **Repository files**: `docs/` (moved files), `README.md`, `CLAUDE.md`, `packages.txt`,
+  `bin/outils`, `bin/raccourcis`, `aide/generer-docs.sh`, `aide/*.txt`, `.githooks/pre-commit`,
+  `install.sh`, `pre-install.sh`, `post-install.sh`, `.gitignore`, comments in
+  `.config/hypr/`, `.config/waybar/`, `.config/43pr/`, `BarBus.qml`,
+  `system/etc/greetd/config.toml`.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 

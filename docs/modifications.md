@@ -860,6 +860,32 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### Identité git demandée par post-install.sh, lien vers le guide d'installation (15/12/2026)
+- **Constat** : l'étape 7 de `post-install.sh` réglait l'identité git du dépôt sur celle du
+  propriétaire : quelqu'un qui réinstalle à partir de ce dépôt aurait signé ses commits à
+  son nom.
+- **Quoi** : l'étape 7 garde l'identité déjà réglée ; sinon elle demande le nom et
+  l'adresse (Entrée vide = passer) et, si rien n'est saisi, affiche les commandes
+  `git config` à taper plus tard. README.md et docs/README.fr.md renvoient vers le guide
+  d'installation pas à pas (https://sac2riz.github.io/zenbook-install-guide/).
+- **Vérifié** : `bash -n` ; étape 7 testée dans un dépôt temporaire (déjà réglée, saisie,
+  Entrée vide). Aucune autre donnée personnelle dans les scripts ni dans system/.
+- **Fichiers dépôt** : `post-install.sh`, `README.md`, `docs/README.fr.md`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
+### Deux restes de 43PR retirés : chemin de Spotify et cache Python (15/12/2026)
+- **Constat** : `.config/spicetify/config-xpui.ini` faisait pointer `prefs_path` vers le
+  dossier personnel de l'auteur d'origine (`/home/rp34/...`), et un fichier Python compilé
+  (`.config/quickshell/scripts/__pycache__/spotify_cdp.cpython-314.pyc`) était suivi depuis
+  avant l'ajout de `__pycache__/` au `.gitignore`.
+- **Quoi** : `prefs_path` est laissé vide (spicetify retrouve alors seul le fichier prefs de
+  Spotify) ; le `.pyc` n'est plus suivi (`git rm --cached`), `__pycache__/` reste ignoré.
+- **Fichiers dépôt** : `.config/spicetify/config-xpui.ini`,
+  `.config/quickshell/scripts/__pycache__/spotify_cdp.cpython-314.pyc` (plus suivi).
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

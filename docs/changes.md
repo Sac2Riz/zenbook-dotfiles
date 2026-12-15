@@ -844,6 +844,33 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### Git identity asked by post-install.sh, link to the install guide (15/12/2026)
+- **Finding**: step 7 of `post-install.sh` set the repository's git identity to the
+  owner's: anyone reinstalling from this repository would have signed their commits with
+  the owner's name.
+- **What**: step 7 keeps an identity that is already set; otherwise it asks for the name
+  and address (empty Enter = skip) and, if nothing is typed, prints the `git config`
+  commands to type later. README.md and docs/README.fr.md link to the step-by-step install
+  guide (https://sac2riz.github.io/zenbook-install-guide/).
+- **Checked**: `bash -n`; step 7 tested in a temporary repository (already set, typed,
+  empty Enter). No other personal data in the scripts or in system/.
+- **Repository files**: `post-install.sh`, `README.md`, `docs/README.fr.md`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
+### Two leftovers from 43PR removed: Spotify path and Python cache (15/12/2026)
+- **Finding**: `.config/spicetify/config-xpui.ini` pointed `prefs_path` to the upstream
+  author's home folder (`/home/rp34/...`), and a compiled Python file
+  (`.config/quickshell/scripts/__pycache__/spotify_cdp.cpython-314.pyc`) was tracked from
+  before `__pycache__/` was added to `.gitignore`.
+- **What**: `prefs_path` is left empty (spicetify then finds the Spotify prefs file by
+  itself); the `.pyc` is removed from tracking (`git rm --cached`), `__pycache__/` stays
+  ignored.
+- **Repository files**: `.config/spicetify/config-xpui.ini`,
+  `.config/quickshell/scripts/__pycache__/spotify_cdp.cpython-314.pyc` (untracked).
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

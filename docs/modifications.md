@@ -792,6 +792,25 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : `libayatana-appindicator`
 - **Statut** : actif.
 
+### Dossiers ouverts dans une fenêtre visible : « target is busy » au démontage (15/12/2026)
+- **Constat** : « target is busy » en démontant le disque par l'icône d'udiskie. Cause : deux
+  yazi **invisibles** ouverts sur le disque (16:33 et 16:42), lancés par `xdg-open` (« Ouvrir »
+  d'udiskie). yazi étant l'application par défaut des dossiers (`yazi.desktop`, depuis le tri
+  des paquets), `xdg-open` le lançait sans terminal (il ignore `Terminal=true`) : processus
+  sans fenêtre, rattachés à tty1. Toute ouverture de dossier par une appli (Firefox
+  « Afficher dans le dossier »…) avait le même défaut.
+- **Quoi** : entrée `yazi-kitty.desktop` (`kitty -e yazi %f`, cachée du lanceur) définie
+  comme application par défaut des dossiers (`xdg-mime default yazi-kitty.desktop
+  inode/directory`, aussi dans post-install.sh).
+- **Vérifié** : `xdg-mime query default inode/directory` → yazi-kitty.desktop ;
+  `desktop-file-validate` sans erreur ; `xdg-open` d'un dossier → fenêtre kitty visible
+  « Yazi: … » (yazi sur un vrai terminal), refermée.
+- **Fichiers dépôt** : `home/.local/share/applications/yazi-kitty.desktop`, `post-install.sh`.
+- **Hors dépôt** : lien `~/.local/share/applications/yazi-kitty.desktop`,
+  `~/.config/mimeapps.list` (`inode/directory=yazi-kitty.desktop`).
+- **Paquets** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

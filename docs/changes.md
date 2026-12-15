@@ -778,6 +778,25 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages**: `libayatana-appindicator`
 - **Status**: active.
 
+### Folders opened in a visible window: « target is busy » when unmounting (15/12/2026)
+- **Finding**: « target is busy » when unmounting the drive from the udiskie icon. Cause: two
+  **invisible** yazi processes open on the drive (16:33 and 16:42), launched by `xdg-open`
+  (udiskie's « Open »). yazi being the default application for folders (`yazi.desktop`,
+  since the package cleanup), `xdg-open` started it without a terminal (it ignores
+  `Terminal=true`): windowless processes, attached to tty1. Any app opening a folder
+  (Firefox « Show in folder »…) had the same flaw.
+- **What**: `yazi-kitty.desktop` entry (`kitty -e yazi %f`, hidden from the launcher) set as
+  the default application for folders (`xdg-mime default yazi-kitty.desktop inode/directory`,
+  also in post-install.sh).
+- **Checked**: `xdg-mime query default inode/directory` → yazi-kitty.desktop;
+  `desktop-file-validate` without errors; `xdg-open` on a folder → visible kitty window
+  « Yazi: … » (yazi on a real terminal), closed afterwards.
+- **Repository files**: `home/.local/share/applications/yazi-kitty.desktop`, `post-install.sh`.
+- **Outside the repository**: link `~/.local/share/applications/yazi-kitty.desktop`,
+  `~/.config/mimeapps.list` (`inode/directory=yazi-kitty.desktop`).
+- **Packages**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

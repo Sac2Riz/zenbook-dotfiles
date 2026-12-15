@@ -1,0 +1,14 @@
+[Desktop Entry]
+# Ajout personnel : application par défaut des dossiers (xdg-mime, post-install.sh).
+# xdg-open ignore « Terminal=true » de yazi.desktop et lançait yazi sans fenêtre (processus
+# invisibles qui bloquaient le démontage des disques) : ici, yazi s'ouvre dans kitty.
+Type=Application
+Name=yazi (kitty)
+Comment=Ouvrir le dossier dans yazi, dans une fenêtre kitty
+Exec=kitty -e yazi %f
+TryExec=yazi
+Terminal=false
+Icon=yazi
+MimeType=inode/directory;
+NoDisplay=true
+Categories=System;FileManager;

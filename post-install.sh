@@ -36,7 +36,7 @@ lien() {   # lien <cible dans le dépôt> <chemin du lien>
 titre "1. Shell, commandes et entrées du lanceur"
 mkdir -p "$HOME/.local/share/zsh"
 lien "$DEPOT/home/.zprofile" "$HOME/.zprofile"
-for f in bluetui wlctl; do
+for f in bluetui wlctl yazi-kitty; do
     lien "$DEPOT/home/.local/share/applications/$f.desktop" "$HOME/.local/share/applications/$f.desktop"
 done
 for c in raccourcis outils astuce maj guide-maj ejecter; do
@@ -77,7 +77,7 @@ python3 "$HOME/.config/43pr/bin/theme.py" apply >/dev/null 2>&1 && ok "Couleurs 
     || alerte "theme.py apply a échoué (relance-le dans une session Hyprland)."
 
 titre "5. Applications par défaut"
-xdg-mime default yazi.desktop inode/directory
+xdg-mime default yazi-kitty.desktop inode/directory   # yazi dans une fenêtre kitty (xdg-open ignore Terminal=true)
 env -u BROWSER xdg-settings set default-web-browser firefox.desktop 2>/dev/null
 xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
 ok "Dossiers : yazi ; navigateur : Firefox."

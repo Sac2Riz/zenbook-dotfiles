@@ -39,10 +39,11 @@ lien "$DEPOT/home/.zprofile" "$HOME/.zprofile"
 for f in bluetui wlctl; do
     lien "$DEPOT/home/.local/share/applications/$f.desktop" "$HOME/.local/share/applications/$f.desktop"
 done
-for c in raccourcis outils astuce maj guide-maj; do
+for c in raccourcis outils astuce maj guide-maj ejecter; do
     lien "$DEPOT/bin/$c" "$HOME/.local/bin/$c"
 done
-ok ".zprofile, ~/.local/share/zsh, bluetui/wlctl dans le lanceur, raccourcis, outils et guide-maj (Super+F1 / F2 / F3), astuce, maj."
+lien "/run/media/$USER" "$HOME/Disques"   # disques externes montés par udiskie (yazi : g m)
+ok ".zprofile, ~/.local/share/zsh, bluetui/wlctl dans le lanceur, raccourcis, outils et guide-maj (Super+F1 / F2 / F3), astuce, maj, ejecter."
 
 titre "2. Fonds d'écran"
 if [[ -L "$HOME/Pictures/Wallpapers" ]]; then

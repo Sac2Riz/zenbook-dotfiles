@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# ejecter — démonte tous les disques et clés USB, puis coupe leur alimentation : ensuite, on
+# peut les débrancher sans risque (ajout personnel). Même effet que « Démonter / Éjecter »
+# dans le menu de l'icône udiskie de waybar.
+montes="$(findmnt -rn -o TARGET | grep "^/run/media/$USER/" | sed 's/\\x20/ /g')"
+if [[ -z "$montes" ]]; then
+    echo "Aucun disque externe monté : tu peux débrancher."
+    exit 0
+fi
+echo "Démontage de :"
+printf '   %s\n' $montes
+if udiskie-umount -a -d; then
+    printf '\033[32m✓ Terminé : tu peux débrancher.\033[0m\n'
+else
+    printf '\033[31m✗ Échec : un fichier du disque est sans doute encore ouvert (yazi, terminal…).\n'
+    printf '  Ferme-le, quitte le dossier du disque, puis relance « ejecter ».\033[0m\n'
+    exit 1
+fi

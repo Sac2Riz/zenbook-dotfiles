@@ -764,6 +764,34 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### Disques externes : icône dans waybar, ~/Disques et yazi (g m), commande `ejecter` (15/12/2026)
+- **Constat** : un disque branché était bien monté par udiskie, mais dans
+  `/run/media/<utilisateur>/<identifiant>` (disque NTFS sans nom), que yazi ne montre pas ;
+  aucun moyen simple de le démonter.
+- **Quoi** :
+  - udiskie lancé avec `--smart-tray --appindicator` : icône dans la zone d'icônes de waybar,
+    seulement quand un disque est branché ; clic : ouvrir, démonter, éjecter. waybar
+    n'affiche que les icônes AppIndicator : `libayatana-appindicator` (que udiskie 2.8 sait
+    utiliser ; l'ancienne `libappindicator-gtk3` n'existe plus dans les dépôts) ;
+  - lien `~/Disques` → `/run/media/$USER` (visible dans yazi, Super+E) et raccourci yazi
+    `g m` (`.config/yazi/keymap.toml`, nouveau fichier relié à la main) ;
+  - `bin/ejecter` : liste les disques montés, `udiskie-umount -a -d` (démonter + couper
+    l'alimentation), puis « tu peux débrancher » ; message d'aide si un fichier est encore
+    ouvert.
+- **Vérifié** : `pacman -Q libayatana-appindicator` ; module Python AyatanaAppIndicator3
+  importable ; udiskie relancé (par Hyprland) : icône enregistrée auprès du gestionnaire
+  d'icônes (Quickshell), état « Active », image « drive-removable-media-usb-panel » ; disque
+  toujours monté ; yazi démarre sans erreur de config ; `~/Disques` montre le disque ;
+  `hyprctl configerrors` vide. `ejecter` non lancé (il aurait démonté le disque).
+- **À confirmer par le propriétaire** : l'icône visible dans waybar et son menu.
+- **Fichiers dépôt** : `.config/hypr/hyprland.lua`, `.config/yazi/keymap.toml`, `bin/ejecter`,
+  `post-install.sh`, `packages.txt`, `aide/outils.txt`, `aide/outils.en.txt`,
+  `aide/raccourcis.txt`, `aide/raccourcis.en.txt`.
+- **Hors dépôt** : liens `~/Disques`, `~/.local/bin/ejecter` (créés par post-install.sh),
+  `~/.config/yazi/keymap.toml` (créé par install.sh lors d'une réinstallation).
+- **Paquets** : `libayatana-appindicator`
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

@@ -1,0 +1,9 @@
+# ~/.config/yazi/keymap.toml (ajout personnel) — raccourcis ajoutés à ceux de yazi
+# Docs : https://yazi-rs.github.io/docs/configuration/keymap
+
+# g m : disques externes (clés USB, disques durs), montés par udiskie dans /run/media/<utilisateur>,
+# atteints par le lien ~/Disques (créé par post-install.sh)
+[[mgr.prepend_keymap]]
+on   = ["g", "m"]
+run  = "cd ~/Disques"
+desc = "Aller aux disques externes (~/Disques)"

@@ -202,6 +202,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | z | jump to a file or folder (fzf fuzzy search) |
 | Z | jump to a frequent folder (zoxide) |
 | g h / g c / g d | go to ~ / ~/.config / ~/Downloads |
+| g m | go to external drives (~/Disques; added shortcut) |
 | . | show / hide hidden files |
 | t t | new tab |
 | 1 … 9 / \[ \] | go to tab n / previous, next tab |
@@ -293,6 +294,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | right-click on the bell | do not disturb: on / off |
 | click on the logo (left) | power menu (shut down, reboot, sleep, log out) |
 | hover the clock | calendar of the month |
+| click on the drive icon | drive or USB stick plugged in: open, unmount, eject (no icon otherwise) |
 
 ## wiremix (sound)
 
@@ -405,6 +407,7 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | Keys | Action |
 |---|---|
 | maj | update everything (Arch news, yay -Syu, result, .pacnew, reboot?) |
+| ejecter | unmount all external drives and power them off: safe to unplug |
 | guide-maj | step-by-step update guide (also Super+F3; --en for English) |
 | sudo pacman -Syu | update everything (official repositories) |
 | yay | update everything, AUR included |

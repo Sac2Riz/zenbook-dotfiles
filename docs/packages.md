@@ -4,7 +4,7 @@
 
 > Generated automatically by `aide/generer-docs.sh` (git pre-commit hook): do not edit by hand.
 
-The software used directly on the ZenBook (29 of the 107 packages installed explicitly with `pacman -Qqe`): what it does, how to launch it and where it comes from. Same content as **Super+F2** (`outils` command). The 78 background packages and dependencies are folded at the end.
+The software used directly on the ZenBook (29 of the 108 packages installed explicitly with `pacman -Qqe`): what it does, how to launch it and where it comes from. Same content as **Super+F2** (`outils` command). The 79 background packages and dependencies are folded at the end.
 
 **Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in `packages.txt` (« Ajouts personnels » section); *journal* = documented in [changes.md](changes.md); *AUR* = Arch User Repository (installed with yay); *local PKGBUILD* = built from `pkgbuilds/` by `post-install.sh` (not in any repository).
 
@@ -75,7 +75,7 @@ The software used directly on the ZenBook (29 of the 107 packages installed expl
 ## Background packages and dependencies
 
 <details>
-<summary><b>78 packages used by the system or by other software, without being launched by hand (services, drivers, fonts, themes, libraries…)</b></summary>
+<summary><b>79 packages used by the system or by other software, without being launched by hand (services, drivers, fonts, themes, libraries…)</b></summary>
 
 | Package | Category | Origin | Description |
 |---|---|---|---|
@@ -87,6 +87,7 @@ The software used directly on the ZenBook (29 of the 107 packages installed expl
 | **grim** | Hyprland desktop | 43PR | takes screenshots (Print Screen key) |
 | **hypridle** | Hyprland desktop | personal addition | auto sleep: locks at 15 min, screen off at 30 min, suspends at 1 h |
 | **hyprpolkitagent** | Hyprland desktop | 43PR | password dialog when an app asks for administrator rights |
+| **libayatana-appindicator** | Hyprland desktop | personal addition | application icons in the bar (udiskie's drive icon) |
 | **libnotify** | Hyprland desktop | 43PR | sends notifications from scripts |
 | **matugen** | Hyprland desktop | 43PR | generates the theme colors from the wallpaper |
 | **otf-font-awesome** | Hyprland desktop | 43PR | icon font (bar) |

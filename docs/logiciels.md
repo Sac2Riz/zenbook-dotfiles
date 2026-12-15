@@ -4,7 +4,7 @@
 
 > Généré automatiquement par `aide/generer-docs.sh` (crochet git pre-commit) : ne pas modifier à la main.
 
-Les logiciels utilisés directement sur le ZenBook (29 des 107 paquets installés explicitement avec `pacman -Qqe`) : leur rôle, la commande pour les lancer et leur origine. Même contenu que **Super+F2** (commande `outils`). Les 78 paquets d'arrière-plan et dépendances sont repliés en fin de page.
+Les logiciels utilisés directement sur le ZenBook (29 des 108 paquets installés explicitement avec `pacman -Qqe`) : leur rôle, la commande pour les lancer et leur origine. Même contenu que **Super+F2** (commande `outils`). Les 79 paquets d'arrière-plan et dépendances sont repliés en fin de page.
 
 **Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans `packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans [modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay) ; *PKGBUILD local* = compilé depuis `pkgbuilds/` par `post-install.sh` (dans aucun dépôt).
 
@@ -75,7 +75,7 @@ Les logiciels utilisés directement sur le ZenBook (29 des 107 paquets installé
 ## Paquets d'arrière-plan et dépendances
 
 <details>
-<summary><b>78 paquets utilisés par le système ou par d'autres logiciels, sans être lancés à la main (services, pilotes, polices, thèmes, bibliothèques…)</b></summary>
+<summary><b>79 paquets utilisés par le système ou par d'autres logiciels, sans être lancés à la main (services, pilotes, polices, thèmes, bibliothèques…)</b></summary>
 
 | Paquet | Catégorie | Origine | Rôle |
 |---|---|---|---|
@@ -87,6 +87,7 @@ Les logiciels utilisés directement sur le ZenBook (29 des 107 paquets installé
 | **grim** | Bureau Hyprland | 43PR | prend les captures d'écran (touche Impr écran) |
 | **hypridle** | Bureau Hyprland | ajout personnel | veille auto : verrouille à 15 min, éteint l'écran à 30 min, met en veille à 1 h |
 | **hyprpolkitagent** | Bureau Hyprland | 43PR | fenêtre de mot de passe quand une appli demande les droits administrateur |
+| **libayatana-appindicator** | Bureau Hyprland | ajout personnel | icônes d'applis dans la barre (icône de disque d'udiskie) |
 | **libnotify** | Bureau Hyprland | 43PR | envoi de notifications depuis les scripts |
 | **matugen** | Bureau Hyprland | 43PR | génère les couleurs du thème à partir du fond d'écran |
 | **otf-font-awesome** | Bureau Hyprland | 43PR | police d'icônes (barre) |

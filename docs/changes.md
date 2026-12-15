@@ -751,6 +751,33 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### External drives: waybar icon, ~/Disques and yazi (g m), `ejecter` command (15/12/2026)
+- **Finding**: a plugged-in drive was mounted by udiskie, but in
+  `/run/media/<user>/<identifier>` (unnamed NTFS drive), which yazi does not show; no easy
+  way to unmount it.
+- **What**:
+  - udiskie started with `--smart-tray --appindicator`: icon in waybar's tray, only while a
+    drive is plugged in; click: open, unmount, eject. waybar only shows AppIndicator icons:
+    `libayatana-appindicator` (supported by udiskie 2.8; the old `libappindicator-gtk3` is no
+    longer in the repositories);
+  - link `~/Disques` → `/run/media/$USER` (visible in yazi, Super+E) and yazi shortcut `g m`
+    (`.config/yazi/keymap.toml`, new file linked by hand);
+  - `bin/ejecter`: lists mounted drives, `udiskie-umount -a -d` (unmount + power off), then
+    « safe to unplug »; help message if a file is still open.
+- **Checked**: `pacman -Q libayatana-appindicator`; AyatanaAppIndicator3 Python module
+  importable; udiskie restarted (through Hyprland): icon registered with the tray watcher
+  (Quickshell), status « Active », icon « drive-removable-media-usb-panel »; drive still
+  mounted; yazi starts without config errors; `~/Disques` shows the drive;
+  `hyprctl configerrors` empty. `ejecter` not run (it would have unmounted the drive).
+- **To confirm by the owner**: the icon visible in waybar and its menu.
+- **Repository files**: `.config/hypr/hyprland.lua`, `.config/yazi/keymap.toml`, `bin/ejecter`,
+  `post-install.sh`, `packages.txt`, `aide/outils.txt`, `aide/outils.en.txt`,
+  `aide/raccourcis.txt`, `aide/raccourcis.en.txt`.
+- **Outside the repository**: links `~/Disques`, `~/.local/bin/ejecter` (created by
+  post-install.sh), `~/.config/yazi/keymap.toml` (created by install.sh on a reinstall).
+- **Packages**: `libayatana-appindicator`
+- **Status**: active.
+
 ---
 
 ## Reinstall

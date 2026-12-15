@@ -202,6 +202,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | z | aller à un fichier ou dossier (recherche floue fzf) |
 | Z | aller à un dossier fréquent (zoxide) |
 | g h / g c / g d | aller dans ~ / ~/.config / ~/Downloads |
+| g m | aller aux disques externes (~/Disques ; raccourci ajouté) |
 | . | afficher / masquer les fichiers cachés |
 | t t | nouvel onglet |
 | 1 … 9 / \[ \] | aller à l'onglet n / onglet précédent, suivant |
@@ -293,6 +294,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | clic droit sur la cloche | ne pas déranger : oui / non |
 | clic sur le logo (à gauche) | menu d'alimentation (éteindre, redémarrer, veille, quitter) |
 | survol de l'horloge | calendrier du mois |
+| clic sur l'icône de disque | disque ou clé USB branché : ouvrir, démonter, éjecter (icône absente sinon) |
 
 ## wiremix (son)
 
@@ -405,6 +407,7 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | Touches | Action |
 |---|---|
 | maj | tout mettre à jour (nouvelles d'Arch, yay -Syu, résultat, .pacnew, redémarrage ?) |
+| ejecter | démonter tous les disques externes et couper leur alimentation : on peut débrancher |
 | guide-maj | guide de mise à jour pas à pas (aussi Super+F3) |
 | sudo pacman -Syu | tout mettre à jour (dépôts officiels) |
 | yay | tout mettre à jour, AUR compris |

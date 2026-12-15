@@ -31,7 +31,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("~/.config/hypr/scripts/wallpaper-random.sh")   -- ajout personnel : fond aléatoire de ~/dotfiles/wallpapers (sinon le dernier fond)
     -- live-wallpaper-pause.sh retiré (ajout personnel) : mpvpaper désinstallé
-    hl.exec_cmd("udiskie")   -- ajout personnel : montage automatique des clés USB
+    hl.exec_cmd("udiskie --smart-tray --appindicator")   -- ajout personnel : montage automatique des clés USB ; icône dans waybar seulement quand un disque est branché (menu : ouvrir, démonter, éjecter)
     hl.exec_cmd("QS_ICON_THEME=Papirus qs")
     hl.exec_cmd("waybar")   -- ajout personnel : barre waybar (la barre Quickshell est masquée)
 end)

@@ -466,6 +466,30 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt / hors dépôt** : aucun. **Paquets** : aucun ajouté.
 - **Statut** : fait.
 
+### Fonds d'écran : dossier `wallpapers/` du dépôt, fond aléatoire au démarrage (15/12/2026)
+- **Quoi** :
+  - le fond d'origine de 43PR (`wallhaven-k8jvm7.jpg`) est retiré du dépôt ; nouveau dossier
+    `wallpapers/` (vide, `.gitkeep`) où Kévin ajoute ses fonds ;
+  - `~/Pictures/Wallpapers` (dossier lu par le sélecteur Super+W, `config.json`) devient un
+    lien vers `~/dotfiles/wallpapers` : le sélecteur montre ces fonds, sans être modifié ;
+  - au démarrage, `wallpaper-random.sh` (remplace `wallpaper-restore.sh` dans le démarrage
+    de hyprland.lua) tire une image au hasard (jpg, jpeg, png, webp ; pas de vidéo ni de
+    GIF pour la batterie ; jamais deux fois de suite la même s'il y a le choix) et
+    l'applique avec `commands.sh` du sélecteur, transition « fade » : écran de verrouillage
+    (`last-wallpaper`) et couleurs matugen (script de thème) suivent ;
+  - dossier vide : `wallpaper-restore.sh` remet le dernier fond. En attendant les fonds de
+    Kévin, l'ancien fond est gardé hors dépôt : `~/Pictures/ancien-fond-43PR-wallhaven-k8jvm7.jpg`.
+- **Testé** : dossier vide (dernier fond gardé) et dossier avec une image (image posée,
+  `state.json` et `last-wallpaper` mis à jour) ; image de test retirée ensuite.
+- **Attention** : le dépôt est public, les fonds de `wallpapers/` le sont aussi.
+- **Fichiers dépôt** : `.config/hypr/scripts/wallpaper-random.sh`, `.config/hypr/hyprland.lua`,
+  `wallpapers/.gitkeep`, `wallhaven-k8jvm7.jpg` (supprimé).
+- **Hors dépôt** : lien `~/Pictures/Wallpapers` → `~/dotfiles/wallpapers` ; lien
+  `~/.config/hypr/scripts/wallpaper-random.sh` (un nouveau fichier de `.config` doit être
+  relié à la main, ou par `install.sh` lors d'une réinstallation).
+- **Paquets** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
@@ -539,6 +563,9 @@ xdg-mime default yazi.desktop inode/directory
 
 # Panneau de notifications à droite, 85 % de hauteur (réglages Quickshell, si absents)
 [ -e ~/.config/quickshell/state/sidepanel-state.json ] || echo '{"panelSide": "right", "panelHeight": 85}' > ~/.config/quickshell/state/sidepanel-state.json
+
+# Fonds d'écran : le sélecteur et le fond aléatoire lisent ~/dotfiles/wallpapers
+rm -rf ~/Pictures/Wallpapers && ln -s ~/dotfiles/wallpapers ~/Pictures/Wallpapers
 
 # Couleurs de waybar (génère ~/.config/waybar/colors.css depuis la palette actuelle)
 python3 ~/.config/43pr/bin/theme.py apply

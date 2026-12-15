@@ -29,7 +29,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("~/.config/hypr/scripts/wallpaper-restore.sh")
+    hl.exec_cmd("~/.config/hypr/scripts/wallpaper-random.sh")   -- Kévin : fond aléatoire de ~/dotfiles/wallpapers (sinon le dernier fond)
     -- live-wallpaper-pause.sh retiré (Kévin) : mpvpaper désinstallé
     hl.exec_cmd("udiskie")   -- ajout Kévin : montage automatique des clés USB
     hl.exec_cmd("QS_ICON_THEME=Papirus qs")

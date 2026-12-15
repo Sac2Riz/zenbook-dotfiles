@@ -625,6 +625,31 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### Keybindings: arrows, Super+L, Print Screen; Super+X and Super+Shift+E removed (15/12/2026)
+- **What**:
+  - arrow navigation instead of H/J/K/L: Super+← ↑ → ↓ (focus), Super+Shift+arrows (move),
+    Super+Ctrl+arrows (resize);
+  - lock: Super+L (instead of Super+Tab, now free);
+  - screenshots: Print (full screen) and Shift+Print (area), instead of Delete and
+    Shift+Delete;
+  - removed: Super+X (next keyboard layout: only one layout, fr) and Super+Shift+E (quit
+    Hyprland without confirmation, next to Super+E); log out from the power menu Super+².
+- **Why**: Hyprland grabbed Delete: it no longer deleted anything in applications (text,
+  files in yazi). Arrows are more natural than H/J/K/L (a Vim habit), which frees L for the
+  lock.
+- **Details**: defaults also changed in Quickshell's Settings → Keybinds page (lock,
+  screenshots, « KB LAYOUT » line removed, fixed keybindings shown as arrows);
+  `state/binds.lua` does not exist, so no saved value overrides them. The generator shows
+  the ← ↑ → ↓ arrows.
+- **Checked**: `hyprctl reload` without errors; `hyprctl binds`: Print, Shift+Print, Super+L
+  and the 12 arrow keybindings present; Delete, Super+X, Super+Shift+E, Super+H and
+  Super+Tab absent. Print Screen key to be confirmed by a test.
+- **Repository files**: `.config/hypr/keybinds.lua`, `.config/hypr/hypridle.conf` (comment),
+  `.config/quickshell/modules/settings/pages/KeybindsPage.qml`, `bin/raccourcis`,
+  `README.md`, `docs/README.fr.md`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

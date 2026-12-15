@@ -48,7 +48,6 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | Super+C | notes et rappels |
 | Super+Maj+W | afficher / masquer la barre (waybar) |
 | Super+V | historique du presse-papiers |
-| Super+X | disposition clavier suivante |
 | Super+F1 | aide-mémoire des raccourcis (recherche) |
 | Super+F2 | logiciels installés et leur rôle (recherche) |
 
@@ -64,18 +63,18 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 | Super+Ctrl (maintenir + glisser) | déplacer la fenêtre (maintenir, glisser un doigt sur le pavé) |
 | Super+Alt (maintenir + glisser) | redimensionner la fenêtre (maintenir, glisser un doigt sur le pavé) |
 | Super+Espace | fenêtre flottante (bascule ; centrée, 70 % de l'écran) |
-| Super+H | activer la fenêtre à gauche |
-| Super+J | activer la fenêtre en bas |
-| Super+K | activer la fenêtre en haut |
-| Super+L | activer la fenêtre à droite |
-| Super+Maj+H | déplacer la fenêtre à gauche |
-| Super+Maj+J | déplacer la fenêtre en bas |
-| Super+Maj+K | déplacer la fenêtre en haut |
-| Super+Maj+L | déplacer la fenêtre à droite |
-| Super+Ctrl+H | redimensionner : moins large |
-| Super+Ctrl+L | redimensionner : plus large |
-| Super+Ctrl+K | redimensionner : moins haute |
-| Super+Ctrl+J | redimensionner : plus haute |
+| Super+← | activer la fenêtre à gauche |
+| Super+↓ | activer la fenêtre en bas |
+| Super+↑ | activer la fenêtre en haut |
+| Super+→ | activer la fenêtre à droite |
+| Super+Maj+← | déplacer la fenêtre à gauche |
+| Super+Maj+↓ | déplacer la fenêtre en bas |
+| Super+Maj+↑ | déplacer la fenêtre en haut |
+| Super+Maj+→ | déplacer la fenêtre à droite |
+| Super+Ctrl+← | redimensionner : moins large |
+| Super+Ctrl+→ | redimensionner : plus large |
+| Super+Ctrl+↑ | redimensionner : moins haute |
+| Super+Ctrl+↓ | redimensionner : plus haute |
 
 ## Hyprland · espaces de travail (rangée du haut, sans Maj)
 
@@ -106,16 +105,15 @@ Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que *
 
 | Touches | Action |
 |---|---|
-| Super+Tab | verrouiller l'écran |
+| Super+L | verrouiller l'écran |
 | Super+² | menu d'alimentation (veille, redémarrer, éteindre…) |
-| Super+Maj+E | quitter Hyprland (retour à l'écran de connexion) |
 
 ## Hyprland · captures
 
 | Touches | Action |
 |---|---|
-| Suppr | capture de tout l'écran (Images/Screenshots + presse-papiers) |
-| Maj+Suppr | capture d'une zone de l'écran |
+| Impr | capture de tout l'écran (Images/Screenshots + presse-papiers) |
+| Maj+Impr | capture d'une zone de l'écran |
 
 ## Hyprland · son, écran, multimédia
 

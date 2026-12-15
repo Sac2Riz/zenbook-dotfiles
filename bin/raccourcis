@@ -42,7 +42,7 @@ NOMS = {
     "SUPER": "Super", "SHIFT": "Maj", "CTRL": "Ctrl", "CONTROL": "Ctrl", "ALT": "Alt",
     "twosuperior": "²", "colon": ":", "period": ".", "comma": ",", "semicolon": ";",
     "GRAVE": "`", "Space": "Espace", "Delete": "Suppr", "Return": "Entrée", "Tab": "Tab",
-    "Escape": "Échap", "BackSpace": "Retour arrière", "Print": "Impr",
+    "Escape": "Échap", "BackSpace": "Retour arrière", "Print": "Impr", "Left": "←", "Right": "→", "Up": "↑", "Down": "↓",
     "code:49": "²", "code:82": "− (pavé num.)", "code:86": "+ (pavé num.)",
     "mouse:272": "clic gauche (glisser)", "mouse:273": "clic droit (glisser)",
     "Control_L": "Ctrl (maintenir + glisser)", "Alt_L": "Alt (maintenir + glisser)",

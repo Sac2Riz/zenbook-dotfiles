@@ -634,6 +634,32 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### Raccourcis : flèches, Super+L, Impr écran ; Super+X et Super+Maj+E retirés (15/12/2026)
+- **Quoi** :
+  - navigation aux flèches au lieu de H/J/K/L : Super+← ↑ → ↓ (changer de fenêtre),
+    Super+Maj+flèches (déplacer), Super+Ctrl+flèches (redimensionner) ;
+  - verrouillage : Super+L (au lieu de Super+Tab, libéré) ;
+  - captures : Impr écran (plein écran) et Maj+Impr écran (zone), au lieu de Suppr et
+    Maj+Suppr ;
+  - retirés : Super+X (disposition de clavier suivante : une seule disposition, fr) et
+    Super+Maj+E (quittait Hyprland sans confirmation, à côté de Super+E) ; se déconnecter
+    par le menu d'alimentation Super+².
+- **Pourquoi** : Suppr était intercepté par Hyprland : il n'effaçait plus rien dans les
+  applications (texte, fichiers dans yazi). Flèches plus naturelles que H/J/K/L (habitude
+  de Vim), ce qui libère L pour le verrouillage.
+- **Détails** : valeurs par défaut aussi changées dans la page Réglages → Raccourcis de
+  Quickshell (verrouillage, captures, ligne « KB LAYOUT » retirée, raccourcis fixes affichés
+  en flèches) ; `state/binds.lua` n'existe pas, donc aucune valeur enregistrée ne les
+  remplace. Le générateur affiche les flèches ← ↑ → ↓.
+- **Vérifié** : `hyprctl reload` sans erreur ; `hyprctl binds` : Print, Maj+Print, Super+L
+  et les 12 raccourcis fléchés présents ; Suppr, Super+X, Super+Maj+E, Super+H et Super+Tab
+  absents. Touche Impr écran à confirmer par un essai.
+- **Fichiers dépôt** : `.config/hypr/keybinds.lua`, `.config/hypr/hypridle.conf`
+  (commentaire), `.config/quickshell/modules/settings/pages/KeybindsPage.qml`,
+  `bin/raccourcis`, `README.md`, `docs/README.fr.md`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

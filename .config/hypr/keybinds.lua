@@ -10,7 +10,7 @@ local sidepanel_key     = "S"
 local files_key         = "E"
 local browser_key       = "B"
 local close_key         = "Q"
-local lock_key          = "Tab"
+local lock_key          = "L"             -- ajout personnel : Super+L (au lieu de Tab)
 local power_key         = "twosuperior"   -- touche ² (AZERTY)
 local settings_key      = "I"
 local wallpapers_key    = "W"
@@ -21,11 +21,11 @@ local theme_key         = "colon"         -- touche : (AZERTY)
 local todo_key          = "C"
 local bar_key           = "SHIFT + W"
 local clipboard_key     = "V"
-local layout_key        = "X"
+-- Super+X (disposition de clavier suivante) retiré (ajout personnel) : une seule disposition (fr)
 local float_key         = "Space"
 local record_key        = "R"
-local shot_key          = "Delete"
-local shot_area_key     = "SHIFT + Delete"
+local shot_key          = "Print"         -- ajout personnel : touche Impr écran (Suppr redevient normale)
+local shot_area_key     = "SHIFT + Print"
 local ocr_key           = "SHIFT + F12"
 local mic_key           = "M"
 
@@ -55,7 +55,6 @@ do
             if kb_todo          then todo_key          = kb_todo end
             if kb_bar           then bar_key           = kb_bar end
             if kb_clipboard     then clipboard_key     = kb_clipboard end
-            if kb_layout        then layout_key        = kb_layout end
             if kb_float         then float_key         = kb_float end
             if kb_record        then record_key        = kb_record end
             if kb_shot          then shot_key          = kb_shot end
@@ -120,7 +119,6 @@ theme_key         = normalize_key(theme_key)
 todo_key          = normalize_key(todo_key)
 bar_key           = normalize_key(bar_key)
 clipboard_key     = normalize_key(clipboard_key)
-layout_key        = normalize_key(layout_key)
 float_key         = normalize_key(float_key)
 record_key        = normalize_key(record_key)
 shot_key          = normalize_key(shot_key)
@@ -203,7 +201,6 @@ do
     end
 end
 
-bind(mainMod .. " + " .. layout_key, hl.dsp.exec_cmd("hyprctl switchxkblayout current next"))
 
 -- aide: fenêtre flottante (bascule ; centrée, 70 % de l'écran)
 bind(mainMod .. " + " .. float_key, function()
@@ -265,22 +262,24 @@ for i = 1, 10 do
     bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-bind(mainMod .. " + SHIFT + E", hl.dsp.exit())
+-- Super+Maj+E (quitter Hyprland sans confirmation) retiré (ajout personnel) :
+-- se déconnecter par le menu d'alimentation (Super+²), qui demande confirmation.
 
-bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
-bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
-bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
-bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
+-- Navigation aux flèches au lieu de H/J/K/L (ajout personnel ; L sert au verrouillage)
+bind(mainMod .. " + Left", hl.dsp.focus({ direction = "left" }))
+bind(mainMod .. " + Down", hl.dsp.focus({ direction = "down" }))
+bind(mainMod .. " + Up", hl.dsp.focus({ direction = "up" }))
+bind(mainMod .. " + Right", hl.dsp.focus({ direction = "right" }))
 
-bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
-bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
-bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
-bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+bind(mainMod .. " + SHIFT + Left", hl.dsp.window.move({ direction = "left" }))
+bind(mainMod .. " + SHIFT + Down", hl.dsp.window.move({ direction = "down" }))
+bind(mainMod .. " + SHIFT + Up", hl.dsp.window.move({ direction = "up" }))
+bind(mainMod .. " + SHIFT + Right", hl.dsp.window.move({ direction = "right" }))
 
-bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
-bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
-bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
-bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
+bind(mainMod .. " + CTRL + Left", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), { repeating = true })
+bind(mainMod .. " + CTRL + Right", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), { repeating = true })
+bind(mainMod .. " + CTRL + Up", hl.dsp.window.resize({ x = 0, y = -40, relative = true }), { repeating = true })
+bind(mainMod .. " + CTRL + Down", hl.dsp.window.resize({ x = 0, y = 40, relative = true }), { repeating = true })
 
 bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })

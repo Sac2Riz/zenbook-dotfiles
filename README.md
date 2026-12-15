@@ -39,7 +39,7 @@
 | `Super + Shift + & é " ' …` | Move window to workspace |
 | `Super + W` | Wallpaper picker |
 | `Super + V` | Clipboard history |
-| `Super + Tab` | Lock screen |
+| `Super + L` | Lock screen |
 | `Super + ²` | Power menu |
 | `Super + F1` / `Super + F2` | Search keybindings / installed software |
 
@@ -57,13 +57,13 @@
 | `Super + :` | Dark / light theme |
 | `Super + Shift + C` | Color picker |
 | `Super + O` | Window opacity |
-| `Super + X` | Next keyboard layout |
 | `Super + M` | Mute microphone |
-| `Super + H / J / K / L` | Focus window |
-| `Super + Shift + H / J / K / L` | Move window |
+| `Super + ← ↑ → ↓` | Focus window |
+| `Super + Shift + ← ↑ → ↓` | Move window |
+| `Super + Ctrl + ← ↑ → ↓` | Resize window |
 | `Super + Ctrl` / `Super + Alt` (hold, slide on touchpad) | Move / resize window |
 | `Super + mouse wheel` | Zoom in / out |
-| `Delete` / `Shift + Delete` | Screenshot (full screen / area) |
+| `Print` / `Shift + Print` | Screenshot (full screen / area) |
 | `Fn + F7` | Keyboard backlight |
 
 Full list: [keybinds.md](docs/keybinds.md).

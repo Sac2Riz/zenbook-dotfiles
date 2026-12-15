@@ -60,7 +60,7 @@ Item {
         { id: "sidepanel",     label: "SIDE PANEL",                  def: "S" },
         { id: "fullscreen",    label: "FULLSCREEN",                  def: "F" },
         { id: "float",         label: "FLOATING WINDOW",             def: "Space" },
-        { id: "lock",          label: "LOCK SCREEN",                 def: "Tab" },
+        { id: "lock",          label: "LOCK SCREEN",                 def: "L" },
         { id: "power",         label: "POWER MENU",                  def: "twosuperior" },
         { id: "opacity",       label: "OPACITY",                     def: "O" },
         { id: "clipboard",     label: "CLIPBOARD",                   def: "V" },
@@ -70,18 +70,18 @@ Item {
         { id: "record",        label: "TOGGLE SCREEN RECORDING",     def: "R" },
         { id: "theme",         label: "TOGGLE DARK/LIGHT MODE",      def: "colon" },
         { id: "bar",           label: "TOGGLE BAR",                  def: "SHIFT + W" },
-        { id: "layout",        label: "KB LAYOUT",                   def: "X" },
         { id: "mic",           label: "TOGGLE MIC MUTE",             def: "M" },
         // noSuper: bound as-is in keybinds.lua, SUPER is not prepended
-        { id: "shot",          label: "SCREENSHOT (FULL)",           def: "Delete",         noSuper: true },
-        { id: "shot_area",     label: "SCREENSHOT (AREA)",           def: "SHIFT + Delete", noSuper: true },
+        { id: "shot",          label: "SCREENSHOT (FULL)",           def: "Print",          noSuper: true },
+        { id: "shot_area",     label: "SCREENSHOT (AREA)",           def: "SHIFT + Print",  noSuper: true },
         { id: "ocr",           label: "TEXT EXTRACTOR (OCR)",        def: "SHIFT + F12",    noSuper: true }
     ]
 
     // Fixed binds hardcoded in keybinds.lua (display only, not editable)
     readonly property var fixedBinds: [
-        { id: "fx_focus",     label: "FOCUS WINDOW",              chord: "SUPER + H / J / K / L" },
-        { id: "fx_move",      label: "MOVE WINDOW",               chord: "SUPER + SHIFT + H / J / K / L" },
+        { id: "fx_focus",     label: "FOCUS WINDOW",              chord: "SUPER + ARROWS" },
+        { id: "fx_move",      label: "MOVE WINDOW",               chord: "SUPER + SHIFT + ARROWS" },
+        { id: "fx_resize",    label: "RESIZE WINDOW",             chord: "SUPER + CTRL + ARROWS" },
         { id: "fx_ws",        label: "SWITCH WORKSPACE",          chord: "SUPER + 1 - 0" },
         { id: "fx_ws_move",   label: "MOVE WINDOW TO WORKSPACE",  chord: "SUPER + SHIFT + 1 - 0" },
         { id: "fx_zoom",      label: "ZOOM IN / OUT",             chord: "SUPER + SCROLL" }

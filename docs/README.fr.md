@@ -39,7 +39,7 @@
 | `Super + Maj + & é " ' …` | Envoyer la fenêtre vers un bureau |
 | `Super + W` | Choisir un fond d'écran |
 | `Super + V` | Historique du presse-papiers |
-| `Super + Tab` | Verrouiller l'écran |
+| `Super + L` | Verrouiller l'écran |
 | `Super + ²` | Menu d'alimentation |
 | `Super + F1` / `Super + F2` | Chercher un raccourci / un logiciel installé |
 
@@ -57,13 +57,13 @@
 | `Super + :` | Thème sombre / clair |
 | `Super + Maj + C` | Pipette de couleur |
 | `Super + O` | Opacité de la fenêtre |
-| `Super + X` | Disposition de clavier suivante |
 | `Super + M` | Couper le micro |
-| `Super + H / J / K / L` | Changer de fenêtre |
-| `Super + Maj + H / J / K / L` | Déplacer la fenêtre |
+| `Super + ← ↑ → ↓` | Changer de fenêtre |
+| `Super + Maj + ← ↑ → ↓` | Déplacer la fenêtre |
+| `Super + Ctrl + ← ↑ → ↓` | Redimensionner la fenêtre |
 | `Super + Ctrl` / `Super + Alt` (maintenus, glisser sur le pavé tactile) | Déplacer / redimensionner la fenêtre |
 | `Super + molette` | Zoom avant / arrière |
-| `Suppr` / `Maj + Suppr` | Capture d'écran (plein écran / zone) |
+| `Impr écran` / `Maj + Impr écran` | Capture d'écran (plein écran / zone) |
 | `Fn + F7` | Rétroéclairage du clavier |
 
 Liste complète : [raccourcis.md](raccourcis.md).

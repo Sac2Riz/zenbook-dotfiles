@@ -48,7 +48,6 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | Super+C | notes and reminders |
 | Super+Shift+W | show / hide the bar (waybar) |
 | Super+V | clipboard history |
-| Super+X | next keyboard layout |
 | Super+F1 | keybindings cheat sheet (search) |
 | Super+F2 | installed software and what it does (search) |
 
@@ -64,18 +63,18 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 | Super+Ctrl (hold + drag) | move the window (hold, slide one finger on the touchpad) |
 | Super+Alt (hold + drag) | resize the window (hold, slide one finger on the touchpad) |
 | Super+Space | floating window (toggle; centered, 70 % of the screen) |
-| Super+H | focus the window on the left |
-| Super+J | focus the window below |
-| Super+K | focus the window above |
-| Super+L | focus the window on the right |
-| Super+Shift+H | move the window left |
-| Super+Shift+J | move the window down |
-| Super+Shift+K | move the window up |
-| Super+Shift+L | move the window right |
-| Super+Ctrl+H | resize: narrower |
-| Super+Ctrl+L | resize: wider |
-| Super+Ctrl+K | resize: shorter |
-| Super+Ctrl+J | resize: taller |
+| Super+← | focus the window on the left |
+| Super+↓ | focus the window below |
+| Super+↑ | focus the window above |
+| Super+→ | focus the window on the right |
+| Super+Shift+← | move the window left |
+| Super+Shift+↓ | move the window down |
+| Super+Shift+↑ | move the window up |
+| Super+Shift+→ | move the window right |
+| Super+Ctrl+← | resize: narrower |
+| Super+Ctrl+→ | resize: wider |
+| Super+Ctrl+↑ | resize: shorter |
+| Super+Ctrl+↓ | resize: taller |
 
 ## Hyprland · workspaces (top row, without Shift)
 
@@ -106,16 +105,15 @@ All keybindings of this setup (French AZERTY keyboard). Same content as **Super+
 
 | Keys | Action |
 |---|---|
-| Super+Tab | lock the screen |
+| Super+L | lock the screen |
 | Super+² | power menu (sleep, reboot, shut down…) |
-| Super+Shift+E | quit Hyprland (back to the login screen) |
 
 ## Hyprland · screenshots
 
 | Keys | Action |
 |---|---|
-| Delete | full-screen screenshot (Pictures/Screenshots + clipboard) |
-| Shift+Delete | screenshot of an area |
+| Print | full-screen screenshot (Pictures/Screenshots + clipboard) |
+| Shift+Print | screenshot of an area |
 
 ## Hyprland · sound, screen, media
 

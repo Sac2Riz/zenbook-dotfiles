@@ -41,6 +41,7 @@ starship                    | shell prompt (folder, git branch…)
 eza                         | better « ls », with icons and colors
 yazi                        | terminal file manager, with image and PDF previews
 udiskie                     | mounts USB sticks and disks automatically (started with Hyprland)
+qt6-imageformats            | extra image formats for Qt: WebP, TIFF… (wallpaper picker thumbnails)
 libayatana-appindicator     | application icons in the bar (udiskie's drive icon)
 fd                          | fast file search by name (used by yazi)
 ripgrep                     | text search inside files (used by yazi)

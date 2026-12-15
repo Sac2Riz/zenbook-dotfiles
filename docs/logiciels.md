@@ -4,7 +4,7 @@
 
 > Généré automatiquement par `aide/generer-docs.sh` (crochet git pre-commit) : ne pas modifier à la main.
 
-Les logiciels utilisés directement sur le ZenBook (29 des 108 paquets installés explicitement avec `pacman -Qqe`) : leur rôle, la commande pour les lancer et leur origine. Même contenu que **Super+F2** (commande `outils`). Les 79 paquets d'arrière-plan et dépendances sont repliés en fin de page.
+Les logiciels utilisés directement sur le ZenBook (29 des 109 paquets installés explicitement avec `pacman -Qqe`) : leur rôle, la commande pour les lancer et leur origine. Même contenu que **Super+F2** (commande `outils`). Les 80 paquets d'arrière-plan et dépendances sont repliés en fin de page.
 
 **Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans `packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans [modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay) ; *PKGBUILD local* = compilé depuis `pkgbuilds/` par `post-install.sh` (dans aucun dépôt).
 
@@ -75,7 +75,7 @@ Les logiciels utilisés directement sur le ZenBook (29 des 108 paquets installé
 ## Paquets d'arrière-plan et dépendances
 
 <details>
-<summary><b>79 paquets utilisés par le système ou par d'autres logiciels, sans être lancés à la main (services, pilotes, polices, thèmes, bibliothèques…)</b></summary>
+<summary><b>80 paquets utilisés par le système ou par d'autres logiciels, sans être lancés à la main (services, pilotes, polices, thèmes, bibliothèques…)</b></summary>
 
 | Paquet | Catégorie | Origine | Rôle |
 |---|---|---|---|
@@ -157,6 +157,7 @@ Les logiciels utilisés directement sur le ZenBook (29 des 108 paquets installé
 | **gtk3** | Bibliothèques et dépendances (moins utiles au quotidien) | 43PR | bibliothèque graphique GTK 3 |
 | **gtk4** | Bibliothèques et dépendances (moins utiles au quotidien) | 43PR | bibliothèque graphique GTK 4 |
 | **qt6-5compat** | Bibliothèques et dépendances (moins utiles au quotidien) | 43PR | compatibilité Qt 5 (Quickshell) |
+| **qt6-imageformats** | Bibliothèques et dépendances (moins utiles au quotidien) | ajout personnel | formats d'image en plus pour Qt : WebP, TIFF… (miniatures du sélecteur de fonds) |
 | **qt6-wayland** | Bibliothèques et dépendances (moins utiles au quotidien) | 43PR | Qt sous Wayland (Quickshell) |
 
 </details>

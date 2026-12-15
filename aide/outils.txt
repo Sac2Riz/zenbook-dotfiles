@@ -52,6 +52,7 @@ starship                    | terminal | invite de commande (dossier, branche gi
 eza                         | terminal | « ls » amélioré, avec icônes et couleurs | eza
 yazi                        | terminal | gestionnaire de fichiers en terminal, avec aperçu des images et PDF | yazi
 udiskie                     | terminal | monte automatiquement les clés USB et disques (lancé avec Hyprland) | udiskie | auto
+qt6-imageformats            | biblio   | formats d'image en plus pour Qt : WebP, TIFF… (miniatures du sélecteur de fonds) | | auto
 libayatana-appindicator     | bureau   | icônes d'applis dans la barre (icône de disque d'udiskie) | | auto
 fd                          | terminal | recherche de fichiers par nom, rapide (utilisé par yazi) | fd | auto
 ripgrep                     | terminal | recherche de texte dans les fichiers (utilisé par yazi) | rg | auto

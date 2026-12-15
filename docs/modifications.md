@@ -828,6 +828,15 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### Miniatures WebP dans le sélecteur de fonds : qt6-imageformats (15/12/2026)
+- **Constat** : « Unsupported image format » pour la miniature de `qFEXUIo61J.webp` : Qt n'a
+  pas de module WebP sans `qt6-imageformats` (le fond lui-même s'affichait, awww lit le WebP).
+- **Quoi** : `qt6-imageformats` installé (modules WebP, TIFF, TGA, WBMP, ICNS).
+- **Vérifié** : sélecteur relancé : plus d'erreur de décodage, « Configuration Loaded ».
+- **Fichiers dépôt** : `packages.txt`, `aide/outils.txt`, `aide/outils.en.txt`.
+- **Paquets** : `qt6-imageformats`
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

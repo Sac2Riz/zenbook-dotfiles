@@ -206,3 +206,4 @@ greetd                   # écran de connexion (service greetd)
 greetd-tuigreet          # écran de connexion texte de greetd
 cowsay                   # vache qui parle (momoisay : voir pkgbuilds/, pas dans les dépôts)
 libayatana-appindicator  # icône de disque d'udiskie dans waybar (udiskie --appindicator)
+qt6-imageformats         # miniatures WebP (et TIFF…) dans le sélecteur de fonds Quickshell

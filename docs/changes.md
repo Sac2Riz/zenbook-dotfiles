@@ -813,6 +813,15 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### WebP thumbnails in the wallpaper picker: qt6-imageformats (15/12/2026)
+- **Finding**: « Unsupported image format » for the `qFEXUIo61J.webp` thumbnail: Qt has no
+  WebP module without `qt6-imageformats` (the wallpaper itself worked, awww reads WebP).
+- **What**: `qt6-imageformats` installed (WebP, TIFF, TGA, WBMP, ICNS modules).
+- **Checked**: picker restarted: no more decoding errors, « Configuration Loaded ».
+- **Repository files**: `packages.txt`, `aide/outils.txt`, `aide/outils.en.txt`.
+- **Packages**: `qt6-imageformats`
+- **Status**: active.
+
 ---
 
 ## Reinstall

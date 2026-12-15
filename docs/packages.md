@@ -4,7 +4,7 @@
 
 > Generated automatically by `aide/generer-docs.sh` (git pre-commit hook): do not edit by hand.
 
-The software used directly on the ZenBook (29 of the 108 packages installed explicitly with `pacman -Qqe`): what it does, how to launch it and where it comes from. Same content as **Super+F2** (`outils` command). The 79 background packages and dependencies are folded at the end.
+The software used directly on the ZenBook (29 of the 109 packages installed explicitly with `pacman -Qqe`): what it does, how to launch it and where it comes from. Same content as **Super+F2** (`outils` command). The 80 background packages and dependencies are folded at the end.
 
 **Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in `packages.txt` (« Ajouts personnels » section); *journal* = documented in [changes.md](changes.md); *AUR* = Arch User Repository (installed with yay); *local PKGBUILD* = built from `pkgbuilds/` by `post-install.sh` (not in any repository).
 
@@ -75,7 +75,7 @@ The software used directly on the ZenBook (29 of the 108 packages installed expl
 ## Background packages and dependencies
 
 <details>
-<summary><b>79 packages used by the system or by other software, without being launched by hand (services, drivers, fonts, themes, libraries…)</b></summary>
+<summary><b>80 packages used by the system or by other software, without being launched by hand (services, drivers, fonts, themes, libraries…)</b></summary>
 
 | Package | Category | Origin | Description |
 |---|---|---|---|
@@ -157,6 +157,7 @@ The software used directly on the ZenBook (29 of the 108 packages installed expl
 | **gtk3** | Libraries and dependencies (less useful day to day) | 43PR | GTK 3 graphics library |
 | **gtk4** | Libraries and dependencies (less useful day to day) | 43PR | GTK 4 graphics library |
 | **qt6-5compat** | Libraries and dependencies (less useful day to day) | 43PR | Qt 5 compatibility (Quickshell) |
+| **qt6-imageformats** | Libraries and dependencies (less useful day to day) | personal addition | extra image formats for Qt: WebP, TIFF… (wallpaper picker thumbnails) |
 | **qt6-wayland** | Libraries and dependencies (less useful day to day) | 43PR | Qt on Wayland (Quickshell) |
 
 </details>

@@ -811,6 +811,23 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : aucun.
 - **Statut** : actif.
 
+### Sélecteur de fonds (Super+W) : s'ouvre sur le fond actuel (15/12/2026)
+- **Constat** : le sélecteur (relancé à chaque Super+W) se plaçait toujours sur la case du
+  milieu de la liste (`centerOnStart`), quel que soit le fond en cours.
+- **Quoi** : il lit `~/.cache/43pr/last-wallpaper` (écrit par `commands.sh`, donc par le
+  sélecteur et par le fond aléatoire du démarrage), cherche cette image dans la liste
+  (chemin, sinon nom de fichier) et s'ouvre sur sa case (calcul de la case et de la rangée
+  quand il y a 2 rangées) ; image introuvable : milieu, comme à l'origine. Seule
+  modification du sélecteur de 43PR (demandée par le propriétaire).
+- **Vérifié** : le sélecteur se charge sans erreur QML (« Configuration Loaded »). Case
+  sélectionnée à confirmer visuellement par le propriétaire.
+- **Vu au passage** : la miniature du fond .webp ne s'affiche pas (Qt sans module WebP :
+  paquet `qt6-imageformats`) ; avertissement « Quickshell built against Qt 6.12.0 » (paquet
+  officiel, reconstruit par Arch : se règle avec une prochaine mise à jour).
+- **Fichiers dépôt** : `.config/quickshell/modules/wallpapers/shell.qml`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

@@ -797,6 +797,22 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages**: none.
 - **Status**: active.
 
+### Wallpaper picker (Super+W): opens on the current wallpaper (15/12/2026)
+- **Finding**: the picker (restarted at each Super+W) always sat on the middle tile of the
+  list (`centerOnStart`), whatever the current wallpaper.
+- **What**: it reads `~/.cache/43pr/last-wallpaper` (written by `commands.sh`, so by the
+  picker and by the startup random wallpaper), looks for that image in the list (path, else
+  file name) and opens on its tile (cell and lane computed when there are 2 lanes); image not
+  found: middle, as originally. Only change to 43PR's picker (requested by the owner).
+- **Checked**: the picker loads without QML errors (« Configuration Loaded »). Selected tile
+  to be confirmed visually by the owner.
+- **Noticed along the way**: the .webp wallpaper's thumbnail is not shown (Qt without its
+  WebP module: `qt6-imageformats` package); « Quickshell built against Qt 6.12.0 » warning
+  (official package, rebuilt by Arch: fixed by an upcoming update).
+- **Repository files**: `.config/quickshell/modules/wallpapers/shell.qml`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

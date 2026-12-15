@@ -185,6 +185,24 @@ PanelWindow {
     }
     Timer { id: saveTimer; interval: 300; onTriggered: main.saveState() }
 
+    // Ajout personnel : le sélecteur s'ouvre sur le fond d'écran actuel, écrit dans
+    // ~/.cache/43pr/last-wallpaper par commands.sh (sélecteur et fond aléatoire du démarrage).
+    property string currentWallpaper: ""
+    function currentWallpaperIndex() {
+        if (currentWallpaper === "") return -1
+        var name = currentWallpaper.split("/").pop(), byName = -1
+        for (var i = 0; i < folderModel.count; i++) {
+            if (folderModel.get(i, "filePath") === currentWallpaper) return i
+            if (byName < 0 && folderModel.get(i, "fileName") === name) byName = i
+        }
+        return byName
+    }
+    FileView {
+        path: Quickshell.env("HOME") + "/.cache/43pr/last-wallpaper"
+        printErrors: false
+        onLoaded: { main.currentWallpaper = text().trim(); list.recenter() }
+    }
+
     FileView {
         path: Quickshell.env("HOME") + "/.cache/43pr/quickshell-theme.json"
         watchChanges: true
@@ -719,8 +737,18 @@ PanelWindow {
 
         function centerOnStart() {
             if (userMoved || n <= 0 || main.tileCount <= 0) return
-            selectedIndex = midStart + Math.floor((nc - 1) / 2)
-            selectedLane = 0
+            // Case du fond actuel (ajout personnel) ; sinon le milieu, comme à l'origine.
+            // Fond de la case c, rangée l : (c * lanes + l) % n.
+            var cell = Math.floor((nc - 1) / 2), lane = 0
+            var w = main.currentWallpaperIndex()
+            if (w >= 0) {
+                for (var c = 0; c < nc; c++) {
+                    var l = mod(w - c * main.lanes, n)
+                    if (l < main.lanes) { cell = c; lane = l; break }
+                }
+            }
+            selectedIndex = midStart + cell
+            selectedLane = lane
             scrollIndex = selectedIndex
             jumping = true                      // never animate this initial placement
             setPos(centerX(scrollIndex))

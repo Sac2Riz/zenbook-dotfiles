@@ -854,8 +854,8 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Quoi** : après une touche de navigation, le survol ne change plus la sélection tant que
   le pointeur n'a pas bougé de plus de 12 px ; le premier événement de survol (pointeur déjà
   posé sur la bande à l'ouverture) ne sélectionne rien. Clic et molette inchangés.
-- **Vérifié** : le sélecteur se charge sans erreur. Comportement à confirmer par le
-  propriétaire (impossible de simuler clavier et pavé ici).
+- **Vérifié** : le sélecteur se charge sans erreur ; navigation au clavier et validation
+  confirmées par le propriétaire.
 - **Fichiers dépôt** : `.config/quickshell/modules/wallpapers/shell.qml`.
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.

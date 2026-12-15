@@ -838,8 +838,8 @@ is the reference; both are updated together). Dates are day/month/year.
 - **What**: after a navigation key, hovering no longer changes the selection until the
   pointer moves more than 12 px; the first hover event (pointer already on the strip when it
   opens) selects nothing. Click and wheel unchanged.
-- **Checked**: the picker loads without errors. Behavior to be confirmed by the owner
-  (keyboard and touchpad cannot be simulated here).
+- **Checked**: the picker loads without errors; keyboard navigation and validation
+  confirmed by the owner.
 - **Repository files**: `.config/quickshell/modules/wallpapers/shell.qml`.
 - **Packages / outside the repository**: none.
 - **Status**: active.

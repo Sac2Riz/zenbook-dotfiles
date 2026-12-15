@@ -4,9 +4,9 @@
 
 > Generated automatically by `aide/generer-docs.sh` (git pre-commit hook): do not edit by hand.
 
-The software used directly on the ZenBook (27 of the 105 packages installed explicitly with `pacman -Qqe`): what it does, how to launch it and where it comes from. Same content as **Super+F2** (`outils` command). The 78 background packages and dependencies are folded at the end.
+The software used directly on the ZenBook (29 of the 107 packages installed explicitly with `pacman -Qqe`): what it does, how to launch it and where it comes from. Same content as **Super+F2** (`outils` command). The 78 background packages and dependencies are folded at the end.
 
-**Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in `packages.txt` (« Ajouts personnels » section); *journal* = documented in [changes.md](changes.md); *AUR* = Arch User Repository (installed with yay).
+**Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in `packages.txt` (« Ajouts personnels » section); *journal* = documented in [changes.md](changes.md); *AUR* = Arch User Repository (installed with yay); *local PKGBUILD* = built from `pkgbuilds/` by `post-install.sh` (not in any repository).
 
 ## Hyprland desktop
 
@@ -23,10 +23,12 @@ The software used directly on the ZenBook (27 of the 105 packages installed expl
 | **btop** | 43PR | `btop` | system monitor: processes, CPU, memory |
 | **cava** | 43PR | `cava` | audio visualizer |
 | **cmatrix** | 43PR | `cmatrix` | Matrix-style falling characters (for fun) |
+| **cowsay** | personal addition | `cowsay` | a cow says your text (also cowthink) |
 | **eza** | 43PR | `eza` | better « ls », with icons and colors |
 | **fastfetch** | 43PR | `fastfetch` | system summary with logo |
 | **kitty** | 43PR | `kitty` | terminal (Super+T) |
 | **man-db** | personal addition (journal) | `man` | command manual pages |
+| **momoisay** | personal addition · local PKGBUILD | `momoisay` | like cowsay, with Momoi (Blue Archive); -a animation, -f freestyle; press a key to quit |
 | **nano** | personal addition (journal) | `nano` | simple terminal text editor |
 | **ncdu** | 43PR | `ncdu` | what takes up space on the disk? |
 | **unzip** | 43PR | `unzip` | extracts .zip files |

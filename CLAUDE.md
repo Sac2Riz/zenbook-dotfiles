@@ -33,6 +33,8 @@ Règles
 -Un nouveau fichier dans ~/dotfiles/.config doit être relié dans ~/.config (ln -s), comme
  le ferait install.sh
 -Nouveaux paquets : les ajouter à packages.txt dans la section « # Ajouts personnels »
+-Logiciel absent des dépôts et de l'AUR : PKGBUILD local dans pkgbuilds/<nom>/ (sources
+ d'une version publiée + sha256), installé par post-install.sh ; jamais d'exécutable copié à la main
 -Ne jamais lancer d'outil réseau interactif (wlctl, nmtui, bluetui…) en test automatique :
  vérifier seulement qu'ils démarrent avec --version ou --help (incident du 14/12/2026,
  voir docs/modifications.md). Ne jamais écrire de mot de passe ni de nom (SSID) de

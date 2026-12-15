@@ -4,9 +4,9 @@
 
 > Généré automatiquement par `aide/generer-docs.sh` (crochet git pre-commit) : ne pas modifier à la main.
 
-Les logiciels utilisés directement sur le ZenBook (27 des 105 paquets installés explicitement avec `pacman -Qqe`) : leur rôle, la commande pour les lancer et leur origine. Même contenu que **Super+F2** (commande `outils`). Les 78 paquets d'arrière-plan et dépendances sont repliés en fin de page.
+Les logiciels utilisés directement sur le ZenBook (29 des 107 paquets installés explicitement avec `pacman -Qqe`) : leur rôle, la commande pour les lancer et leur origine. Même contenu que **Super+F2** (commande `outils`). Les 78 paquets d'arrière-plan et dépendances sont repliés en fin de page.
 
-**Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans `packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans [modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay).
+**Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans `packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans [modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay) ; *PKGBUILD local* = compilé depuis `pkgbuilds/` par `post-install.sh` (dans aucun dépôt).
 
 ## Bureau Hyprland
 
@@ -23,10 +23,12 @@ Les logiciels utilisés directement sur le ZenBook (27 des 105 paquets installé
 | **btop** | 43PR | `btop` | moniteur système : processus, CPU, mémoire |
 | **cava** | 43PR | `cava` | visualiseur audio |
 | **cmatrix** | 43PR | `cmatrix` | pluie de caractères façon Matrix (pour le plaisir) |
+| **cowsay** | ajout personnel | `cowsay` | une vache dit votre texte (aussi cowthink) |
 | **eza** | 43PR | `eza` | « ls » amélioré, avec icônes et couleurs |
 | **fastfetch** | 43PR | `fastfetch` | résumé du système avec logo |
 | **kitty** | 43PR | `kitty` | terminal (Super+T) |
 | **man-db** | ajout personnel (journal) | `man` | pages de manuel des commandes |
+| **momoisay** | ajout personnel · PKGBUILD local | `momoisay` | comme cowsay, avec Momoi (Blue Archive) ; -a animation, -f freestyle ; touche pour quitter |
 | **nano** | ajout personnel (journal) | `nano` | éditeur de texte simple en terminal |
 | **ncdu** | 43PR | `ncdu` | qu'est-ce qui prend de la place sur le disque ? |
 | **unzip** | 43PR | `unzip` | décompresser les .zip |

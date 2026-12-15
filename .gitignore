@@ -15,3 +15,8 @@ __pycache__/
 
 # Ajout personnel : couleurs de waybar, générées par le script de thème
 .config/waybar/colors.css
+
+# Ajout personnel : fichiers de compilation des PKGBUILD locaux (post-install.sh compile hors du dépôt)
+pkgbuilds/*/src/
+pkgbuilds/*/pkg/
+pkgbuilds/*/*.tar.*

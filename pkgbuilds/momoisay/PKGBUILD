@@ -1,0 +1,28 @@
+# PKGBUILD local (ajout personnel) : momoisay n'est ni dans les dépôts officiels ni dans l'AUR.
+# Compile la version publiée depuis les sources (somme de contrôle vérifiée) et en fait un
+# vrai paquet pacman (visible dans « outils », désinstallable avec « sudo pacman -Rns momoisay »).
+# Construit et installé par post-install.sh. Mise à jour : changer pkgver, puis
+# « updpkgsums » (ou sha256sum de l'archive) et relancer post-install.sh.
+pkgname=momoisay
+pkgver=1.1.1
+pkgrel=1
+pkgdesc="Like cowsay, but with Saiba Momoi from Blue Archive (ASCII art, animations)"
+arch=('x86_64')
+url="https://github.com/Mon4sm/momoisay"
+license=('GPL-3.0-or-later')
+depends=('glibc' 'ncurses')
+options=('!debug')   # pas de paquet momoisay-debug inutile
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('11ae098014e49faa817fa36239327c8a991c65876f7f5c9eb744e0fc11fe3575')
+
+build() {
+    cd "$pkgname-$pkgver"
+    # Les variables passées à make remplacent celles du Makefile : options de compilation d'Arch.
+    make CC=gcc CFLAGS="$CFLAGS -Wall" LDFLAGS="$LDFLAGS -lncursesw"
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 momoisay "$pkgdir/usr/bin/momoisay"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

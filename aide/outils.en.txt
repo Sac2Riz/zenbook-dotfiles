@@ -56,6 +56,8 @@ btop                        | system monitor: processes, CPU, memory
 fastfetch                   | system summary with logo
 cava                        | audio visualizer
 cmatrix                     | Matrix-style falling characters (for fun)
+cowsay                      | a cow says your text (also cowthink)
+momoisay                    | like cowsay, with Momoi (Blue Archive); -a animation, -f freestyle; press a key to quit
 man-db                      | command manual pages
 jq                          | reads JSON in scripts (waybar notification counter)
 networkmanager              | Wi-Fi and connection management

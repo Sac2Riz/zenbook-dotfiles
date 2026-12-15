@@ -6,7 +6,7 @@
 #   partie utilisateur (sans sudo) : liens, applis par défaut, réglages Quickshell, fonds
 #   d'écran, couleurs, identité git ;
 #   partie système (sudo, chaque étape confirmée) : trousseau déverrouillé à la connexion
-#   (PAM), écran de connexion greetd + tuigreet.
+#   (PAM), écran de connexion greetd + tuigreet, paquets locaux de pkgbuilds/ (momoisay).
 # Le script peut être relancé : chaque étape vérifie d'abord si elle est déjà faite.
 set -uo pipefail
 
@@ -117,6 +117,27 @@ else
         sudo systemctl enable greetd.service && ok "greetd activé (au prochain démarrage)."
     fi
 fi
+
+titre "10. Paquets locaux de pkgbuilds/ (absents des dépôts et de l'AUR)"
+for pkgbuild in "$DEPOT"/pkgbuilds/*/PKGBUILD; do
+    [[ -f "$pkgbuild" ]] || continue
+    nom="$(basename "$(dirname "$pkgbuild")")"
+    if pacman -Q "$nom" >/dev/null 2>&1; then
+        ok "$nom déjà installé."
+        continue
+    fi
+    info "$nom : compilé depuis ses sources (makepkg, sans droits), puis installé avec pacman."
+    if demander "Compiler et installer $nom ?"; then
+        tmp="$(mktemp -d)"
+        if (cd "$(dirname "$pkgbuild")" && BUILDDIR="$tmp/build" SRCDEST="$tmp" PKGDEST="$tmp/pkg" \
+                makepkg --syncdeps --needed --noconfirm); then
+            sudo pacman -U --needed "$tmp"/pkg/"$nom"-*.pkg.tar.zst && ok "$nom installé."
+        else
+            alerte "Échec de la compilation de $nom."
+        fi
+        rm -rf "$tmp"
+    fi
+done
 
 # ================================================================ fin
 titre "Terminé — à faire ensuite"

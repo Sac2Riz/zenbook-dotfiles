@@ -666,6 +666,28 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### cowsay and momoisay; local `pkgbuilds/` packages (15/12/2026)
+- **What**:
+  - `cowsay` (official extra repository): a cow says the given text;
+  - `momoisay` 1.1.1 (https://github.com/Mon4sm/momoisay, GPL-3): like cowsay, with Momoi from
+    Blue Archive (`-a` animation, `-f` freestyle, any key to quit). Neither in the
+    repositories nor in the AUR: local PKGBUILD `pkgbuilds/momoisay/PKGBUILD` that builds the
+    released version from source (sha256 checked, Arch build flags, no `-debug` package) into
+    a real pacman package, instead of the author's installer (copies a prebuilt binary into
+    /usr/local/bin, unknown to pacman).
+- **Reinstall**: `post-install.sh`, step 10: builds (makepkg, outside the repository, no
+  privileges) then installs (`pacman -U`, confirmed) every missing `pkgbuilds/` package.
+  `cowsay` is in packages.txt (installed by install.sh).
+- **outils**: a `pkgbuilds/` package is recognized as « personal addition · local PKGBUILD »
+  (not AUR); logiciels.md / packages.md legend completed.
+- **Checked**: `pacman -Q cowsay momoisay`; `cowsay test`; momoisay tested before install
+  (bubble and drawing); no orphans; Super+F2 shows them.
+- **Repository files**: `pkgbuilds/momoisay/PKGBUILD`, `post-install.sh`, `packages.txt`,
+  `bin/outils`, `aide/outils.txt`, `aide/outils.en.txt`, `.gitignore`.
+- **Outside the repository**: `/usr/bin/momoisay` (pacman package).
+- **Packages**: `cowsay` `momoisay`
+- **Status**: active.
+
 ---
 
 ## Reinstall

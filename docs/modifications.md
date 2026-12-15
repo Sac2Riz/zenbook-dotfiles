@@ -677,6 +677,28 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### cowsay et momoisay ; paquets locaux `pkgbuilds/` (15/12/2026)
+- **Quoi** :
+  - `cowsay` (dépôt officiel extra) : une vache dit le texte donné ;
+  - `momoisay` 1.1.1 (https://github.com/Mon4sm/momoisay, GPL-3) : comme cowsay, avec Momoi de
+    Blue Archive (`-a` animation, `-f` freestyle, une touche pour quitter). Ni dans les
+    dépôts ni dans l'AUR : PKGBUILD local `pkgbuilds/momoisay/PKGBUILD` qui compile la version
+    publiée depuis les sources (somme sha256 vérifiée, options de compilation d'Arch, pas de
+    paquet `-debug`) et en fait un vrai paquet pacman, au lieu de l'installateur de l'auteur
+    (copie d'un exécutable précompilé dans /usr/local/bin, inconnu de pacman).
+- **Réinstallation** : `post-install.sh`, étape 10 : compile (makepkg, hors du dépôt, sans
+  droits) puis installe (`pacman -U`, confirmé) chaque paquet de `pkgbuilds/` absent.
+  `cowsay` est dans packages.txt (installé par install.sh).
+- **outils** : un paquet de `pkgbuilds/` est reconnu comme « ajout personnel · PKGBUILD
+  local » (et non AUR) ; légende de logiciels.md / packages.md complétée.
+- **Vérifié** : `pacman -Q cowsay momoisay` ; `cowsay test` ; momoisay testé avant
+  installation (bulle et dessin) ; aucun orphelin ; Super+F2 les affiche.
+- **Fichiers dépôt** : `pkgbuilds/momoisay/PKGBUILD`, `post-install.sh`, `packages.txt`,
+  `bin/outils`, `aide/outils.txt`, `aide/outils.en.txt`, `.gitignore`.
+- **Hors dépôt** : `/usr/bin/momoisay` (paquet pacman).
+- **Paquets** : `cowsay` `momoisay`
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

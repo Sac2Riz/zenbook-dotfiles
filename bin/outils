@@ -124,7 +124,8 @@ def markdown(lignes_par_cat, fond, non_suivis, total):
                            f"The {len(fond)} background packages and dependencies are folded at the end.")
         lignes += ["**Origin**: *43PR* = from the 43PR/dotfiles base; *personal addition* = added in "
                    "`packages.txt` (« Ajouts personnels » section); *journal* = documented in "
-                   "[changes.md](changes.md); *AUR* = Arch User Repository (installed with yay).", ""]
+                   "[changes.md](changes.md); *AUR* = Arch User Repository (installed with yay); "
+                   "*local PKGBUILD* = built from `pkgbuilds/` by `post-install.sh` (not in any repository).", ""]
         cols = "| Package | Origin | Command | Description |"
     else:
         lignes = md_entete("Logiciels installés", "packages.md", "logiciels.md", EN,
@@ -135,7 +136,8 @@ def markdown(lignes_par_cat, fond, non_suivis, total):
                            "sont repliés en fin de page.")
         lignes += ["**Origine** : *43PR* = base 43PR/dotfiles ; *ajout personnel* = ajouté dans "
                    "`packages.txt` (section « Ajouts personnels ») ; *journal* = documenté dans "
-                   "[modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay).", ""]
+                   "[modifications.md](modifications.md) ; *AUR* = dépôt communautaire (installé avec yay) ; "
+                   "*PKGBUILD local* = compilé depuis `pkgbuilds/` par `post-install.sh` (dans aucun dépôt).", ""]
         cols = "| Paquet | Origine | Commande | Rôle |"
     if non_suivis:
         if EN:
@@ -180,6 +182,8 @@ def main():
     en = traductions(os.path.join(AIDE, "outils.en.txt")) if EN else {}
     amont, perso = lire_packages_txt()
     journal = cites_dans_journal()
+    dossier_pkgb = os.path.join(DEPOT, "pkgbuilds")
+    locaux = set(os.listdir(dossier_pkgb)) if os.path.isdir(dossier_pkgb) else set()
 
     tout = "--tout" in sys.argv
     lignes_par_cat = {code: [] for code, _ in CATEGORIES}
@@ -197,7 +201,7 @@ def main():
             cat, cmd = (info or {}).get("cat", "autre"), (info or {}).get("cmd", "")
         if cat not in lignes_par_cat:
             cat = "autre"
-        if p in perso:
+        if p in perso or p in locaux:
             origine = "ajout personnel"
         elif p in amont:
             origine = "43PR"
@@ -208,7 +212,9 @@ def main():
             non_suivis.append(p)
         if EN:
             origine = ORIGINES_EN.get(origine, origine)
-        if p in aur:
+        if p in locaux:
+            origine += " · local PKGBUILD" if EN else " · PKGBUILD local"
+        elif p in aur:
             origine += " · AUR"
         if (info or {}).get("auto") and not tout and "NON SUIVI" not in origine:
             fond.append((p, origine, cmd, desc, cat))

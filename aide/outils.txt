@@ -67,6 +67,8 @@ btop                        | terminal | moniteur système : processus, CPU, mé
 fastfetch                   | terminal | résumé du système avec logo | fastfetch
 cava                        | terminal | visualiseur audio | cava
 cmatrix                     | terminal | pluie de caractères façon Matrix (pour le plaisir) | cmatrix
+cowsay                      | terminal | une vache dit votre texte (aussi cowthink) | cowsay
+momoisay                    | terminal | comme cowsay, avec Momoi (Blue Archive) ; -a animation, -f freestyle ; touche pour quitter | momoisay
 man-db                      | terminal | pages de manuel des commandes | man
 jq                          | terminal | lecture de JSON dans les scripts (compteur de notifications de waybar) | jq | auto
 

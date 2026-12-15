@@ -845,6 +845,21 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets / hors dépôt** : aucun.
 - **Statut** : actif.
 
+### Sélecteur de fonds : le clavier n'est plus perturbé par le pointeur (15/12/2026)
+- **Constat** : au clavier, ← partait parfois vers la droite et Entrée appliquait un autre
+  fond que celui choisi. Cause probable : dans le sélecteur, la case sous le pointeur devient
+  la case sélectionnée (sans faire défiler la bande) ; au pavé tactile, un simple effleurement
+  déplaçait la sélection sous le pointeur, puis les flèches partaient de cette case et Entrée
+  la validait.
+- **Quoi** : après une touche de navigation, le survol ne change plus la sélection tant que
+  le pointeur n'a pas bougé de plus de 12 px ; le premier événement de survol (pointeur déjà
+  posé sur la bande à l'ouverture) ne sélectionne rien. Clic et molette inchangés.
+- **Vérifié** : le sélecteur se charge sans erreur. Comportement à confirmer par le
+  propriétaire (impossible de simuler clavier et pavé ici).
+- **Fichiers dépôt** : `.config/quickshell/modules/wallpapers/shell.qml`.
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation

@@ -701,6 +701,9 @@ PanelWindow {
         property bool jumping: false
         property real lastMouseX: -1
         property real lastMouseY: -1
+        // Ajout personnel : après une touche du clavier, le survol ne change plus la case
+        // sélectionnée tant que le pointeur n'a pas vraiment bougé (pavé tactile effleuré).
+        property bool keyboardMode: false
         property real wheelAcc: 0
 
         leftMargin: main.vertical ? 0 : sideMargin
@@ -1051,6 +1054,16 @@ PanelWindow {
                         onPositionChanged: function(mouse) {
                             const p = mapToItem(null, mouse.x, mouse.y)
                             if (p.x === list.lastMouseX && p.y === list.lastMouseY) return
+                            // Ajout personnel : 1er événement (pointeur déjà sur la bande à
+                            // l'ouverture) ignoré ; en mode clavier, ignoré sous 12 px.
+                            if (list.lastMouseX < 0) {
+                                list.lastMouseX = p.x
+                                list.lastMouseY = p.y
+                                return
+                            }
+                            if (list.keyboardMode && Math.abs(p.x - list.lastMouseX)
+                                    + Math.abs(p.y - list.lastMouseY) < 12) return
+                            list.keyboardMode = false
                             list.lastMouseX = p.x
                             list.lastMouseY = p.y
                             list.userMoved = true
@@ -1106,6 +1119,7 @@ PanelWindow {
             // With several lanes, the keys that point across the strip switch lane
             const acrossKey = main.lanes > 1 && (main.vertical ? sideKey : !sideKey)
             userMoved = true
+            keyboardMode = true   // ajout personnel : le clavier a la main sur le survol
             if (acrossKey) selectedLane = Math.max(0, Math.min(main.lanes - 1, selectedLane + dir))
             else moveSelection(dir, fast)
             event.accepted = true

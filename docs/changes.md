@@ -830,6 +830,20 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Packages / outside the repository**: none.
 - **Status**: active.
 
+### Wallpaper picker: the keyboard is no longer disturbed by the pointer (15/12/2026)
+- **Finding**: with the keyboard, ← sometimes went right and Enter applied another wallpaper
+  than the chosen one. Likely cause: in the picker, the tile under the pointer becomes the
+  selected tile (without scrolling the strip); on the touchpad, a light touch moved the
+  selection under the pointer, then the arrows started from that tile and Enter applied it.
+- **What**: after a navigation key, hovering no longer changes the selection until the
+  pointer moves more than 12 px; the first hover event (pointer already on the strip when it
+  opens) selects nothing. Click and wheel unchanged.
+- **Checked**: the picker loads without errors. Behavior to be confirmed by the owner
+  (keyboard and touchpad cannot be simulated here).
+- **Repository files**: `.config/quickshell/modules/wallpapers/shell.qml`.
+- **Packages / outside the repository**: none.
+- **Status**: active.
+
 ---
 
 ## Reinstall

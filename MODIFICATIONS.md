@@ -490,98 +490,43 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Paquets** : aucun.
 - **Statut** : actif.
 
+### Scripts de réinstallation `pre-install.sh` et `post-install.sh` (15/12/2026)
+- **Quoi** : les commandes à copier de la section Réinstallation deviennent deux scripts :
+  `pre-install.sh` (avant `install.sh` : fstab, snapper + snap-pac, zram) et
+  `post-install.sh` (après : liens `.zprofile` / lanceur / `raccourcis` / `outils`, lien des
+  fonds d'écran, réglages du panneau Quickshell, couleurs, applis par défaut, hypridle,
+  identité git noreply, PAM login + gnome-keyring, greetd + tuigreet). Chaque étape système
+  est expliquée et confirmée ; chaque étape vérifie d'abord si elle est déjà faite.
+- **Pourquoi l'ordre** : `install.sh` installe tout `packages.txt` (AUR compris, yay
+  compilé seul) ; snapper doit être configuré avant, pour que snap-pac trouve la config.
+- **Testé** : syntaxe des deux scripts ; `post-install.sh` lancé sur cette machine : rien à
+  changer, aucune question (tout déjà en place).
+- **Fichiers dépôt** : `pre-install.sh`, `post-install.sh`, `MODIFICATIONS.md` (Réinstallation).
+- **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
 ---
 
 ## Réinstallation
 
-Ordre des opérations sur une installation neuve (Arch installé sur btrfs avec les
-sous-volumes `@`, `@home`, `@log`, `@pkg`, `@snapshots`).
-
-### Avant `./install.sh`
+Sur une installation neuve d'Arch Linux (btrfs avec les sous-volumes `@`, `@home`, `@log`,
+`@pkg`, `@snapshots` ; paquets de base : voir README.fr.md) :
 
 ```sh
-# Dépôt (en premier : les étapes suivantes lisent ~/dotfiles/system/)
 sudo pacman -S --needed git
-git clone https://github.com/Sac2Riz/43PR.git ~/dotfiles
-git -C ~/dotfiles config user.name "Sac2Riz"
-git -C ~/dotfiles config user.email "22239092+Sac2Riz@users.noreply.github.com"
-
-# fstab : retirer les subvolid= et vérifier fmask/dmask=0077 sur /boot
-sudo sed -i 's/,subvolid=[0-9]*//' /etc/fstab
-sudo nano /etc/fstab          # comparer avec system/etc/fstab (UUID différents !)
-
-# zram
-sudo pacman -S --needed zram-generator
-sudo cp ~/dotfiles/system/etc/systemd/zram-generator.conf /etc/systemd/
-sudo systemctl daemon-reload && sudo systemctl start systemd-zram-setup@zram0
-
-# snapper (le sous-volume @snapshots doit être monté sur /.snapshots)
-sudo pacman -S --needed snapper snap-pac
-sudo umount /.snapshots && sudo rmdir /.snapshots
-sudo snapper -c root create-config /
-sudo btrfs subvolume delete /.snapshots
-sudo mkdir /.snapshots && sudo mount -a
-sudo cp ~/dotfiles/system/etc/snapper/configs/root /etc/snapper/configs/root
-sudo systemctl enable --now snapper-timeline.timer snapper-cleanup.timer
-
-# Trousseau déverrouillé à la connexion (PAM, lignes optional)
-sudo pacman -S --needed gnome-keyring libsecret
-sudo cp /etc/pam.d/login /etc/pam.d/login.avant-keyring
-sudo install -m 644 ~/dotfiles/system/etc/pam.d/login /etc/pam.d/login
-
-# yay
-sudo pacman -S --needed base-devel git
-git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin
-(cd /tmp/yay-bin && makepkg -si)
-
-# Firefox
-sudo pacman -S --needed firefox
+git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./pre-install.sh     # fstab (subvolid), snapper + snap-pac, zram
+./install.sh         # dépôt 43PR : paquets de packages.txt (AUR compris), liens de .config, services
+./post-install.sh    # liens, fonds d'écran, réglages, applis par défaut, PAM, greetd
+# redémarrer, puis dans la session :
+gh auth login        # GitHub.com, HTTPS, navigateur : le jeton va dans le trousseau
+gh auth status       # doit afficher (keyring)
 ```
 
-### Après `./install.sh`
+Les deux scripts expliquent et font confirmer chaque étape système, et peuvent être relancés
+(chaque étape vérifie si elle est déjà faite). Le détail de chaque étape est dans les
+entrées ci-dessus et en commentaire dans les scripts.
 
-```sh
-mkdir -p ~/.local/share/zsh
-ln -sfn ~/dotfiles/home/.zprofile ~/.zprofile
-
-# hypridle (normalement déjà fait par install.sh via USER_SERVICES)
-systemctl --user enable --now hypridle.service
-
-# Entrées du lanceur pour bluetui et wlctl
-mkdir -p ~/.local/share/applications
-for f in bluetui wlctl; do
-    ln -sfn ~/dotfiles/home/.local/share/applications/$f.desktop ~/.local/share/applications/$f.desktop
-done
-
-# Commandes raccourcis et outils (Super+F1 / Super+F2)
-mkdir -p ~/.local/bin
-ln -sfn ~/dotfiles/bin/raccourcis ~/.local/bin/raccourcis
-ln -sfn ~/dotfiles/bin/outils ~/.local/bin/outils
-
-# yazi pour ouvrir les dossiers
-xdg-mime default yazi.desktop inode/directory
-
-# Panneau de notifications à droite, 85 % de hauteur (réglages Quickshell, si absents)
-[ -e ~/.config/quickshell/state/sidepanel-state.json ] || echo '{"panelSide": "right", "panelHeight": 85}' > ~/.config/quickshell/state/sidepanel-state.json
-
-# Fonds d'écran : le sélecteur et le fond aléatoire lisent ~/dotfiles/wallpapers
-rm -rf ~/Pictures/Wallpapers && ln -s ~/dotfiles/wallpapers ~/Pictures/Wallpapers
-
-# Couleurs de waybar (génère ~/.config/waybar/colors.css depuis la palette actuelle)
-python3 ~/.config/43pr/bin/theme.py apply
-
-# Firefox navigateur par défaut
-env -u BROWSER xdg-settings set default-web-browser firefox.desktop
-xdg-mime default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
-
-# Écran de connexion greetd + tuigreet (à activer sans --now : il prendrait tty1)
-sudo pacman -S --needed greetd greetd-tuigreet
-sudo install -m 644 ~/dotfiles/system/etc/greetd/config.toml /etc/greetd/config.toml
-sudo install -m 644 ~/dotfiles/system/etc/pam.d/greetd /etc/pam.d/greetd
-sudo systemctl enable greetd.service
-
-# GitHub (après une reconnexion pour que le trousseau soit ouvert ;
-# GitHub.com, HTTPS, Yes, navigateur) : le jeton va dans gnome-keyring
-gh auth login
-grep -q oauth_token ~/.config/gh/hosts.yml && echo 'ATTENTION : jeton en clair'
-```
+**Règle pour les prochaines modifications** : toute étape de réinstallation nouvelle va
+dans `pre-install.sh` ou `post-install.sh` (et non plus en commande à copier ici).

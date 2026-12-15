@@ -1,0 +1,279 @@
+# ~/dotfiles/aide/raccourcis.en.txt — English version of raccourcis.txt (hand-maintained
+# sections of « raccourcis --en »). Same sections, same order: edit both files together.
+# (Hyprland keybindings are read automatically from the config; their English text is in
+# hyprland.en.txt.)
+#
+# Format:   [Section title | short tag, optional]   then one line per shortcut:   keys | action
+# Lines starting with # are ignored. A line « ! text » is a warning.
+# French AZERTY keyboard: the top row gives & é " ' ( - è _ ç à without Shift.
+# Every shortcut was checked on 14/12/2026 (source given in a comment).
+
+# Source: tests on the machine (recorded with wev, see CHANGES.md).
+[ZenBook special keys | ZenBook]
+Fn+F2 / Fn+F3            | volume − / +
+Fn+F4 / Fn+F5            | screen brightness − / +
+Fn+F7                    | keyboard backlight: 0 → 1 → 2 → 3 → off (handled by the kernel)
+Caps Lock                | capitals AND digits on the top row, without holding Shift (like Windows)
+
+# Source: keymap loaded by kitty 0.51 (kitty +runpy … load_config).
+[kitty (terminal)]
+Ctrl+Shift+C             | copy
+Ctrl+Shift+V             | paste
+Shift+Insert             | paste the selection
+Ctrl+Shift+T             | new tab
+Ctrl+Shift+Q             | close the tab
+Ctrl+Shift+→ / Ctrl+Shift+← | next / previous tab
+Ctrl+Tab / Ctrl+Shift+Tab | next / previous tab
+Ctrl+Shift+Alt+T         | rename the tab
+Ctrl+Shift+Enter         | new window in the tab (split screen)
+Ctrl+Shift+W             | close this window
+Ctrl+Shift+] / Ctrl+Shift+[ | next / previous window
+Ctrl+Shift+F7            | pick a visible window
+Ctrl+Shift+L             | next window layout
+Ctrl+Shift+N             | new separate kitty window
+Ctrl+Shift+↑ / Ctrl+Shift+↓ | scroll one line
+Ctrl+Shift+PgUp / PgDn   | scroll one page
+Ctrl+Shift+Home / End    | top / bottom of the scrollback
+Ctrl+Shift+Z / Ctrl+Shift+X | previous / next command in the scrollback
+Ctrl+Shift+H             | whole scrollback in a pager (then / to search, q to quit)
+Ctrl+Shift+E             | open a link shown on screen (pick by letter)
+Ctrl+Shift+=             | bigger text
+Ctrl+Shift+- (key 6)     | smaller text
+Ctrl+Shift+Backspace     | original text size
+Ctrl+Shift+U             | insert a Unicode character
+Ctrl+Shift+F11           | fullscreen
+Ctrl+Shift+F2            | edit the configuration
+Ctrl+Shift+F1            | kitty documentation
+
+# Source: yazi-config/preset/keymap-default.toml (official repository), [mgr] section.
+[yazi (terminal file manager)]
+↑ ↓ (or k j)             | previous / next file
+← (or h)                 | parent folder
+→ (or l)                 | enter the folder
+gg / G                   | top / bottom of the list
+Enter (or o)             | open
+O                        | open with… (pick the application)
+Space                    | select / unselect
+Ctrl+A / Ctrl+R          | select all / invert selection
+y / x / p                | copy / cut / paste
+P                        | paste, overwriting
+d                        | move to trash
+D                        | delete permanently
+a                        | create a file (end with / for a folder)
+r                        | rename
+f                        | filter the displayed files
+/ then n / N             | search in the list, next / previous match
+s                        | find a file by name (fd)
+S                        | search inside files (ripgrep)
+z                        | jump to a file or folder (fzf fuzzy search)
+Z                        | jump to a frequent folder (zoxide)
+g h / g c / g d          | go to ~ / ~/.config / ~/Downloads
+.                        | show / hide hidden files
+t t                      | new tab
+1 … 9 / [ ]              | go to tab n / previous, next tab
+;                        | run a shell command
+w                        | running tasks (copies…)
+~ or F1                  | help
+q                        | quit
+
+# Source: browser.xhtml + browserSets.ftl extracted from Firefox 162's omni.ja (« accel » = Ctrl).
+[Firefox]
+Ctrl+T / Ctrl+W          | new tab / close the tab
+Ctrl+Shift+T             | reopen the closed tab
+Alt+1 … Alt+8 / Alt+9    | go to tab 1 … 8 / to the last tab
+Ctrl+Shift+A             | search among open tabs
+Ctrl+N / Ctrl+Shift+P    | new window / private window
+Ctrl+L or Alt+D          | address bar
+Ctrl+K                   | search bar
+Ctrl+F                   | find in page
+Ctrl+G / Ctrl+Shift+G    | next / previous match
+Ctrl+R or F5             | reload
+Ctrl+Shift+R or Ctrl+F5  | reload, bypassing the cache
+Alt+← / Alt+→            | previous / next page
+Escape                   | stop loading
+Ctrl+= / Ctrl+- / Ctrl+0 | zoom + / − / normal size
+F11                      | fullscreen
+Ctrl+D                   | bookmark the page
+Ctrl+B / Ctrl+Shift+B    | bookmarks sidebar / bookmarks toolbar
+Ctrl+Shift+O             | bookmarks library
+Ctrl+H / Ctrl+Shift+H    | history (sidebar / library)
+Ctrl+Shift+Y             | downloads
+Ctrl+Alt+R               | reader view (when the page allows it)
+Ctrl+M                   | mute / unmute the tab
+Ctrl+S / Ctrl+P          | save the page / print
+Ctrl+U                   | page source
+Ctrl+Shift+I or F12      | developer tools
+Ctrl+Shift+Delete        | clear recent history
+Shift+Escape             | process manager (resource-hungry tabs)
+! With AZERTY, digits and punctuation may need Shift; letters are safe.
+
+# Source: « Keyboard shortcuts for Linux » (official PDF, code.visualstudio.com).
+[VS Code]
+Ctrl+Shift+P or F1       | command palette (everything is in it)
+Ctrl+P                   | open a project file
+Ctrl+,                   | settings
+Ctrl+K Ctrl+S            | keyboard shortcuts list (also shows their AZERTY version)
+Ctrl+B                   | show / hide the sidebar
+Ctrl+Shift+E / F / G / X | explorer / search / Git / extensions
+Ctrl+Shift+C             | open an external terminal
+Ctrl+Shift+`             | new integrated terminal
+Ctrl+S / Ctrl+Shift+S    | save / save as
+Ctrl+W                   | close the editor
+Ctrl+Shift+T             | reopen the closed editor
+Ctrl+\                   | split the editor
+Ctrl+G                   | go to line…
+Ctrl+Shift+O             | go to a symbol in the file
+F12 / Shift+F12          | go to definition / show references
+F2                       | rename the symbol
+Ctrl+Shift+I             | format the document
+Ctrl+F / Ctrl+H          | find / replace
+Ctrl+Shift+F / Ctrl+Shift+H | find / replace in all files
+Ctrl+D                   | select the next occurrence (multi-cursor)
+Shift+Alt+↑ / Shift+Alt+↓ | add a cursor above / below
+Ctrl+Shift+L             | select all occurrences
+Alt+↑ / Alt+↓            | move the line
+Ctrl+Shift+K             | delete the line
+Ctrl+/                   | comment / uncomment the line
+Alt+Z                    | word wrap
+Ctrl+Space               | suggestions
+Ctrl+.                   | quick fix
+Ctrl+K Z                 | zen mode (Escape Escape to leave)
+Ctrl+= / Ctrl+-          | zoom + / −
+! Shortcuts with punctuation (` / \ ,) are given for a US keyboard: Ctrl+K Ctrl+S shows the AZERTY equivalent.
+
+[Top bar (waybar) | waybar]
+# Source: ~/.config/waybar/config.jsonc (clicks defined by hand).
+click on Wi-Fi                 | wlctl in a floating window (2nd click: close)
+click on Bluetooth             | bluetui in a floating window (2nd click: close)
+click on sound                 | wiremix in a floating window (2nd click: close)
+right-click on sound           | mute / unmute sound
+click on the bell              | Quickshell notification panel (2nd click: close)
+right-click on the bell        | do not disturb: on / off
+click on the logo (left)       | power menu (shut down, reboot, sleep, log out)
+hover the clock                | calendar of the month
+
+# Source: wiremix 0.11 README (/usr/share/doc/wiremix/README.md).
+[wiremix (sound)]
+Tab / Shift+Tab          | next / previous tab
+↑ ↓ (or k j)             | pick a line
+→ / ← (or l / h)         | volume + / −
+1 … 9 / 0 / `            | volume 10 … 90 % / 100 % / 0 %
+m                        | mute / unmute
+d                        | set as default output or input
+Enter (or c)             | open the choice list / confirm
+Escape                   | close the list
+?                        | help
+q                        | quit
+
+# Source: wlctl README (github.com/aashish-thapa/wlctl).
+[wlctl (Wi-Fi)]
+! WARNING: d DELETES the selected saved network (password included).
+Tab / Shift+Tab          | next / previous panel
+↑ ↓ (or k j)             | move
+s                        | scan for networks
+Space or Enter           | connect / disconnect
+t                        | auto-connect on / off (saved network)
+d                        | FORGET the saved network (deletion)
+p                        | share the network (QR code)
+h                        | connect to a hidden network
+/                        | filter networks by name
+a                        | show all
+Shift+S                  | speed test (needs speedtest-cli)
+o / i                    | turn Wi-Fi on-off / adapter info
+?                        | diagnostics (adapter panel)
+Escape                   | close the dialog
+q or Ctrl+C              | quit
+
+# Source: example config in the bluetui 0.8 README (/usr/share/doc/bluetui/Readme.md).
+[bluetui (Bluetooth)]
+s                        | scan for devices
+p                        | pairing on / off (adapter)
+o                        | turn Bluetooth on / off
+d                        | make the computer discoverable on / off
+u                        | unpair the device
+t                        | trust the device on / off
+f                        | favorite device on / off
+e                        | rename the device
+! Connect and quit keys: not documented, see the bottom of the bluetui screen.
+
+[Discord]
+! Not checked: Discord's help site refuses automated access. Official list in
+! Discord → User Settings → Keybinds (to copy here by hand).
+
+# Source: code.claude.com/docs/en/interactive-mode and /en/commands.
+[Claude Code | Claude]
+Escape                   | interrupt Claude / close a dialog
+Escape Escape            | clear the input, or (empty input) go back in the conversation
+Shift+Tab                | change permission mode (normal, accept edits, plan, auto…)
+Ctrl+O                   | show action details (transcript)
+Ctrl+T                   | show / hide the task list
+Ctrl+B                   | send a long command to the background
+Ctrl+R                   | search the message history
+Ctrl+G                   | write the message in the text editor
+Ctrl+J or \ then Enter   | new line in the message
+Ctrl+V                   | paste an image
+Ctrl+S                   | stash the message (again to get it back)
+Ctrl+L                   | redraw the screen
+Ctrl+C                   | interrupt; twice on an empty input = quit
+Alt+P / Alt+T / Alt+O    | change model / extended thinking / fast mode
+! command                | run a shell command, its output is added to the conversation
+@file                    | mention a file
+? (empty input)          | shortcuts help
+/btw question            | side question, not added to the conversation
+/clear                   | new empty conversation
+/compact                 | summarize the conversation to free up space
+/resume                  | resume a previous conversation
+/rewind                  | go back to an earlier point (conversation and/or code)
+/model                   | change model
+/context                 | show context usage
+/usage                   | costs and usage limits
+/memory                  | edit CLAUDE.md and memory
+/permissions             | tool permission rules
+/config                  | settings
+/help / /exit            | help / quit
+claude --continue        | (in the terminal) resume the last conversation
+
+[Startup and sleep | session]
+# Sources: /etc/greetd/config.toml, ~/.config/hypr/hypridle.conf.
+startup                        | tuigreet login screen: username (remembered), password, then Hyprland
+Ctrl+Alt+F2                    | rescue console (if the login screen does not work)
+15 min idle                    | screen lock
+30 min idle                    | screen off
+1 h idle                       | suspend
+systemctl --user stop hypridle | disable automatic sleep until the next session (movie…)
+
+# Source: pacman --help, yay --help.
+[Commands: packages | packages]
+sudo pacman -Syu                           | update everything (official repositories)
+yay                                        | update everything, AUR included
+sudo pacman -S name / yay -S name          | install (official / AUR)
+sudo pacman -Rns name                      | uninstall with its unneeded dependencies
+pacman -Qdtq                               | list dependencies no longer needed (orphans)
+! Package to keep: add it to packages.txt, « Ajouts Kévin » section (otherwise not reinstalled).
+
+# Source: snapper --help (snapper 0.13).
+[Commands: snapper snapshots | snapper]
+sudo snapper list                          | list snapshots (pre/post = before/after each pacman)
+sudo snapper create -d "before test"       | create a manual snapshot
+sudo snapper status 41..42                 | files changed between two snapshots
+sudo snapper undochange 41..42             | undo those changes (e.g. a failed update: pre..post)
+sudo snapper delete 41                     | delete a snapshot
+
+# Source: gh --help (github-cli 2.107).
+[Commands: GitHub (gh) | gh]
+gh auth status                             | connection status (token in the keyring)
+gh repo view --web                         | open the repository in Firefox
+gh browse                                  | open the current folder's repository in Firefox
+
+[Commands: ~/dotfiles repository | dotfiles]
+cd ~/dotfiles && git status                | see what changed
+git add file && git commit -m "…"          | record a change
+git push                                   | send to GitHub (Sac2Riz/zenbook-dotfiles)
+hyprctl reload && hyprctl configerrors     | reload Hyprland and check for errors
+
+# Source: nmcli device wifi help.
+[Commands: Wi-Fi (nmcli) | nmcli]
+nmcli device wifi list                     | visible Wi-Fi networks
+nmcli --ask device wifi connect NAME       | connect (asks for the password)
+nmcli connection show                      | saved profiles
+nmcli connection up id NAME                | re-enable a saved profile

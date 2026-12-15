@@ -1,0 +1,80 @@
+# English translations of the Hyprland descriptions shown by « raccourcis --en ».
+# Format : description française | English description
+# The French text must match exactly (descriptions guessed by bin/raccourcis or written in
+# « -- aide: » comments of keybinds.lua). {n} = workspace number.
+# A missing entry is shown in French and reported by aide/generer-docs.sh.
+
+# ---- section titles
+Hyprland · applications et Quickshell                      | Hyprland · apps and Quickshell
+Hyprland · fenêtres                                        | Hyprland · windows
+Hyprland · espaces de travail (rangée du haut, sans Maj)   | Hyprland · workspaces (top row, without Shift)
+Hyprland · session                                         | Hyprland · session
+Hyprland · captures                                        | Hyprland · screenshots
+Hyprland · son, écran, multimédia                          | Hyprland · sound, screen, media
+
+# ---- applications and Quickshell
+lanceur d'applications                                     | application launcher
+historique du presse-papiers                               | clipboard history
+opacité des fenêtres                                       | window opacity
+panneau latéral                                            | side panel
+réglages Quickshell                                        | Quickshell settings
+pipette à couleurs                                         | color picker
+notes et rappels                                           | notes and reminders
+afficher / masquer la barre (waybar)                       | show / hide the bar (waybar)
+choisir un fond d'écran                                    | pick a wallpaper
+thème clair / sombre                                       | light / dark theme
+navigateur par défaut (Firefox)                            | default browser (Firefox)
+disposition clavier suivante                               | next keyboard layout
+terminal (kitty)                                           | terminal (kitty)
+gestionnaire de fichiers (yazi)                            | file manager (yazi)
+aide-mémoire des raccourcis (recherche)                    | keybindings cheat sheet (search)
+logiciels installés et leur rôle (recherche)               | installed software and what it does (search)
+
+# ---- windows
+fermer la fenêtre                                          | close the window
+plein écran                                                | fullscreen
+fenêtre flottante (bascule ; centrée, 70 % de l'écran)     | floating window (toggle; centered, 70 % of the screen)
+déplacer la fenêtre à la souris                            | move the window with the mouse
+redimensionner la fenêtre à la souris                      | resize the window with the mouse
+déplacer la fenêtre (maintenir, glisser un doigt sur le pavé)        | move the window (hold, slide one finger on the touchpad)
+redimensionner la fenêtre (maintenir, glisser un doigt sur le pavé)  | resize the window (hold, slide one finger on the touchpad)
+activer la fenêtre à gauche                                | focus the window on the left
+activer la fenêtre à droite                                | focus the window on the right
+activer la fenêtre en haut                                 | focus the window above
+activer la fenêtre en bas                                  | focus the window below
+déplacer la fenêtre à gauche                               | move the window left
+déplacer la fenêtre à droite                               | move the window right
+déplacer la fenêtre en haut                                | move the window up
+déplacer la fenêtre en bas                                 | move the window down
+redimensionner : plus large                                | resize: wider
+redimensionner : moins large                               | resize: narrower
+redimensionner : plus haute                                | resize: taller
+redimensionner : moins haute                               | resize: shorter
+
+# ---- workspaces
+aller à l'espace de travail {n}                            | go to workspace {n}
+envoyer la fenêtre vers l'espace de travail {n}            | send the window to workspace {n}
+
+# ---- session
+verrouiller l'écran                                        | lock the screen
+menu d'alimentation (veille, redémarrer, éteindre…)        | power menu (sleep, reboot, shut down…)
+quitter Hyprland (retour à l'écran de connexion)           | quit Hyprland (back to the login screen)
+
+# ---- screenshots
+capture d'une zone de l'écran                              | screenshot of an area
+capture de tout l'écran (Images/Screenshots + presse-papiers) | full-screen screenshot (Pictures/Screenshots + clipboard)
+OCR : copier le texte d'une zone de l'écran                | OCR: copy the text of a screen area
+démarrer / arrêter l'enregistrement vidéo de l'écran       | start / stop screen recording
+
+# ---- sound, screen, media
+volume +                                                   | volume +
+volume −                                                   | volume −
+couper / rétablir le son                                   | mute / unmute sound
+couper / rétablir le micro                                 | mute / unmute microphone
+luminosité de l'écran +                                    | screen brightness +
+luminosité de l'écran −                                    | screen brightness −
+lecture / pause                                            | play / pause
+piste suivante                                             | next track
+piste précédente                                           | previous track
+loupe : zoomer                                             | magnifier: zoom in
+loupe : dézoomer                                           | magnifier: zoom out

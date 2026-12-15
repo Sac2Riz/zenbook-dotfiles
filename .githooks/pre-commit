@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Crochet git (activé par : git config core.hooksPath .githooks, fait par post-install.sh) :
+# régénère RACCOURCIS.md, KEYBINDS.md, LOGICIELS.md, PACKAGES.md et les ajoute au commit.
+"$(git rev-parse --show-toplevel)/aide/generer-docs.sh" --ajouter
+exit 0

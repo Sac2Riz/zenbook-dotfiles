@@ -73,3 +73,40 @@ def afficher(lignes, entete, invite="Rechercher : "):
         ],
         input=texte, text=True,
     )
+
+
+# ---------------------------------------------------------------- Markdown et traductions
+def md(texte):
+    """Échappe un texte pour une cellule de tableau Markdown (GitHub)."""
+    for a, b in (("\\", "\\\\"), ("|", "\\|"), ("`", "\\`"), ("*", "\\*"), ("_", "\\_"),
+                 ("<", "&lt;"), ("[", "\\["), ("]", "\\]")):
+        texte = texte.replace(a, b)
+    return texte
+
+
+def md_entete(titre_doc, fichier_en, fichier_fr, en, intro):
+    """En-tête commun des fichiers générés : titre, liens de langue, avertissement."""
+    if en:
+        note = ("> Generated automatically by `aide/generer-docs.sh` (git pre-commit hook): "
+                "do not edit by hand.")
+    else:
+        note = ("> Généré automatiquement par `aide/generer-docs.sh` (crochet git pre-commit) : "
+                "ne pas modifier à la main.")
+    return [f"# {titre_doc}", "",
+            f"🇬🇧 [English]({fichier_en}) · 🇫🇷 [Français]({fichier_fr})", "",
+            note, "", intro, ""]
+
+
+def traductions(chemin):
+    """Lit un fichier « texte français | English text » (lignes # ignorées)."""
+    d = {}
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            for l in f:
+                if not l.strip() or l.lstrip().startswith("#") or "|" not in l:
+                    continue
+                fr, en = l.rstrip("\n").split("|", 1)
+                d[fr.strip()] = en.strip()
+    except OSError:
+        pass
+    return d

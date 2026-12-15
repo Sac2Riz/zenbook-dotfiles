@@ -1,6 +1,7 @@
 # ~/dotfiles/aide/raccourcis.txt — sections maintenues à la main de la commande « raccourcis ».
 # (Les raccourcis Hyprland, eux, sont lus automatiquement dans la config.)
 #
+# Version anglaise : raccourcis.en.txt (mêmes sections, même ordre : à modifier ensemble).
 # Format :   [Titre de section | étiquette courte, facultative]   puis une ligne par raccourci :   touches | action
 # Les lignes qui commencent par # sont ignorées. Une ligne « ! texte » est un avertissement.
 # Chaque raccourci a été vérifié le 14/12/2026 (source indiquée en commentaire).
@@ -138,7 +139,6 @@ Ctrl+K Z                 | mode zen (Échap Échap pour sortir)
 Ctrl+= / Ctrl+-          | zoom + / −
 ! Les raccourcis avec ponctuation (` / \ ,) sont donnés pour un clavier US : Ctrl+K Ctrl+S montre l'équivalent AZERTY.
 
-# Source : README de wiremix 0.11 (/usr/share/doc/wiremix/README.md).
 [Barre du haut (waybar) | waybar]
 # Source : ~/.config/waybar/config.jsonc (clics définis à la main, ajout Kévin).
 clic sur Wi-Fi                 | wlctl dans une fenêtre flottante (2e clic : fermer)
@@ -149,8 +149,8 @@ clic sur la cloche             | panneau de notifications Quickshell (2e clic : 
 clic droit sur la cloche       | ne pas déranger : oui / non
 clic sur le logo (à gauche)    | menu d'alimentation (éteindre, redémarrer, veille, quitter)
 survol de l'horloge            | calendrier du mois
-clic sur la batterie           | autre affichage du pourcentage
 
+# Source : README de wiremix 0.11 (/usr/share/doc/wiremix/README.md).
 [wiremix (son)]
 Tab / Maj+Tab            | onglet suivant / précédent
 ↑ ↓ (ou k j)             | choisir une ligne
@@ -232,6 +232,24 @@ Alt+P / Alt+T / Alt+O    | changer de modèle / réflexion étendue / mode rapid
 claude --continue        | (dans le terminal) reprendre la dernière conversation
 
 # Source : snapper --help (snapper 0.13).
+[Démarrage et veille | session]
+# Sources : /etc/greetd/config.toml, ~/.config/hypr/hypridle.conf.
+démarrage                      | écran de connexion tuigreet : identifiant (mémorisé), mot de passe, puis Hyprland
+Ctrl+Alt+F2                    | console de secours (si l'écran de connexion ne marche pas)
+15 min sans activité           | verrouillage de l'écran
+30 min sans activité           | écran éteint
+1 h sans activité              | mise en veille
+systemctl --user stop hypridle | désactiver la veille automatique jusqu'à la prochaine session (film…)
+
+# Source : pacman --help, yay --help.
+[Commandes : paquets | paquets]
+sudo pacman -Syu                           | tout mettre à jour (dépôts officiels)
+yay                                        | tout mettre à jour, AUR compris
+sudo pacman -S nom / yay -S nom            | installer (officiel / AUR)
+sudo pacman -Rns nom                       | désinstaller avec ses dépendances inutiles
+pacman -Qdtq                               | lister les dépendances devenues inutiles (orphelins)
+! Paquet gardé : l'ajouter à packages.txt, section « Ajouts Kévin » (sinon pas réinstallé).
+
 [Commandes : instantanés snapper | snapper]
 sudo snapper list                          | lister les instantanés (pre/post = avant/après chaque pacman)
 sudo snapper create -d "avant essai"       | créer un instantané manuel
@@ -248,7 +266,7 @@ gh browse                                  | ouvrir le dépôt du dossier couran
 [Commandes : dépôt ~/dotfiles | dotfiles]
 cd ~/dotfiles && git status                | voir ce qui a changé
 git add fichier && git commit -m "…"       | enregistrer une modification
-git push                                   | envoyer sur GitHub (Sac2Riz/43PR)
+git push                                   | envoyer sur GitHub (Sac2Riz/zenbook-dotfiles)
 hyprctl reload && hyprctl configerrors     | recharger Hyprland et vérifier les erreurs
 
 # Source : nmcli device wifi help.

@@ -89,6 +89,8 @@ titre "7. Identité git du dépôt (adresse noreply de GitHub, jamais l'adresse 
 git -C "$DEPOT" config user.name "Sac2Riz"
 git -C "$DEPOT" config user.email "22239092+Sac2Riz@users.noreply.github.com"
 ok "git : Sac2Riz <22239092+Sac2Riz@users.noreply.github.com>."
+git -C "$DEPOT" config core.hooksPath .githooks
+ok "Crochet git activé : RACCOURCIS.md, KEYBINDS.md, LOGICIELS.md, PACKAGES.md régénérés à chaque commit."
 
 # ================================================================ partie système
 titre "8. Trousseau déverrouillé à la connexion (PAM login)"

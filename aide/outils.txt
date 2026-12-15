@@ -17,7 +17,7 @@ hyprpolkitagent             | bureau   | fenêtre de mot de passe quand une appl
 awww                        | bureau   | affiche le fond d'écran (avec transitions) | awww
 matugen                     | bureau   | génère les couleurs du thème à partir du fond d'écran | matugen
 grim                        | bureau   | prend les captures d'écran (touche Suppr) | grim
-slurp                       | bureau   | sélection d'une zone à la souris (captures, OCR) | slurp
+slurp                       | bureau   | sélection d'une zone à la souris (captures) | slurp
 cliphist                    | bureau   | historique du presse-papiers (Super+V) | cliphist
 wl-clipboard                | bureau   | copier / coller en ligne de commande | wl-copy, wl-paste
 gammastep                   | bureau   | filtre de lumière bleue le soir (mode nuit) | gammastep
@@ -55,8 +55,8 @@ zoxide                      | terminal | retient les dossiers fréquents (touche
 7zip                        | terminal | archives 7z, zip, rar… (aperçus yazi) | 7z
 unzip                       | terminal | décompresser les .zip | unzip
 poppler                     | terminal | lecture des PDF (aperçus yazi) | pdftotext
-gvfs                        | terminal | corbeille, disques et partages réseau dans Thunar |
-ffmpegthumbnailer           | terminal | vignettes des vidéos dans Thunar |
+gvfs                        | terminal | corbeille, disques et partages réseau des applis GTK (fenêtres Ouvrir / Enregistrer) |
+ffmpegthumbnailer           | terminal | vignettes des vidéos (aperçus) |
 nano                        | terminal | éditeur de texte simple en terminal | nano
 ncdu                        | terminal | qu'est-ce qui prend de la place sur le disque ? | ncdu
 btop                        | terminal | moniteur système : processus, CPU, mémoire | btop
@@ -91,7 +91,6 @@ github-cli                  | dev      | GitHub en ligne de commande (jeton dans
 visual-studio-code-bin      | dev      | VS Code, version Microsoft (extensions compatibles) | code
 base-devel                  | dev      | outils de compilation (nécessaires pour l'AUR) |
 yay-bin                     | dev      | installe et met à jour les paquets de l'AUR | yay
-yay-bin-debug               | dev      | symboles de débogage de yay (inutile au quotidien) |
 python-gobject              | dev      | Python pour GTK (scripts du thème, navigateur par défaut) |
 
 # ---- Internet et communication

@@ -1,0 +1,109 @@
+# English descriptions for « outils --en » (PACKAGES.md). Format: package | description
+# Category and command come from outils.txt. A package missing here falls back to pacman's
+# description (already in English). Keep in step with outils.txt.
+
+hyprland                    | Wayland window manager: the desktop itself
+quickshell                  | launcher, notifications, lock screen, settings (Super+I); its bar is hidden
+waybar                      | top bar (clicks: Wi-Fi, Bluetooth, sound, notifications)
+greetd                      | login screen service at boot (tty1)
+greetd-tuigreet             | text login screen: username, password, then Hyprland
+hypridle                    | auto sleep: locks at 15 min, screen off at 30 min, suspends at 1 h
+hyprpolkitagent             | password dialog when an app asks for administrator rights
+awww                        | draws the wallpaper (with transitions)
+matugen                     | generates the theme colors from the wallpaper
+grim                        | takes screenshots (Delete key)
+slurp                       | selects an area with the mouse (screenshots)
+cliphist                    | clipboard history (Super+V)
+wl-clipboard                | copy / paste from the command line
+gammastep                   | blue light filter in the evening (night mode)
+libnotify                   | sends notifications from scripts
+xdg-desktop-portal-hyprland | screen sharing and screenshots for apps (video calls…)
+xdg-desktop-portal-gtk      | « Open / Save » dialogs for apps
+xorg-xwayland               | runs older X11 apps under Wayland
+xdg-user-dirs               | creates the Documents, Pictures, Downloads… folders
+xdg-utils                   | opens files and links with the right app
+adw-gtk-theme               | GTK 3 app theme matching GNOME / libadwaita
+gnome-themes-extra          | extra GTK themes (high contrast)
+papirus-icon-theme          | Papirus icon set
+papirus-folders             | changes the color of Papirus folders
+otf-font-awesome            | icon font (bar)
+ttf-tabler-icons            | icon font (bar, Quickshell)
+ttf-jetbrains-mono-nerd     | terminal font (JetBrains Mono + icons)
+ttf-iosevka-nerd            | Iosevka monospace font with icons
+ttf-roboto-mono             | Roboto Mono monospace font
+zenity                      | graphical dialogs for scripts
+kitty                       | terminal (Super+T)
+zsh                         | command shell
+zsh-autocomplete            | live completion while typing
+zsh-autosuggestions         | greyed suggestions from history (→ to accept)
+zsh-syntax-highlighting     | colors for typed commands (red = unknown command)
+starship                    | shell prompt (folder, git branch…)
+eza                         | better « ls », with icons and colors
+yazi                        | terminal file manager, with image and PDF previews
+udiskie                     | mounts USB sticks and disks automatically (started with Hyprland)
+fd                          | fast file search by name (used by yazi)
+ripgrep                     | text search inside files (used by yazi)
+fzf                         | interactive fuzzy search (raccourcis, outils, yazi)
+zoxide                      | remembers frequent folders (yazi's Z key; « z » not enabled in zsh)
+7zip                        | 7z, zip, rar… archives (yazi previews)
+unzip                       | extracts .zip files
+poppler                     | reads PDFs (yazi previews)
+gvfs                        | trash, disks and network shares for GTK apps (Open / Save dialogs)
+ffmpegthumbnailer           | video thumbnails (previews)
+nano                        | simple terminal text editor
+ncdu                        | what takes up space on the disk?
+btop                        | system monitor: processes, CPU, memory
+fastfetch                   | system summary with logo
+cava                        | audio visualizer
+cmatrix                     | Matrix-style falling characters (for fun)
+man-db                      | command manual pages
+jq                          | reads JSON in scripts (waybar notification counter)
+networkmanager              | Wi-Fi and connection management
+wlctl-bin                   | terminal Wi-Fi manager (careful: d deletes a saved network)
+bluez                       | Bluetooth service
+bluez-utils                 | Bluetooth on the command line
+bluetui                     | terminal Bluetooth manager
+pipewire                    | audio and video server
+pipewire-audio              | PipeWire audio support
+pipewire-pulse              | compatibility with PulseAudio apps
+wireplumber                 | picks audio outputs / inputs
+wiremix                     | terminal audio mixer
+playerctl                   | play / pause / next track (media keys)
+mpv                         | video and audio player
+ffmpeg                      | audio / video conversion and recording
+imagemagick                 | command-line image conversion and editing
+sof-firmware                | firmware for the laptop's sound chip
+git                         | version control (~/dotfiles repository)
+github-cli                  | GitHub on the command line (token in the keyring)
+visual-studio-code-bin      | VS Code, Microsoft build (compatible extensions)
+base-devel                  | build tools (needed for the AUR)
+yay-bin                     | installs and updates AUR packages
+python-gobject              | Python for GTK (theme scripts, default browser)
+firefox                     | web browser (Super+B)
+discord                     | chat and calls
+base                        | minimal Arch Linux base
+linux                       | Linux kernel
+linux-firmware              | hardware firmware (Wi-Fi, etc.)
+intel-ucode                 | Intel CPU fixes, loaded at boot
+mesa                        | OpenGL graphics driver
+vulkan-intel                | Vulkan graphics driver (Intel)
+intel-media-driver          | hardware video decoding (videos use less battery)
+intel-gpu-tools             | Intel GPU usage
+btrfs-progs                 | btrfs file system tools
+snapper                     | system snapshots (roll back)
+snap-pac                    | automatic snapshot before / after each pacman
+zram-generator              | compressed swap in RAM (zram)
+sudo                        | run a command as administrator
+gnome-keyring               | encrypted password keyring (GitHub token)
+brightnessctl               | screen brightness and keyboard backlight
+upower                      | battery status (bar)
+power-profiles-daemon       | power profiles (power saver, balanced, performance)
+lm_sensors                  | CPU temperatures (bar)
+dmidecode                   | hardware information
+socat                       | communication between scripts and Hyprland
+gtk3                        | GTK 3 graphics library
+gtk4                        | GTK 4 graphics library
+qt6-wayland                 | Qt on Wayland (Quickshell)
+qt6-5compat                 | Qt 5 compatibility (Quickshell)
+dconf                       | settings database for GTK apps
+gsettings-desktop-schemas   | common settings for GTK apps

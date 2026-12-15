@@ -3,6 +3,9 @@
 
   outils            ouvre la liste dans fzf (tapez « wifi », « yazi »…, Échap pour quitter)
   outils --texte    affiche la liste sans fzf
+  outils --markdown liste en Markdown (LOGICIELS.md, voir aide/generer-docs.sh)
+  … --en            en anglais (PACKAGES.md) : descriptions de aide/outils.en.txt
+                    (sinon la description de pacman, déjà en anglais)
 
 La liste est calculée à chaque lancement :
   - paquets installés explicitement : pacman -Qqe ; AUR : pacman -Qqm ;
@@ -18,7 +21,18 @@ import sys
 DEPOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 AIDE = os.path.join(DEPOT, "aide")
 sys.path.insert(0, AIDE)
-from aide_commun import afficher, alerte, discret, jaune, tableau, titre, touche  # noqa: E402
+from aide_commun import (afficher, alerte, discret, jaune, md, md_entete, tableau,  # noqa: E402
+                         titre, touche, traductions)
+
+EN = "--en" in sys.argv
+CATEGORIES_EN = {
+    "bureau": "Hyprland desktop", "terminal": "Terminal and files", "reseau": "Network and Bluetooth",
+    "son": "Sound and media", "dev": "Development", "internet": "Internet and communication",
+    "systeme": "System", "autre": "To be sorted (add to aide/outils.txt)",
+    "biblio": "Libraries and dependencies (less useful day to day)",
+}
+ORIGINES_EN = {"ajout Kévin": "added (Kévin)", "43PR": "43PR",
+               "ajout Kévin (journal)": "added (Kévin, journal)", "⚠ NON SUIVI": "⚠ UNTRACKED"}
 
 CATEGORIES = [  # (code, titre) dans l'ordre d'affichage ; les bibliothèques à la fin
     ("bureau", "Bureau Hyprland"),
@@ -97,11 +111,53 @@ def cites_dans_journal():
     return noms
 
 
+def markdown(lignes_par_cat, non_suivis, total):
+    noms = {code: (CATEGORIES_EN[code] if EN else nom) for code, nom in CATEGORIES}
+    if EN:
+        lignes = md_entete("Installed software", "PACKAGES.md", "LOGICIELS.md", EN,
+                           f"The {total} packages installed explicitly (`pacman -Qqe`) on the ZenBook, "
+                           "what they do, how to launch them and where they come from. Same content as "
+                           "**Super+F2** (`outils` command).")
+        lignes += ["**Origin**: *43PR* = from the 43PR/dotfiles base; *added (Kévin)* = added in "
+                   "`packages.txt` (« Ajouts Kévin » section); *journal* = documented in "
+                   "[CHANGES.md](CHANGES.md); *AUR* = Arch User Repository (installed with yay).", ""]
+        cols = "| Package | Origin | Command | Description |"
+    else:
+        lignes = md_entete("Logiciels installés", "PACKAGES.md", "LOGICIELS.md", EN,
+                           f"Les {total} paquets installés explicitement (`pacman -Qqe`) sur le ZenBook, "
+                           "leur rôle, la commande pour les lancer et leur origine. Même contenu que "
+                           "**Super+F2** (commande `outils`).")
+        lignes += ["**Origine** : *43PR* = base 43PR/dotfiles ; *ajout Kévin* = ajouté dans "
+                   "`packages.txt` (section « Ajouts Kévin ») ; *journal* = documenté dans "
+                   "[MODIFICATIONS.md](MODIFICATIONS.md) ; *AUR* = dépôt communautaire (installé avec yay).", ""]
+        cols = "| Paquet | Origine | Commande | Rôle |"
+    if non_suivis:
+        if EN:
+            lignes += [f"> ⚠️ {len(non_suivis)} installed packages are neither in `packages.txt` nor in "
+                       "CHANGES.md: untracked, they will not be reinstalled by the scripts (they are the "
+                       "Arch base install, see the README): " + ", ".join(f"`{p}`" for p in non_suivis), ""]
+        else:
+            lignes += [f"> ⚠️ {len(non_suivis)} paquets installés ne sont ni dans `packages.txt` ni dans "
+                       "MODIFICATIONS.md : non suivis, les scripts ne les réinstalleront pas (c'est "
+                       "l'installation de base d'Arch, voir le README) : "
+                       + ", ".join(f"`{p}`" for p in non_suivis), ""]
+    for code, _ in CATEGORIES:
+        if not lignes_par_cat[code]:
+            continue
+        lignes += [f"## {noms[code]}", "", cols, "|---|---|---|---|"]
+        for p, origine, cmd, desc in lignes_par_cat[code]:
+            commande = ", ".join(f"`{c.strip()}`" for c in cmd.split(",") if c.strip())
+            lignes.append(f"| **{md(p)}** | {md(origine)} | {commande} | {md(desc)} |")
+        lignes.append("")
+    return "\n".join(lignes)
+
+
 def main():
     installes = pacman("-Qqe").split()
     aur = set(pacman("-Qqm").split())
     anglais = descriptions_pacman(installes)
     fr = lire_descriptions()
+    en = traductions(os.path.join(AIDE, "outils.en.txt")) if EN else {}
     amont, perso = lire_packages_txt()
     journal = cites_dans_journal()
 
@@ -109,7 +165,10 @@ def main():
     non_suivis = []
     for p in sorted(installes):
         info = fr.get(p)
-        if info and info["desc"]:
+        if EN:
+            desc = en.get(p) or anglais.get(p, "(no description)")
+            cat, cmd = (info or {}).get("cat", "autre"), (info or {}).get("cmd", "")
+        elif info and info["desc"]:
             desc, cat, cmd = info["desc"], info["cat"], info["cmd"]
         else:
             desc = "à traduire : " + anglais.get(p, "(pas de description)")
@@ -125,9 +184,15 @@ def main():
         else:
             origine = "⚠ NON SUIVI"
             non_suivis.append(p)
+        if EN:
+            origine = ORIGINES_EN.get(origine, origine)
         if p in aur:
             origine += " · AUR"
         lignes_par_cat[cat].append((p, origine, cmd, desc))
+
+    if "--markdown" in sys.argv:
+        print(markdown(lignes_par_cat, non_suivis, len(installes)), end="")
+        return
 
     lignes = []
     if non_suivis:

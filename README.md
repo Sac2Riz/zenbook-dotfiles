@@ -1,165 +1,123 @@
-<div align="center">
+# zenbook-dotfiles
 
-<img width="2171" height="724" alt="43pr_dotfiles_combined" src="assets/banner.png" />
+🇬🇧 **English** · 🇫🇷 [Français](README.fr.md)
 
-<p align="center">
-<img src="https://img.shields.io/badge/HYPRLAND-0.57-667A82?style=flat&labelColor=101418" height="20" alt="Hyprland">
-<a href="https://discord.gg/j32UAE4WFP"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Finvites%2Fj32UAE4WFP%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&style=flat&logo=discord&logoColor=ffffff&label=DISCORD&labelColor=101418&color=7289a8" height="20" alt="Discord"></a>
-<a href="https://www.youtube.com/@43PR"><img src="https://img.shields.io/badge/YOUTUBE-SUBSCRIBE-b05a63?style=flat&logo=youtube&logoColor=ffffff&labelColor=101418" height="20" alt="YouTube"></a>
-<a href="https://ko-fi.com/43pr"><img src="https://img.shields.io/badge/SUPPORT-KOFI?style=flat&logo=ko-fi&logoColor=ffffff&label=KO--FI&labelColor=101418&color=9a6570" height="20" alt="Ko-Fi"></a>
-</p>
+Arch Linux desktop configuration for the **ASUS ZenBook Flip 13 (UX362FA)**: Hyprland + Quickshell + waybar,
+French AZERTY keyboard, terminal tools first, tuned for battery life.
 
-<b><a href="#features">Features</a>  ·  <a href="#keybinds">Keybinds</a>  ·  <a href="#installation">Installation</a></b>
+Built on [**43PR/dotfiles**](https://github.com/43PR/dotfiles), with the bar from
+[**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config). Every change made on top of them is
+documented in [CHANGES.md](CHANGES.md).
 
-</div>
+## Documentation
 
-<img width="1920" height="1080" alt="1793227457" src="assets/desktop.png" />
+| | English | Français |
+|---|---|---|
+| All keybindings (same as **Super+F1**) | [KEYBINDS.md](KEYBINDS.md) | [RACCOURCIS.md](RACCOURCIS.md) |
+| Installed software, what it does, where it comes from (same as **Super+F2**) | [PACKAGES.md](PACKAGES.md) | [LOGICIELS.md](LOGICIELS.md) |
+| Log of every change, with the reason and the files involved | [CHANGES.md](CHANGES.md) | [MODIFICATIONS.md](MODIFICATIONS.md) |
 
-<p align="center">
-  <sub>
-    <b>English</b> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.zh-CN.md">中文</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.pt.md">Português</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.de.md">Deutsch</a>
-  </sub>
-</p>
+The keybinding and software lists are **generated automatically** before each commit (git hook
+`.githooks/pre-commit` → `aide/generer-docs.sh`): the Hyprland keybindings are read from the config itself,
+so the documentation always matches the machine.
 
-<details>
-<summary><b>✧ What is this? Requirements?</b></summary>
+## What it looks like
 
-<br>
+- **Hyprland** (Lua config) with the 43PR animations, sounds and theme.
+- **Quickshell** for the launcher (Super+D), notifications and their panel, lock screen, power menu,
+  wallpaper picker (Super+W) and settings (Super+I). Its own bar is hidden.
+- **waybar** at the top (cooxeo config): click Wi-Fi → `wlctl`, Bluetooth → `bluetui`, sound → `wiremix`,
+  each in a floating, centered kitty window; the bell shows the notification count and opens the
+  Quickshell panel; the logo opens the power menu.
+- **Colors follow the wallpaper** (matugen): kitty, GTK, Quickshell and waybar.
+- **Random wallpaper at each startup**, picked from the [`wallpapers/`](wallpapers) folder.
+- **Login screen**: greetd + tuigreet, then Hyprland; the GNOME keyring (GitHub token) is unlocked by the
+  login password.
+- **Lock screen** (Quickshell) shows the blurred wallpaper. Auto sleep (hypridle): lock at 15 min, screen
+  off at 30 min, suspend at 1 h.
+- **Terminal tools**: yazi (files, Super+E), wlctl (Wi-Fi), bluetui (Bluetooth), wiremix (sound),
+  btop; VS Code, Firefox, Discord.
+- **French AZERTY**: workspaces on the top row without Shift (Super+&, Super+é…), Caps Lock also gives
+  the digits, ZenBook Fn keys (volume, brightness, keyboard backlight).
+- **Cheat sheets in the terminal**: `raccourcis` (Super+F1) and `outils` (Super+F2), with live search.
+- **System**: btrfs + snapper snapshots before/after each pacman (snap-pac), zram swap.
 
-A full customizable Linux desktop: bar, system settings and menus to customize your desktop. Built on **Hyprland** (window manager) and **Quickshell** (what the bar and menus are made with). 
+## Installation
 
-This setup aims to keep things simple, fast, practical, and easy to make your own without editing config files.
+### 1. Arch Linux base install
 
-### Requirements
+Install Arch Linux as usual (UEFI, a bootloader such as systemd-boot), with:
 
-- **Arch-based distro:** Arch, CachyOS, EndeavourOS, Manjaro, etc.
-- **A mostly clean install.** Replaced configs are backed up automatically.
+- **btrfs** on the root partition, with the subvolumes `@` → `/`, `@home` → `/home`, `@log` → `/var/log`,
+  `@pkg` → `/var/cache/pacman/pkg`, `@snapshots` → `/.snapshots`
+  (mount options: `noatime,compress=zstd:3,ssd,discard=async,space_cache=v2`);
+- these packages (pacstrap):
 
-> New to Linux? I recommend watching this [CachyOS Tutorial](https://www.youtube.com/watch?v=rJcrb7vxoCo). 
-
-**Need help?** Join the Discord (button above).
-
-### Hardware
-
-- RAM: 4 GB minimum, 8 GB recommended.
-- GPU: Intel, AMD or NVIDIA with compatible wayland drivers.
-- Display: FHD or > recommended.
-
-For reference, I made this project on a 6th-gen i5 Dell laptop with integrated graphics, so it should run really smoothly on other potatoes too :).
-
-</details>
-
-## Features
-
-- **Quickshell** — Fast, lightweight, customizable desktop components.
-- **Top bar** - Customizable bar with settings, and quick shortcuts.
-- **Settings** — System settings, customize hyprland appearance, and themes.
-- **Wallpaper picker** — Customizable | Wallpaper-based color generation, and live wallpapers.
-- **Preset Themes** — Monochrome, Nord, Tokyo Night and more, with custom theme support.
-- **App Launcher** — Customizable | App search, clipboard history, and opacity controls.
-- **Zsh + Starship** — Enhanced shell with autosuggestions and command history.
-
-## Keybinds
-
-Hover over elements to see actions. 
-
-| Keybind                 | Action                    |
-| -----------             | ------------------------- |
-| `Super + T`             | Terminal                  |
-| `Super + Q`             | Close active window       |
-| `Super + D`             | Application launcher      |
-| `Super + I`             | Settings menu             |
-| `Super + Space`         | Toggle floating window    |
-| `Super + F`             | Toggle fullscreen         |
-| `Super + 1, 2, 3..`     | Change workspaces         |
-| `Super + Shift + 1, 2..`| Move window to workspace  |
-| `Super + E`             | File manager              |
-| `Super + B`             | Browser                   |
-| `Super + V`             | Clipboard history         |
-| `Super + S`             | Side panel                |
-| `Super + O`             | Switch opacity            |
-| `Super + C`             | Notes & Reminders         |
-| `Super + W`             | Wallpaper selector        |
-
-<details>
-<summary><b>✧ More keybinds</b></summary>
-
-<br>
-
-| Keybind                          | Action                        |
-| -------------------------------- | ----------------------------- |
-| `Super + Grave`                  | Logout menu                   |
-| `Super + Shift + C`              | Color picker tool             |
-| `Super + Mouse wheel`            | Zoom in/out                   |
-| `Super + Shift + W`              | Toggle bar                    |
-| `Super + Tab`                    | Lock screen                   |
-| `Super + R`                      | Toggle screen recorder        |
-| `SHIFT + F12`                    | Text extractor (OCR)          |
-| `Super + H / J / K / L`          | Focus window                  |
-| `Super + Shift + H / J / K / L`  | Move window                   |
-| `Super + .`                      | Toggle dark/light mode        |
-| `Super + X`                      | Switch keyboard layout        |
-| `Super + M`                      | Toggle mic mute               |
-| `Delete`                         | Screenshot (full screen)      |
-| `Shift + Delete`                 | Screenshot (area)             |
-
-> [!tip]
->
-> Keybinds can be changed from **Settings → Keybinds**, you can create your own custom keybinds, choose your default browser, set screenshot options (save to folder / copy to clipboard) and manage OCR languages.
-
-</details>
-
-> [!note]
->
-> Move and resize windows with Super + left/right mouse drag.
-
----
-## Installation 
-
-**READ ALL**
-
-Works for Arch, CachyOS, EndeavourOS, Manjaro, etc. 
-
-This is mainly intended for a clean installation (existing configuration files that are being replaced will be backed up automatically).
-
-**First install git then use the next command and continue the installation until it's finished**
-
-```bash
-sudo pacman -S git   
+```sh
+base linux linux-firmware intel-ucode btrfs-progs sudo nano man-db networkmanager git \
+mesa vulkan-intel intel-media-driver sof-firmware intel-gpu-tools
 ```
 
-```bash
-git clone https://github.com/43PR/dotfiles.git
-cd dotfiles
-chmod +x install.sh
-./install.sh
+- a user in the `wheel` group (sudo), NetworkManager enabled.
+
+### 2. This configuration
+
+```sh
+git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./pre-install.sh     # fstab (no subvolid=), snapper + snap-pac, zram
+./install.sh         # 43PR installer: packages.txt (AUR included), config symlinks, services
+./post-install.sh    # links, wallpapers, settings, default apps, keyring, greetd login screen
 ```
 
-After the installation finishes log out and back in. 
+Then reboot, log in on the tuigreet screen, and in the session:
 
-> Check settings and keybinds first.
->
-> Right-click on desktop components to customize them. 
->
-> To close components use Esc key or use the same keybind. 
+```sh
+gh auth login        # GitHub.com, HTTPS, browser: the token goes to the encrypted keyring
+gh auth status       # must show « (keyring) »
+```
 
-> [!important]
-> **Do not move or delete the dotfiles repository after installation.**
->
-> This setup uses **symbolic links (symlinks)** that point to files inside the cloned repository. If you move or delete the repository, those symlinks will break.
->
-> If you relocate the repository, simply run:
->
-> ```bash
-> ./install.sh
-> ```
->
-> The installer will update the existing symlinks to point to the new location.
+Both scripts explain and confirm every system step (sudo) and can be run again safely: each step first
+checks whether it is already done. Their messages are in French.
 
----
+> **Never move `~/dotfiles`**: every file in `~/.config` is a symbolic link into it.
 
-### Credits
+## Wallpapers
 
-**Wallpaper selector:** modified, originally built from the [hyprquickpaper](https://github.com/iamsurjog/hyprquickpaper) by iamsurjog.
+Put your images (jpg, png, webp) in [`wallpapers/`](wallpapers). `~/Pictures/Wallpapers` is a link to this
+folder, so they appear in the picker (Super+W), and one of them is chosen at random at each startup (the
+colors follow). Videos and GIFs are not used, to save battery. Keep in mind that this repository is public:
+only add images you are allowed to share.
 
-**Banner artwork:** by cherry✟ ([@aletiune](https://x.com/aletiune)). 
+## Making changes
+
+Since `~/.config` points into `~/dotfiles`, editing the configuration edits the repository. Then:
+
+```sh
+cd ~/dotfiles
+git add -A && git commit -m "…"   # the hook regenerates the keybinding and software lists
+git push
+```
+
+- Files outside `~/.config` (in `/etc`) are copied into [`system/`](system), with their real path.
+- A new package to keep goes into `packages.txt` (« Ajouts Kévin » section).
+- A new reinstall step goes into `pre-install.sh` or `post-install.sh`.
+- Every change is logged in both `MODIFICATIONS.md` and `CHANGES.md`.
+
+## Privacy
+
+No secret is stored here: the GitHub token lives in the GNOME keyring (`.config/gh/` is ignored by git),
+and no Wi-Fi name or password is ever written in the repository.
+
+## Credits
+
+- [**43PR/dotfiles**](https://github.com/43PR/dotfiles) by 43PR: the base of this configuration
+  (Hyprland, Quickshell, theme, installer), MIT license.
+- [**cooxeo/waybar-config**](https://github.com/cooxeo/waybar-config) by cooxeo: the waybar configuration
+  (adapted: clicks, notification icon, colors).
+- And the projects they rely on: Hyprland, Quickshell, waybar, matugen, awww, kitty, yazi, wlctl, bluetui,
+  wiremix, greetd/tuigreet…
+
+## License
+
+MIT, see [LICENSE](LICENSE) (original copyright 43PR; changes by Sac2Riz).

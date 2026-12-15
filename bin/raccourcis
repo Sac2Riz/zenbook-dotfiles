@@ -3,6 +3,8 @@
 
   raccourcis            ouvre la liste dans fzf (tapez « volume », « yazi »…, Échap pour quitter)
   raccourcis --texte    affiche la liste sans fzf
+  raccourcis --markdown liste en Markdown (RACCOURCIS.md, voir aide/generer-docs.sh)
+  … --en                en anglais (KEYBINDS.md) : aide/raccourcis.en.txt + aide/hyprland.en.txt
 
 Sources :
   1. Hyprland : lu AUTOMATIQUEMENT en exécutant la vraie config (aide/extraire-raccourcis.lua).
@@ -17,7 +19,22 @@ import sys
 
 AIDE = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "aide")
 sys.path.insert(0, AIDE)
-from aide_commun import afficher, alerte, discret, tableau, titre, touche  # noqa: E402
+from aide_commun import (afficher, alerte, discret, md, md_entete, tableau, titre,  # noqa: E402
+                         touche, traductions)
+
+EN = "--en" in sys.argv
+TRAD = traductions(os.path.join(AIDE, "hyprland.en.txt")) if EN else {}
+MANQUANTS = []   # descriptions Hyprland sans traduction anglaise
+
+
+def tr(texte):
+    """Traduit une description Hyprland (mode --en) ; signale les manques."""
+    if not EN:
+        return texte
+    if texte in TRAD:
+        return TRAD[texte]
+    MANQUANTS.append(texte)
+    return texte
 
 # ---------------------------------------------------------------- touches lisibles (AZERTY)
 RANGEE = ["&", "é", '"', "'", "(", "-", "è", "_", "ç", "à"]          # code:10 … code:19
@@ -38,11 +55,24 @@ NOMS = {
 }
 for i, s in enumerate(RANGEE):
     NOMS[f"code:{10 + i}"] = s
+NOMS_EN = {
+    "Maj": "Shift", "Espace": "Space", "Suppr": "Delete", "Entrée": "Enter", "Échap": "Escape",
+    "Retour arrière": "Backspace", "Impr": "Print", "− (pavé num.)": "− (numpad)",
+    "+ (pavé num.)": "+ (numpad)", "clic gauche (glisser)": "left click (drag)",
+    "clic droit (glisser)": "right click (drag)", "Ctrl (maintenir + glisser)": "Ctrl (hold + drag)",
+    "Alt (maintenir + glisser)": "Alt (hold + drag)", "molette ↓": "wheel ↓", "molette ↑": "wheel ↑",
+    "Luminosité + (Fn+F5)": "Brightness + (Fn+F5)", "Luminosité − (Fn+F4)": "Brightness − (Fn+F4)",
+    "touche Muet": "Mute key", "touche Micro coupé": "Mic mute key", "touche Lecture": "Play key",
+    "touche Suivant": "Next key", "touche Précédent": "Previous key",
+}
 
 
 def lisible(cle):
     parts = [p.strip() for p in cle.split("+") if p.strip()]
-    return "+".join(NOMS.get(p, NOMS.get(p.upper(), p)) for p in parts)
+    noms = [NOMS.get(p, NOMS.get(p.upper(), p)) for p in parts]
+    if EN:
+        noms = [NOMS_EN.get(n, n) for n in noms]
+    return "+".join(noms)
 
 
 # ---------------------------------------------------------------- descriptions devinées
@@ -116,7 +146,7 @@ def deviner(kind, arg, opts):
     if kind == "window.move" and "direction" in a:
         return f"déplacer la fenêtre {DIRECTIONS.get(a['direction'], a['direction'])}"
     if kind == "exit":
-        return "quitter Hyprland (retour au terminal de connexion)"
+        return "quitter Hyprland (retour à l'écran de connexion)"
     return None
 
 
@@ -171,11 +201,13 @@ def hyprland():
             desc = "(à décrire : ajouter « -- aide: … » dans " + os.path.basename(fichier) + f", ligne {ligne})"
             inconnus.append(f"{os.path.basename(fichier)}:{ligne}")
         ws = arguments(arg).get("workspace", "")
-        desc = desc.replace("{n}", ws)
-        sections.setdefault(categorie(kind, arg, desc), []).append((lisible(cle), desc))
+        cat = tr(categorie(kind, arg, desc.replace("{n}", ws)))
+        desc = tr(desc).replace("{n}", ws)
+        sections.setdefault(cat, []).append((lisible(cle), desc))
     if sortie.returncode != 0:
         sections.setdefault("Hyprland", []).append(("—", "erreur : " + sortie.stderr.strip()[:80]))
-    ordonne = {k: sections[k] for k in ORDRE_HYPR if k in sections}
+    ordre = [tr(k) for k in ORDRE_HYPR]
+    ordonne = {k: sections[k] for k in ordre if k in sections}
     ordonne.update({k: v for k, v in sections.items() if k not in ordonne})
     return ordonne, inconnus
 
@@ -184,7 +216,7 @@ ETIQUETTES = {}
 
 
 def fichier_manuel():
-    chemin = os.path.join(AIDE, "raccourcis.txt")
+    chemin = os.path.join(AIDE, "raccourcis.en.txt" if EN else "raccourcis.txt")
     sections, courante = {}, None
     with open(chemin, encoding="utf-8") as f:
         for brute in f:
@@ -197,7 +229,7 @@ def fichier_manuel():
                 courante = nom.strip()
                 ETIQUETTES[courante] = etiq.strip() or courante.split(" (")[0]
                 sections.setdefault(courante, [])
-            elif courante and l.startswith("!"):
+            elif courante and l.startswith("!") and "|" not in l:   # « ! texte » = avertissement
                 sections[courante].append(("!", l[1:].strip()))
             elif courante and "|" in l:
                 k, d = l.split("|", 1)
@@ -205,9 +237,52 @@ def fichier_manuel():
     return sections
 
 
+def markdown(toutes, inconnus):
+    if EN:
+        lignes = md_entete("Keybindings", "KEYBINDS.md", "RACCOURCIS.md", EN,
+                           "All keybindings of this setup (French AZERTY keyboard). Same content as "
+                           "**Super+F1** (`raccourcis` command). Hyprland keybindings are read from the "
+                           "config itself; the other sections come from `aide/raccourcis.en.txt`.")
+        cols = "| Keys | Action |"
+    else:
+        lignes = md_entete("Raccourcis", "KEYBINDS.md", "RACCOURCIS.md", EN,
+                           "Tous les raccourcis de cette configuration (clavier AZERTY). Même contenu que "
+                           "**Super+F1** (commande `raccourcis`). Les raccourcis Hyprland sont lus dans la "
+                           "config elle-même ; les autres sections viennent de `aide/raccourcis.txt`.")
+        cols = "| Touches | Action |"
+    lignes += ["## " + ("Contents" if EN else "Sommaire"), ""]
+    lignes += [f"- [{nom}](#{ancre(nom)})" for nom in toutes]
+    for nom, items in toutes.items():
+        lignes += ["", f"## {nom}", ""]
+        avert = [d for k, d in items if k == "!"]
+        normaux = [(k, d) for k, d in items if k != "!"]
+        lignes += [f"> ⚠️ {md(d)}" for d in avert]
+        if avert and normaux:
+            lignes.append("")
+        if normaux:
+            lignes += [cols, "|---|---|"] + [f"| {md(k)} | {md(d)} |" for k, d in normaux]
+    if inconnus:
+        lignes += ["", "> ⚠️ " + ("Keybindings without description: " if EN else
+                                  "Raccourcis sans description : ") + ", ".join(inconnus)]
+    return "\n".join(lignes) + "\n"
+
+
+def ancre(titre_section):
+    """Ancre GitHub d'un titre : minuscules, sans ponctuation, espaces → tirets."""
+    t = titre_section.lower()
+    t = re.sub(r"[^\w\- ]", "", t)
+    return t.replace(" ", "-")
+
+
 def main():
     hypr, inconnus = hyprland()
     toutes = {**hypr, **fichier_manuel()}
+    if MANQUANTS:
+        print("raccourcis : traduction anglaise manquante dans aide/hyprland.en.txt : "
+              + " ; ".join(sorted(set(MANQUANTS))), file=sys.stderr)
+    if "--markdown" in sys.argv:
+        print(markdown(toutes, inconnus), end="")
+        return
     for nom in hypr:
         ETIQUETTES[nom] = "Hyprland"
     # Un seul tableau pour toute la liste : colonnes alignées d'une section à l'autre.

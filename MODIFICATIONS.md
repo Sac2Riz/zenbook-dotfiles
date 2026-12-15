@@ -1,7 +1,10 @@
 # Journal des modifications
 
+🇬🇧 [English](CHANGES.md) · 🇫🇷 Français
+
 Machine : ASUS ZenBook Flip 13 UX362FA (i7-8565U, Intel UHD 620, 8 Go RAM, 1920x1080)
-Système : Arch Linux, btrfs + snapper, Hyprland + Quickshell (fork de 43PR/dotfiles)
+Système : Arch Linux, btrfs + snapper, Hyprland + Quickshell + waybar
+Dépôt : https://github.com/Sac2Riz/zenbook-dotfiles (basé sur https://github.com/43PR/dotfiles)
 
 But : pouvoir réinstaller la machine à partir de ce dépôt en gardant ce qui sert
 encore. Chaque entrée indique son statut : **actif**, ou **abandonné (date)**.
@@ -12,6 +15,14 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 ---
 
 ## Installation de base (14/12/2026)
+
+### Paquets du socle (installation de base d'Arch, avant ce dépôt)
+- **Quoi** : paquets installés lors de l'installation d'Arch (pacstrap), avant `install.sh` ;
+  listés dans le README (étape 1) car `install.sh` ne les installe pas.
+- **Paquets** : `base` `linux` `linux-firmware` `intel-ucode` `btrfs-progs` `sudo` `nano`
+  `man-db` `networkmanager` `git` `mesa` `vulkan-intel` `intel-media-driver` `sof-firmware`
+  `intel-gpu-tools`
+- **Statut** : actif.
 
 ### fstab : suppression des `subvolid=` et `/boot` en 0077
 - **Quoi** : dans `/etc/fstab`, retrait des options `subvolid=` (seul `subvol=` reste) ;
@@ -272,7 +283,8 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   `hyprctl binds`), touches Fn, hypridle, outils en terminal, paquets, snapper, git, gh.
 - **Pourquoi** : retrouver rapidement les raccourcis et commandes de cette installation.
 - **Fichiers dépôt** : `AIDE-MEMOIRE.md` (à mettre à jour quand un raccourci change).
-- **Statut** : actif.
+- **Statut** : remplacé (15/12/2026) par RACCOURCIS.md / KEYBINDS.md, générés automatiquement ;
+  `AIDE-MEMOIRE.md` supprimé.
 
 ### Commandes `raccourcis` et `outils` (Super+F1 / Super+F2) (14/12/2026)
 - **Quoi** : deux commandes avec recherche en direct (fzf, correspondance exacte), ouvertes
@@ -355,7 +367,7 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt** : `.config/hypr/keybinds.lua`, `bin/raccourcis` (noms des touches),
   `AIDE-MEMOIRE.md`.
 - **Paquets / hors dépôt** : aucun.
-- **Statut** : actif, à confirmer par un test au pavé tactile.
+- **Statut** : actif (testé au pavé tactile par Kévin le 15/12/2026).
 
 ### Écran de verrouillage : fond d'écran flouté au lieu des fenêtres (15/12/2026)
 - **Constat** : Lock.qml affiche déjà par défaut le fond d'écran flouté (réglages par
@@ -503,6 +515,43 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   changer, aucune question (tout déjà en place).
 - **Fichiers dépôt** : `pre-install.sh`, `post-install.sh`, `MODIFICATIONS.md` (Réinstallation).
 - **Paquets / hors dépôt** : aucun.
+- **Statut** : actif.
+
+### Dépôt public zenbook-dotfiles : documentation bilingue générée (15/12/2026)
+- **Quoi** :
+  - nouveau dépôt public `Sac2Riz/zenbook-dotfiles` (historique complet conservé, 43PR
+    crédité) ; vérification de tout l'historique avant publication : aucun jeton, mot de
+    passe, nom de Wi-Fi, clé ni adresse e-mail personnelle (auteurs des commits : adresses
+    `noreply` ou contributeurs publics de 43PR) ;
+  - `README.md` (anglais, page d'accueil GitHub) et `README.fr.md` : présentation,
+    installation (socle Arch, `pre-install.sh`, `install.sh`, `post-install.sh`),
+    fonds d'écran, modifications, confidentialité, crédits (43PR/dotfiles,
+    cooxeo/waybar-config) ; `LICENSE` : MIT de 43PR + ligne pour les modifications ;
+  - fichiers générés par `aide/generer-docs.sh`, lancé avant chaque commit par le crochet
+    `.githooks/pre-commit` (`core.hooksPath`, activé par `post-install.sh`) :
+    `RACCOURCIS.md` / `KEYBINDS.md` (`raccourcis --markdown [--en]`) et `LOGICIELS.md` /
+    `PACKAGES.md` (`outils --markdown [--en]`) ;
+  - anglais : `aide/raccourcis.en.txt` (même structure que raccourcis.txt),
+    `aide/hyprland.en.txt` (descriptions Hyprland), `aide/outils.en.txt` (logiciels) ; une
+    traduction manquante est signalée par le générateur ;
+  - `CHANGES.md` : traduction anglaise de ce journal, tenue à jour avec lui ;
+  - `AIDE-MEMOIRE.md` supprimé : son contenu est dans RACCOURCIS.md (sections « Démarrage
+    et veille » et « Commandes : paquets » ajoutées à raccourcis.txt) ;
+  - retirés : présentation de 43PR (`docs/README.*.md` en 7 langues, `assets/banner.png`,
+    `assets/desktop.png`), qui décrivait la config d'origine.
+- **Corrections au passage** : description « quitter Hyprland » (retour à l'écran de
+  connexion, plus au terminal) ; ligne « clic sur la batterie » (plus d'effet depuis le
+  retrait de `format-alt`) ; `gvfs`, `ffmpegthumbnailer`, `slurp` (Thunar et OCR partis) ;
+  une ligne `! commande | …` n'est plus prise pour un avertissement.
+- **Socle Arch** : entrée « Paquets du socle » ajoutée en tête du journal ; `outils` ne
+  signale plus aucun paquet non suivi.
+- **Fichiers dépôt** : `README.md`, `README.fr.md`, `CHANGES.md`, `RACCOURCIS.md`,
+  `KEYBINDS.md`, `LOGICIELS.md`, `PACKAGES.md`, `LICENSE`, `aide/generer-docs.sh`,
+  `.githooks/pre-commit`, `aide/*.en.txt`, `aide/aide_commun.py`, `bin/raccourcis`,
+  `bin/outils`, `aide/raccourcis.txt`, `aide/outils.txt`, `post-install.sh`, `CLAUDE.md`.
+- **Hors dépôt** : `git config core.hooksPath .githooks` (config locale du dépôt) ; dépôt
+  distant `origin` → `Sac2Riz/zenbook-dotfiles`, `upstream` → `43PR/dotfiles` (lecture).
+- **Paquets** : aucun.
 - **Statut** : actif.
 
 ---

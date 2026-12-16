@@ -869,6 +869,27 @@ is the reference; both are updated together). Dates are day/month/year.
 - **Repository files**: `.config/spicetify/config-xpui.ini`,
   `.config/quickshell/scripts/__pycache__/spotify_cdp.cpython-314.pyc` (untracked).
 - **Packages / outside the repository**: none.
+### Momoi screensaver: idle actions no longer triggered (16/12/2026)
+- **Finding**: no Momoi, no lock, no screen off, no suspend. hypridle log: every 10 min
+  « Idled » then « Resumed » in the same second. Cause (tested with a separate hypridle): on
+  Hyprland 0.57, **opening and closing a window count as activity** (with or without focus;
+  `hyprctl dispatch` alone does not). The Momoi window thus woke hypridle, which closed it
+  at once and reset every timer: a 10 min loop, the next steps never came.
+- **What**:
+  - `momoi.sh veille` opens Momoi then, 1.5 s later, starts a **watcher** (second hypridle,
+    `hypr/momoi-veille.conf`): any activity → `momoi.sh reveil` (closes Momoi); 5 more
+    minutes → `momoi.sh verrou` (closes Momoi, locks). No screensaver if already locked.
+  - `hypridle.conf`: delays recomputed (the timer restarts when Momoi opens and closes):
+    600 Momoi, 900 fallback lock, 900 screen off, 2700 suspend → in real time 10 min,
+    15 min, 30 min, 1 h.
+  - `LockHost.qml`: `qs ipc call lock isLocked` command (true/false).
+- **Checked**: `isLocked` → false; hypridle restarted (4 rules); watcher tested 3 times with
+  short delays and a simulated lock: Momoi closed, lock, watcher stopped, no false wake-up.
+  `hyprctl configerrors` empty. Closing on a real gesture: to be confirmed by the owner.
+- **Repository files**: `.config/hypr/scripts/momoi.sh`, `.config/hypr/momoi-veille.conf`
+  (new), `.config/hypr/hypridle.conf`, `.config/quickshell/modules/lock/LockHost.qml`.
+- **Outside the repository**: link `~/.config/hypr/momoi-veille.conf`.
+- **Packages**: none.
 - **Status**: active.
 
 ---

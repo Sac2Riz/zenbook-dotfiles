@@ -884,6 +884,30 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
 - **Fichiers dépôt** : `.config/spicetify/config-xpui.ini`,
   `.config/quickshell/scripts/__pycache__/spotify_cdp.cpython-314.pyc` (plus suivi).
 - **Paquets / hors dépôt** : aucun.
+### Économiseur Momoi : la mise en veille ne se déclenchait plus (16/12/2026)
+- **Constat** : ni Momoi, ni verrouillage, ni écran éteint, ni mise en veille. Journal
+  d'hypridle : toutes les 10 min « Idled » puis « Resumed » dans la même seconde. Cause
+  (testée avec un hypridle à part) : sur Hyprland 0.57, **l'ouverture et la fermeture d'une
+  fenêtre comptent comme une activité** (avec ou sans focus ; `hyprctl dispatch` seul, non).
+  La fenêtre Momoi réveillait donc hypridle, qui la refermait aussitôt et remettait tous les
+  compteurs à zéro : boucle de 10 min, les étapes suivantes n'arrivaient jamais.
+- **Quoi** :
+  - `momoi.sh veille` ouvre Momoi puis, 1,5 s après, lance un **surveillant** (second
+    hypridle, `hypr/momoi-veille.conf`) : moindre activité → `momoi.sh reveil` (ferme Momoi) ;
+    5 min de plus → `momoi.sh verrou` (ferme Momoi, verrouille). Pas d'économiseur si l'écran
+    est déjà verrouillé.
+  - `hypridle.conf` : délais recalculés (le compteur repart à l'ouverture et à la fermeture
+    de Momoi) : 600 Momoi, 900 verrouillage de secours, 900 écran éteint, 2700 mise en veille
+    → en temps réel 10 min, 15 min, 30 min, 1 h.
+  - `LockHost.qml` : commande `qs ipc call lock isLocked` (true/false).
+- **Vérifié** : `isLocked` → false ; hypridle relancé (4 règles) ; surveillant testé 3 fois
+  avec délais courts et verrouillage simulé : Momoi fermée, verrouillage, surveillant arrêté,
+  aucun faux réveil. `hyprctl configerrors` vide. Fermeture au geste réel : à confirmer
+  par le propriétaire.
+- **Fichiers dépôt** : `.config/hypr/scripts/momoi.sh`, `.config/hypr/momoi-veille.conf`
+  (nouveau), `.config/hypr/hypridle.conf`, `.config/quickshell/modules/lock/LockHost.qml`.
+- **Hors dépôt** : lien `~/.config/hypr/momoi-veille.conf`.
+- **Paquets** : aucun.
 - **Statut** : actif.
 
 ---

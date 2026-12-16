@@ -31,5 +31,8 @@ Scope {
         function toggle(): void { host.run("toggle") }
         function preview(): void { host.run("preview") }
         function settings(): void { host.run("settings") }
+        // Ajout personnel : « qs ipc call lock isLocked » → true si l'écran est verrouillé
+        // (ou en aperçu) ; utilisé par hypr/scripts/momoi.sh (pas d'économiseur derrière).
+        function isLocked(): bool { return loader.item ? loader.item.busy : false }
     }
 }

@@ -885,7 +885,12 @@ is the reference; both are updated together). Dates are day/month/year.
   - `LockHost.qml`: `qs ipc call lock isLocked` command (true/false).
 - **Checked**: `isLocked` → false; hypridle restarted (4 rules); watcher tested 3 times with
   short delays and a simulated lock: Momoi closed, lock, watcher stopped, no false wake-up.
-  `hyprctl configerrors` empty. Closing on a real gesture: to be confirmed by the owner.
+  `hyprctl configerrors` empty.
+- **Fix (same day)**: Momoi did not close on a gesture (Super+Q needed). Log of a test
+  watcher: « Skipping onResumed: onTimeout was inhibited »: hypridle **ignores `on-resume` of
+  a rule without `on-timeout`**. The 1 s rule got `on-timeout = true` (does nothing).
+  Checked: simulated gesture (a window opening) → Momoi closed, watcher stopped. Real
+  gesture: to be confirmed by the owner.
 - **Repository files**: `.config/hypr/scripts/momoi.sh`, `.config/hypr/momoi-veille.conf`
   (new), `.config/hypr/hypridle.conf`, `.config/quickshell/modules/lock/LockHost.qml`.
 - **Outside the repository**: link `~/.config/hypr/momoi-veille.conf`.

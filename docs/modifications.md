@@ -902,8 +902,12 @@ chemin réel (`system/etc/fstab` → `/etc/fstab`). Les fichiers de `$HOME` hors
   - `LockHost.qml` : commande `qs ipc call lock isLocked` (true/false).
 - **Vérifié** : `isLocked` → false ; hypridle relancé (4 règles) ; surveillant testé 3 fois
   avec délais courts et verrouillage simulé : Momoi fermée, verrouillage, surveillant arrêté,
-  aucun faux réveil. `hyprctl configerrors` vide. Fermeture au geste réel : à confirmer
-  par le propriétaire.
+  aucun faux réveil. `hyprctl configerrors` vide.
+- **Correctif (même jour)** : Momoi ne se fermait pas au geste (Super+Q nécessaire).
+  Journal d'un surveillant de test : « Skipping onResumed: onTimeout was inhibited » :
+  hypridle **ignore `on-resume` d'une règle sans `on-timeout`**. La règle d'1 s a reçu
+  `on-timeout = true` (ne fait rien). Vérifié : geste simulé (ouverture d'une fenêtre) →
+  Momoi fermée, surveillant arrêté. Geste réel : à confirmer par le propriétaire.
 - **Fichiers dépôt** : `.config/hypr/scripts/momoi.sh`, `.config/hypr/momoi-veille.conf`
   (nouveau), `.config/hypr/hypridle.conf`, `.config/quickshell/modules/lock/LockHost.qml`.
 - **Hors dépôt** : lien `~/.config/hypr/momoi-veille.conf`.
